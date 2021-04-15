@@ -1,6 +1,6 @@
 import React from 'react';
-import style from './Index.module.scss'
-import Tip from '../tip'
+import style from './Index.module.scss';
+import Tip from '../tip';
 
 /**
  * 帖子底部内容
@@ -9,16 +9,11 @@ import Tip from '../tip'
  * @prop {number}    comment 评论人数
  * @prop {number}    sharing 分享人数
  */
-const Index = ({userImas = {}, wholeNum = 11, comment = 1, sharing= 0}) => {
-  const datas = [
-    'https://gameplus-platform.cdn.bcebos.com/gameplus-platform/upload/file/img/6cf049a661ee8b72a828c951cd96bc20/6cf049a661ee8b72a828c951cd96bc20.png',
-    'https://gameplus-platform.cdn.bcebos.com/gameplus-platform/upload/file/img/6cf049a661ee8b72a828c951cd96bc20/6cf049a661ee8b72a828c951cd96bc20.png',
-  ]
-  return <div className={style.user}>
+const Index = ({ userImas = {}, wholeNum = 11, comment = 1, sharing = 0, datas = [] }) => <div className={style.user}>
     <div className={style.userImg}>
-      <dev className={style.portrait}>
+      <div className={style.portrait}>
         <Tip imgs={datas}></Tip>
-      </dev>
+      </div>
       <p className={style.numText}>
         {wholeNum}
       </p>
@@ -28,6 +23,5 @@ const Index = ({userImas = {}, wholeNum = 11, comment = 1, sharing= 0}) => {
       {comment > 0 && sharing > 0 && <p className={style.division}>·</p>}
       {sharing > 0 && <p className={style.commentNum}>{`${sharing}次分享`}</p>}
     </div>
-  </div>
-}
+  </div>;
 export default React.memo(Index);
