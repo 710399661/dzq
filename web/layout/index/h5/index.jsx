@@ -6,6 +6,7 @@ import ThreadContent from '@components/thread';
 import HomeHeader from '@components/thread/home-header';
 import FilterModalPopup from './components/filter-modal-popup';
 import styles from './index.module.scss';
+import Header from '@components/header';
 
 @inject('site')
 @inject('user')
@@ -231,6 +232,12 @@ class IndexH5Page extends React.Component {
     return (
       <div>
         {/* { user.userInfo && <h1>{user.userInfo.username}</h1> }
+
+    const { index, user } = this.props;
+    return (
+      <div>
+        <Header/>
+        { user.userInfo && <h1>{user.userInfo.username}</h1> }
         {
           index.categories ? index.categories.map((item, index) => <h1 key={index}>{item.name}</h1>) : null
         }
