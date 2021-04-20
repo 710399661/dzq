@@ -6,7 +6,7 @@
  * @prop {confirm} object 确认事件，输出红包对象
  */
 import React, { memo, useState, useEffect } from 'react'; // 性能优化的
-import { Popup, Card, Radio, Button, Input } from '@discuzq/design'; // 原来就有的封装
+import { Popup, Radio, Button, Input } from '@discuzq/design'; // 原来就有的封装
 import styles from './index.module.scss'; // 私有样式
 
 import PropTypes from 'prop-types'; // 类型拦截
@@ -30,22 +30,33 @@ const RedpacketSelect = ({ visible, data, cancle, confirm }) => {
 
   const selectRedpacket = () => {
     // 校验红包选择情况
-    if (money < 0.1 || money > 200 || num > 100) {
-      console.log('红包信息不全');
+    if (!(/^(([1-9]\d*(\.\d{1,2})?)|(0\.\d{1,2}))$/.test(money) && money >= 0.01 && money <= 200)) {
+      console.log('金额错误0-200￥');
+      return;
+    }
+    if (!(/^([1-9][0-9]*)$/.test(num) && num <= 100)) {
+      console.log('红包数量错误1-100');
+      return;
+    }
+    if (!(/^([1-9][0-9]*)$/.test(likenum) && likenum <= 250)) {
+      console.log('集赞数错误1-250');
       return;
     }
     // 确认选择
-    confirm({ rule, mold, money, num, likenum });
+    confirm({
+      rule,
+      mold,
+      money,
+      num,
+      likenum,
+    });
   };
 
   return (
-    <Popup
-      position="center"
-      visible={visible}
-    >
+    <Popup position="center" visible={visible}>
       <div className={styles['redpacket-box']}>
         {/* 发放规则 */}
-        <Card>
+        <div className={styles['line-box']}>
           <div> 发放规则 </div>
           <div>
             <Radio.Group
@@ -54,38 +65,26 @@ const RedpacketSelect = ({ visible, data, cancle, confirm }) => {
                 setRule(val);
               }}
             >
-              <Radio name={1}>随机</Radio>
-              <Radio name={0}>定额</Radio>
+              <Radio name={1}> 随机 </Radio> <Radio name={0}> 定额 </Radio>
             </Radio.Group>
           </div>
-        </Card>
+        </div>
         {/* 红包总金额 */}
-        <Card>
-          <div>红包总金额</div>
+        <div className={styles['line-box']}>
+          <div> 红包总金额 </div>
           <div>
-            <Input
-              mode="number"
-              value={money}
-              onChange={e => setMoney(+e.target.value)}
-            />
-            元
+            <Input mode="number" value={money} onChange={(e) => setMoney(+e.target.value)} />元
+          </div>
         </div>
-        </Card>
         {/* 红包个数 */}
-        <Card>
-          <div>红包个数</div>
+        <div className={styles['line-box']}>
+          <div> 红包个数 </div>
           <div>
-            <Input
-              mode="number"
-              value={num}
-              placeholder="个数"
-              onChange={e => setNum(+e.target.value)}
-            />
-            个
+            <Input mode="number" value={num} placeholder="个数" onChange={(e) => setNum(+e.target.value)} />个
+          </div>
         </div>
-        </Card>
         {/* 获利条件 */}
-        <Card>
+        <div className={styles['line-box']}>
           <div> 获利条件 </div>
           <div>
             <Radio.Group
@@ -94,41 +93,37 @@ const RedpacketSelect = ({ visible, data, cancle, confirm }) => {
                 setmold(item);
               }}
             >
-              <Radio name={0}>回复领红包</Radio>
-              <Radio name={1}>集赞领红包</Radio>
+              <Radio name={0}> 回复领红包 </Radio> <Radio name={1}> 集赞领红包 </Radio>
             </Radio.Group>
           </div>
-        </Card>
+        </div>
         {/* 集赞数 */}
-        {mold === 1
-          && <div className={styles.likenum}>
-            <Input
-              mode="number"
-              value={likenum}
-              onChange={e => setLikenum(+e.target.value)}
-            />
-            个
+        {mold === 1 && (
+          <div className={styles.likenum}>
+            <Input mode="number" value={likenum} onChange={(e) => setLikenum(+e.target.value)} />个
           </div>
-        }
-
+        )}
         {/* 按钮 */}
         <div className={styles.btn}>
-          <Button type="large" className={styles['btn-one']} onClick={() => cancle()}>取消</Button>
-          <Button type="large" className={styles['btn-two']} onClick={selectRedpacket}>确定</Button>
+          <Button type="large" className={styles['btn-one']} onClick={() => cancle()}>
+            取消
+          </Button>
+          <Button type="large" className={styles['btn-two']} onClick={selectRedpacket}>
+            确定
+          </Button>
         </div>
       </div>
     </Popup>
-
   );
 };
-
+// 设置props默认类型
 RedpacketSelect.propTypes = {
   visible: PropTypes.bool.isRequired, // 限定visible的类型为bool,且是必传的
-  cancel: PropTypes.func.isRequired, // 限定cancle的类型为functon,且是必传的
+  cancle: PropTypes.func.isRequired, // 限定cancle的类型为functon,且是必传的
   confirm: PropTypes.func.isRequired, // 限定confirm的类型为functon,且是必传的
 };
 
-// 设置props默认类型
+// 设置props默认参数
 RedpacketSelect.defaultProps = {
   visible: false,
   data: {},
