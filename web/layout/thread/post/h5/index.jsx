@@ -18,7 +18,7 @@ import { Video, Audio, AudioRecord, Toast } from '@discuzq/design';
 import ClassifyPopup from '@components/thread-post/classify-popup';
 import ProductSelect from '@components/thread-post/product-select';
 import Product from '@components/thread-post/product';
-import ForTheForm from '@components/thread/for-the-form';
+import RewardForm from '@components/thread/reward-form';
 import styles from './index.module.scss';
 import Title from '@components/thread-post/title';
 import Position from '@components/thread-post/position';
@@ -26,7 +26,7 @@ import AtSelect from '@components/thread-post/at-select';
 import TopicSelect from '@components/thread-post/topic-select';
 import RedpacketSelect from '@components/thread-post/redpacket-select';
 import PostPopup from '@components/thread-post/post-popup';
-import AllPostPaid from '@components/thread/all-post-paid';
+import PostPaid from '@components/thread/post-paid';
 import { withRouter } from 'next/router';
 import classNames from 'classnames';
 
@@ -474,7 +474,7 @@ class ThreadCreate extends React.Component {
         )}
         {/* 悬赏问答设置页面，同上 */}
         {rewardQaShow && (
-          <ForTheForm
+          <RewardForm
             confirm={(data) => {
               this.setState({
                 rewardQaData: data,
@@ -498,7 +498,7 @@ class ThreadCreate extends React.Component {
           />
         )}
         {this.state.curPaySelect && (
-          <AllPostPaid
+          <PostPaid
             exhibition={this.state.curPaySelect}
             cancle={() => {
               this.setState({ curPaySelect: '' });
