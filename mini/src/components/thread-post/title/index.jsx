@@ -1,9 +1,9 @@
 /**
  * 发帖页标题
- * @prop {string} title 输入标题值
+ * @prop {string} title 回显标题值
  * @prop {string} placeholder
- * @prop {boolean} isDisplay 是否显示标题
- * @prop {function} onInput change事件，输出当前标题值
+ * @prop {boolean} show 是否显示标题
+ * @prop {function} onInput input事件，输出当前标题值
  */
 import React, { memo, useState, useEffect } from 'react';
 import { View, Input } from '@tarojs/components';
@@ -11,7 +11,7 @@ import styles from './index.module.scss';
 
 import PropTypes from 'prop-types';
 
-const Title = ({ title, placeholder, isDisplay, onInput }) => {
+const Title = ({ title, placeholder, show, onInput }) => {
   // state 标题值
   const [titleVal, setTitleVal] = useState('');
 
@@ -28,7 +28,7 @@ const Title = ({ title, placeholder, isDisplay, onInput }) => {
     <View className={styles.container}>
       <View className={styles['container-inner']}>
         <Input
-          className={`${styles.title} ${isDisplay ? styles['is-display'] : ''}`}
+          className={`${styles.title} ${show ? '' : styles['is-display']}`}
           type="text"
           value={titleVal}
           placeholder={placeholder}
@@ -42,7 +42,7 @@ const Title = ({ title, placeholder, isDisplay, onInput }) => {
 
 Title.propTypes = {
   title: PropTypes.string,
-  isDisplay: PropTypes.bool,
+  show: PropTypes.bool,
   placeholder: PropTypes.string,
   onInput: PropTypes.func,
 };
@@ -50,7 +50,7 @@ Title.propTypes = {
 // 设置props默认类型
 Title.defaultProps = {
   title: '',
-  isDisplay: false,
+  show: true,
   placeholder: '标题(可选)',
   onInput: () => { }
 };

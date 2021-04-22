@@ -1,20 +1,20 @@
 @import '@common/styles/index.scss';
 
 .container {
-  margin-top: 16rpx;
+  margin-top: 8px;
   background: #fff;
 
   .container-inner {
-    padding: 16rpx 0;
-    margin: 0 32rpx;
-    border-bottom: 2rpx solid var(--border-line-color);
+    padding: 8px 0;
+    margin: 0 16px;
+    border-bottom: 1px solid var(--border-line-color);
 
     .title {
       width: 100%;
       border: none;
-      font-size: 40rpx;
+      font-size: 20px;
       color: var(--color-text-primary);
-      line-height: 44rpx;
+      line-height: 22px;
       text-align: left;
       border: none;
     }
