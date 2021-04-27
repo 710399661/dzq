@@ -14,11 +14,13 @@
     margin-bottom: rem(10);
   }
   .homeContentText {
+    width: 100%;
     background: var(--color-white);
     margin-bottom: rem(10);
     position: fixed;
     top: 0;
     left: 0;
+    z-index: 2;
   }
   .list {
     flex: 1;
