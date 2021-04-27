@@ -12,36 +12,36 @@ const CommoditySelect = (props) => {
     const [link, setLink] = useState('');
     const goodImages = [
         {
-            src: '/jingdong.svg',
-            name: '京东',
-            width: 20,
-            height: 20,
+          src: '/dzq-img/jingdong.svg',
+          name: '京东',
+          width: 20,
+          height: 20,
         },
         {
-            src: '/taobao.svg',
-            name: '淘宝',
-            width: 20,
-            height: 20,
+          src: '/dzq-img/taobao.svg',
+          name: '淘宝',
+          width: 20,
+          height: 20,
         },
         {
-            src: '/tmall.svg',
-            name: '天猫',
-            width: 20,
-            height: 20,
+          src: '/dzq-img/tmall.svg',
+          name: '天猫',
+          width: 20,
+          height: 20,
         },
         {
-            src: '/pinduoduo.svg',
-            name: '拼多多',
-            width: 20,
-            height: 20,
+          src: '/dzq-img/pinduoduo.svg',
+          name: '拼多多',
+          width: 20,
+          height: 20,
         },
         {
-            src: '/youzan.svg',
-            name: '有赞',
-            width: 20,
-            height: 20,
+          src: '/dzq-img/youzan.svg',
+          name: '有赞',
+          width: 20,
+          height: 20,
         },
-    ];
+      ];
     // 关闭显示
     const handleClose = () => {
         setShow(false);

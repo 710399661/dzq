@@ -1,0 +1,33 @@
+@import '@common/styles/index.scss';
+
+.bigbox {
+  position: relative;
+
+  .without-box {
+    position: absolute;
+    top: 30px;
+    display: inline-block;
+    width: 304px;
+    height: 247px;
+    // overflow-y: auto;
+    border: var(--border-border);
+    border-radius: 5px;
+    box-shadow: 0 5px 10px rgb(117, 115, 115);
+
+    &::after {
+      content: " ";
+      position: absolute;
+      display: block;
+      width: 0;
+      height: 0;
+      border-color: transparent;
+      border-style: solid;
+      border-width: 6px;
+      top: -5px;
+      left: 146px;
+      margin-left: -6px;
+      border-top-width: 0;
+      border-bottom-color:#fff;
+    }
+  }
+}
