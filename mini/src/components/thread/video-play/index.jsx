@@ -5,6 +5,7 @@ import { noop } from '../utils';
 import { View, Text } from '@tarojs/components';
 import { getElementRect, randomStr } from './utils'
 import { useReady } from '@tarojs/taro'
+import Page from '@components/page';
 
 /**
  * 视频
@@ -43,49 +44,51 @@ const Index = ({
   }, []);
 
   return (
-    <View id={videoId.current} className={styles.container} ref={ref}>
-      <Video
-        className={styles.videoBox}
-        onReady={onReady}
-        onPlay={(e) => {
-        // console.log('play', e);
-        }}
-        onPause={(e) => {
-        // console.log('pause', e);
-        }}
-        onEnded={(e) => {
-        // console.log('ended', e);
-        }}
-        onTimeUpdate={e =>
-        // console.log('timeupdate', e);
-          1
+    <Page>
+      <View id={videoId.current} className={styles.container} ref={ref}>
+        <Video
+          className={styles.videoBox}
+          onReady={onReady}
+          onPlay={(e) => {
+          // console.log('play', e);
+          }}
+          onPause={(e) => {
+          // console.log('pause', e);
+          }}
+          onEnded={(e) => {
+          // console.log('ended', e);
+          }}
+          onTimeUpdate={e =>
+          // console.log('timeupdate', e);
+            1
+          }
+          onFullscreenChange={(e) => {
+          // console.log('fullscreenchange', e);
+          }}
+          onProgress={(e) => {
+          // console.log('progress', e);
+          }}
+          onLoadedMetaData={(e) => {
+          // console.log('loadmetadata', e);
+          }}
+          onWaiting={(e) => {
+          // console.log('waiting', e);
+          }}
+          onError={(e) => {
+          // console.log('error', e);
+          }}
+          src={url}
+          width={rect?.width || '343'}
+          height={9 * (rect?.width || '343') / 16 || '224'}
+          poster={coverUrl}
+          duration={time}
+        />
+        {/* 视频蒙层 已付费时隐藏 未付费时显示 */}
+        {
+          isPay && <View className={styles.payBox} onClick={onPay}></View>
         }
-        onFullscreenChange={(e) => {
-        // console.log('fullscreenchange', e);
-        }}
-        onProgress={(e) => {
-        // console.log('progress', e);
-        }}
-        onLoadedMetaData={(e) => {
-        // console.log('loadmetadata', e);
-        }}
-        onWaiting={(e) => {
-        // console.log('waiting', e);
-        }}
-        onError={(e) => {
-        // console.log('error', e);
-        }}
-        src={url}
-        width={rect?.width || '343'}
-        height={9 * (rect?.width || '343') / 16 || '224'}
-        poster={coverUrl}
-        duration={time}
-      />
-      {/* 视频蒙层 已付费时隐藏 未付费时显示 */}
-      {
-        isPay && <View className={styles.payBox} onClick={onPay}></View>
-      }
-    </View>
+      </View>
+    </Page>
   );
 };
 

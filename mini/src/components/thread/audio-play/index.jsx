@@ -3,6 +3,7 @@ import styles from './index.module.scss';
 import { View, Text } from '@tarojs/components';
 import { Audio } from '@discuzq/design';
 import { noop } from '../utils';
+import Page from '@components/page';
 
 /**
  * 语音
@@ -17,13 +18,15 @@ const Index = ({ isPay = false, url, goCheckAudio = noop }) => {
     console.log('正在播放');
   };
   return (
-    <View className={styles.container}>
-      <Audio src={url} onPlay={onPlay} />
-      {/* 音频蒙层 已付费时隐藏 未付费时显示 */}
-      {
-        isPay && <View className={styles.payBox} onClick={goCheckAudio}></View>
-      }
-    </View>
+    <Page>
+      <View className={styles.container}>
+        <Audio src={url} onPlay={onPlay} />
+        {/* 音频蒙层 已付费时隐藏 未付费时显示 */}
+        {
+          isPay && <View className={styles.payBox} onClick={goCheckAudio}></View>
+        }
+      </View>
+    </Page>
   );
 };
 

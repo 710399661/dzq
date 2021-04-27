@@ -3,6 +3,7 @@ import { Progress } from '@discuzq/design';
 
 import styles from './index.module.scss';
 import { View, Text, Image } from '@tarojs/components';
+import Page from '@components/page';
 
 /**
  * 帖子奖励进度条
@@ -43,20 +44,22 @@ const Index = ({ type = POST_TYPE.RED_PACK, remaining = 0, received = 0 }) => {
   }
 
   return (
-    <View className={`${styles.container} ${className}`}>
-      <Progress
-        type="circle"
-        percent={percent}
-        className={styles.progress}
-        theme={progressTheme}
-        lineWidth={12}
-        isShowText={false}
-      />
-      <Image className={styles.icon} />
-      <View className={styles.remaining}>{texts.remaining}</View>
-      <View className={styles.received}>{texts.received}</View>
-      {texts.receive && <View className={styles.receive}>{texts.receive}</View>}
-    </View>
+    <Page>
+      <View className={`${styles.container} ${className}`}>
+        <Progress
+          type="circle"
+          percent={percent}
+          className={styles.progress}
+          theme={progressTheme}
+          lineWidth={12}
+          isShowText={false}
+        />
+        <Image className={styles.icon} />
+        <View className={styles.remaining}>{texts.remaining}</View>
+        <View className={styles.received}>{texts.received}</View>
+        {texts.receive && <View className={styles.receive}>{texts.receive}</View>}
+      </View>
+    </Page>
   );
 };
 

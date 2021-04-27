@@ -3,6 +3,7 @@ import styles from './index.module.scss';
 import { Button } from '@discuzq/design';
 import { noop } from '../utils';
 import { View, Text, Image } from '@tarojs/components';
+import Page from '@components/page';
 
 /**
  * 悬赏问答
@@ -36,16 +37,18 @@ const Index = ({
   }, [type]);
 
   return (
-    <View className={styles.container} onClick={onClick}>
-      <View className={styles.box}>
-        <View className={styles.money}>￥{money}</View>
-        <View className={styles.content}>
-          <View className={styles.title}>{texts || '悬赏问答'}</View>
-          <View className={styles.text}>{content || '暂无内容'}</View>
+    <Page>
+      <View className={styles.container} onClick={onClick}>
+        <View className={styles.box}>
+          <View className={styles.money}>￥{money}</View>
+          <View className={styles.content}>
+            <View className={styles.title}>{texts || '悬赏问答'}</View>
+            <View className={styles.text}>{content || '暂无内容'}</View>
+          </View>
         </View>
+        <Button className={styles.button} type="primary">{ type === POST_TYPE.NO_ANSWER ? '立即回答' : '查看答案'}</Button>
       </View>
-      <Button className={styles.button} type="primary">{ type === POST_TYPE.NO_ANSWER ? '立即回答' : '查看答案'}</Button>
-    </View>
+    </Page>
   );
 };
 export const POST_TYPE = {

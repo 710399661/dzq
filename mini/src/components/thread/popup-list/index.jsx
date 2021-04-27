@@ -6,6 +6,7 @@ import { getLikedUsers } from './http';
 import NoData from '@components/no-data';
 import { readLikedUsers } from '@server';
 import List from '../../list';
+import Page from '@components/page';
 
 /**
  * 帖子点赞、打赏点击之后的弹出视图
@@ -78,25 +79,27 @@ const Index = ({ visible = false, onHidden = () => {}, tipData = {} }) => {
   };
 
   return (
-    <Popup
-        position="bottom"
-        visible={visible}
-        onClose={onHidden}
-    >
-        <Tabs>
-          <Tabs.TabPanel key='1-1' id={0} label='全部'>
-            {all?.pageData?.list?.length ? renderList(all) : <NoData />}
-          </Tabs.TabPanel>
+    <Page>
+      <Popup
+          position="bottom"
+          visible={visible}
+          onClose={onHidden}
+      >
+          <Tabs>
+            <Tabs.TabPanel key='1-1' id={0} label='全部'>
+              {all?.pageData?.list?.length ? renderList(all) : <NoData />}
+            </Tabs.TabPanel>
 
-          <Tabs.TabPanel key='1-3' id={1} label='点赞'>
-            {likes?.pageData?.list?.length ? renderList(likes) : <NoData />}
-          </Tabs.TabPanel>
+            <Tabs.TabPanel key='1-3' id={1} label='点赞'>
+              {likes?.pageData?.list?.length ? renderList(likes) : <NoData />}
+            </Tabs.TabPanel>
 
-          <Tabs.TabPanel key='1-2' id={2} label='打赏'>
-            {tips?.pageData?.list?.length ? renderList(tips) : <NoData />}
-          </Tabs.TabPanel>
-        </Tabs>
-    </Popup>
+            <Tabs.TabPanel key='1-2' id={2} label='打赏'>
+              {tips?.pageData?.list?.length ? renderList(tips) : <NoData />}
+            </Tabs.TabPanel>
+          </Tabs>
+      </Popup>
+    </Page>
   );
 };
 
