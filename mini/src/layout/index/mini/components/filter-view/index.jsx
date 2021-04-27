@@ -91,13 +91,13 @@ const Index = ({ visible, data: tmpData = [], current, onSubmit = noop, onCancel
         <View className={styles.wrapper}>
           {
             contents.map((item, index) => (
-              <Text
-                className={`${tip === item.pid ? styles.active : ''} ${styles.Text}`}
+              <View
+                className={`${tip === item.pid ? styles.active : ''} ${styles.span}`}
                 key={index}
                 onClick={() => onClickFirst(item.pid, type)}
               >
                 {item.name}
-              </Text>
+              </View>
             ))
           }
         </View>
@@ -106,7 +106,7 @@ const Index = ({ visible, data: tmpData = [], current, onSubmit = noop, onCancel
             <View className={`${styles.wrapper} ${styles.childrenWrapper}`}>
               {
                 contents[first].children.map((item, index) => (
-                  <Text className={`${firstChildren === item.pid ? styles.childrenActive : ''} ${styles.Text}`} key={`${index}-${index}`} onClick={() => onClickSecond(item.pid, type)}>{item.name}</Text>
+                  <View className={`${firstChildren === item.pid ? styles.childrenActive : ''} ${styles.span}`} key={`${index}-${index}`} onClick={() => onClickSecond(item.pid, type)}>{item.name}</View>
                 ))
               }
             </View>

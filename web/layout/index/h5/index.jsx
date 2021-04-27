@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { createRef }  from 'react';
 import { inject, observer } from 'mobx-react';
-import { Icon, Tabs } from '@discuzq/design';
+import { Icon, Tabs, ScrollView } from '@discuzq/design';
 import ThreadContent from '@components/thread';
 import HomeHeader from '@components/home-header';
 import NoData from '@components/no-data';
@@ -21,10 +21,11 @@ class IndexH5Page extends React.Component {
       visible: false,
       filter: {},
       currentIndex: '',
+      scroll: true,
     };
+    this.listRef = createRef();
     this.renderItem = this.renderItem.bind(this);
   }
-
   // 点击更多弹出筛选
   searchClick = () => {
     this.setState({
@@ -89,18 +90,29 @@ class IndexH5Page extends React.Component {
     tmpCategories = [{ name: '全部', pid: '', children: [] }, ...categories];
     return tmpCategories;
   }
-
+  scrollTop = (e) => {
+    const el = this.listRef.current.offsetTop;
+    if (e >= el) {
+      this.setState({
+        scroll: false,
+      })
+    } else {
+      this.setState({
+        scroll: true,
+      })
+    }
+  }
   renderHeaderContent = () => {
     const { index } = this.props;
-    const { currentIndex } = this.state;
+    const { currentIndex, scroll} = this.state;
     const { sticks = [], categories = [] } = index;
     const newCategories = this.handleCategories(categories);
-
     return (
       <div>
         <HomeHeader/>
-        {categories?.length > 0 && <div className={styles.homeContent}>
+        {categories?.length > 0 && <div ref={this.listRef} className={this.state.scroll ? styles.homeContent : styles.homeContentText}>
           <Tabs
+            className={styles.tabsBox}
             scrollable
             type='primary'
             onActive={this.onClickTab}
@@ -114,6 +126,7 @@ class IndexH5Page extends React.Component {
             {
               newCategories?.map((item, index) => (
                 <Tabs.TabPanel
+                  className={styles.tabsText}
                   key={index}
                   id={item.pid}
                   label={item.name}
@@ -147,7 +160,7 @@ class IndexH5Page extends React.Component {
 
   render() {
     const { index } = this.props;
-    const { filter } = this.state;
+    const { filter, scroll } = this.state;
     const { threads = {}, categories = [] } = index;
     const { currentPage, totalPage, pageData } = threads || {};
     const newCategories = this.handleCategories(categories);
@@ -164,6 +177,7 @@ class IndexH5Page extends React.Component {
               renderItem={this.renderItem}
               onPullingUp={this.onPullingUp}
               noMore={currentPage >= totalPage}
+              scrollTop={this.scrollTop}
             />
           )
           : this.renderNoData()

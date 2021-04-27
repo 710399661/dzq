@@ -13,8 +13,18 @@
     background: var(--color-white);
     margin-bottom: rem(10);
   }
+  .homeContentText {
+    background: var(--color-white);
+    margin-bottom: rem(10);
+    position: fixed;
+    top: 0;
+    left: 0;
+  }
   .list {
     flex: 1;
+  }
+  .tabsBox {
+    height: rem(53);
   }
   .tabIcon {
     width: rem(50);
