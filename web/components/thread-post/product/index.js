@@ -5,7 +5,8 @@ import styles from './index.module.scss';
 import classNames from 'classnames';
 import PropTypes from 'prop-types';
 
-function ShowGood({ good, onDelete }) {
+function ShowGood({ good , onDelete, pc }) {
+  const classpc = pc ? 'delete-icon-pc' : 'delete-icon';
   return (
     <>
       <div className={classNames(styles.content, styles.pc)}>
@@ -15,8 +16,8 @@ function ShowGood({ good, onDelete }) {
         <div className={styles['content-right']}>
           <p className={styles['content-title']}>{good.title}</p>
           <span className={styles['content-price']}>￥{good.price}</span>
-          <div className={styles['delete-icon']} onClick={onDelete}>
-            <Icon name="DeleteOutlined" size={20} color="#8490a8" />
+          <div className={styles[classpc]} onClick={onDelete}>
+            <Icon name="LikeOutlined" size={20} color="#8490a8" />
           </div>
         </div>
       </div>
@@ -35,13 +36,14 @@ function AddGood({ addGood }) {
 
 const Product = (props) => {
   // state
-  const router = useRouter();
-  const { good = {} } = props;
+  // const router = useRouter();
+  const { good={} } = props;
+  const { additionGood = () => { console.log('添加商品') } } = props;
 
   // 组件内处理函数：添加商品，router.push('去往添加商品页');
   const addGood = () => {
-    console.log('添加商品');
-    router.push('thread/100');
+    additionGood()
+    // router.push('thread/100');
   };
 
   return (
@@ -54,7 +56,9 @@ const Product = (props) => {
 
 Product.PropTypes = {
   good: PropTypes.object.isRequired,
-  clear: PropTypes.func, // 清除商品
+  onDelete: PropTypes.func, // 清除商品
+  additionGood: PropTypes.func, // 添加商品
+  pc: PropTypes.string,
 };
 
 export default memo(Product);
