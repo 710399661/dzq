@@ -6,6 +6,7 @@ import xss from '@common/utils/xss';
 
 import styles from './index.module.scss';
 import { View, Text, Image } from '@tarojs/components';
+import Page from '@components/page';
 
 /**
  * 帖子内容展示
@@ -73,32 +74,34 @@ import { View, Text, Image } from '@tarojs/components';
   // }, [contentWrapperRef.current]);
 
   return (
-    <View className={styles.container} {...props}>
-      <View
-        ref={contentWrapperRef}
-        className={`${styles.contentWrapper} ${showHideCover ? styles.hideCover : ''}`}
-        onClick={!showMore ? onShowMore : onRedirectToDetail}
-      >
-        <View className={styles.content}>
-          <RichText html={filterContent} />
+    <Page>
+      <View className={styles.container} {...props}>
+        <View
+          ref={contentWrapperRef}
+          className={`${styles.contentWrapper} ${showHideCover ? styles.hideCover : ''}`}
+          onClick={!showMore ? onShowMore : onRedirectToDetail}
+        >
+          <View className={styles.content}>
+            <RichText html={filterContent} />
+          </View>
         </View>
+        {!loading && useShowMore && !showMore && (
+          <View className={styles.showMore} onClick={onShowMore}>
+            <View className={styles.hidePercent}>{texts.showMore}</View>
+            <Icon className={styles.icon} name="RightOutlined" size={12} />
+          </View>
+        )}
+        {!loading && showMore && isPayContent && (
+          <View className={styles.payInfo}>
+            <View className={styles.hidePercent}>{texts.hidePercent}</View>
+            <Button type="primary" onClick={onPay} className={styles.payButton}>
+              <Image className={styles.payButtonIcon} />
+              {texts.payButton}
+            </Button>
+          </View>
+        )}
       </View>
-      {!loading && useShowMore && !showMore && (
-        <View className={styles.showMore} onClick={onShowMore}>
-          <View className={styles.hidePercent}>{texts.showMore}</View>
-          <Icon className={styles.icon} name="RightOutlined" size={12} />
-        </View>
-      )}
-      {!loading && showMore && isPayContent && (
-        <View className={styles.payInfo}>
-          <View className={styles.hidePercent}>{texts.hidePercent}</View>
-          <Button type="primary" onClick={onPay} className={styles.payButton}>
-            <Image className={styles.payButtonIcon} />
-            {texts.payButton}
-          </Button>
-        </View>
-      )}
-    </View>
+    </Page>
   );
 };
 

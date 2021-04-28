@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import styles from './index.module.scss';
 import { noop } from '../utils';
 import { View, Text, Image } from '@tarojs/components';
-
+import Page from '@components/page';
 /**
  * 红包帖/图文帖子
  * @prop {POST_TYPE} type 类型 0：红包帖 1：图文帖子
@@ -43,10 +43,12 @@ const Index = ({ type = POST_TYPE.REDPACKET, title, content, onClick = noop }) =
   }, [type]);
 
   return (
-    <View className={styles.container} style={texts.conHeight} onClick={onClick}>
-      <View className={styles.money}></View>
-      {texts.themeContent}
-    </View>
+    <Page>
+      <View className={styles.container} style={texts.conHeight} onClick={onClick}>
+        <View className={styles.money}></View>
+        {texts.themeContent}
+      </View>
+    </Page>
   );
 };
 export const POST_TYPE = {

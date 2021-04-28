@@ -18,6 +18,7 @@ import h5Share from '@discuzq/sdk/dist/common_modules/share/h5';
 import { filterClickClassName, handleAttachmentData } from './utils';
 // import goToLoginPage from '@common/utils/go-to-login-page';
 import { View, Text } from '@tarojs/components';
+import Page from '@components/page';
 
 @inject('site')
 @inject('index')
@@ -208,43 +209,45 @@ class Index extends React.Component {
       const { isEssence, isPrice, isRedPack, isReward } = displayTag;
 
       return (
-        <View className={`${styles.container} ${className}`} onClick={this.onClick}>
-          <View className={styles.header}>
-              <UserInfo
-                name={user.userName}
-                avatar={user.avatar}
-                location={position.address}
-                view={`${viewCount}`}
-                groupName={group?.groupName}
-                time={createdAt}
-                isEssence={isEssence}
-                isPrice={isPrice}
-                isRed={isRedPack}
-                isReward={isReward}
-              />
+        <Page>
+          <View className={`${styles.container} ${className}`} onClick={this.onClick}>
+            <View className={styles.header}>
+                <UserInfo
+                  name={user.userName}
+                  avatar={user.avatar}
+                  location={position.address}
+                  view={`${viewCount}`}
+                  groupName={group?.groupName}
+                  time={createdAt}
+                  isEssence={isEssence}
+                  isPrice={isPrice}
+                  isRed={isRedPack}
+                  isReward={isReward}
+                />
+            </View>
+
+            {title && <View className={styles.title}>{title}</View>}
+
+            {this.renderThreadContent(data)}
+
+            {payType === 1 && <Button className={styles.button} type="primary" onClick={this.onPay}>
+              <Text className={styles.icon}>$</Text>
+              支付{price}元查看剩余内容
+            </Button>}
+
+            <BottomEvent
+              userImgs={likeReward.users}
+              wholeNum={likeReward.likePayCount || 0}
+              comment={likeReward.postCount || 0}
+              sharing={likeReward.shareCount || 0}
+              onShare={this.onShare}
+              onComment={this.onComment}
+              onPraise={this.onPraise}
+              isLiked={isLike}
+              tipData={{ postId, threadId }}
+            />
           </View>
-
-          {title && <View className={styles.title}>{title}</View>}
-
-          {this.renderThreadContent(data)}
-
-          {payType === 1 && <Button className={styles.button} type="primary" onClick={this.onPay}>
-            <Text className={styles.icon}>$</Text>
-            支付{price}元查看剩余内容
-          </Button>}
-
-          <BottomEvent
-            userImgs={likeReward.users}
-            wholeNum={likeReward.likePayCount || 0}
-            comment={likeReward.postCount || 0}
-            sharing={likeReward.shareCount || 0}
-            onShare={this.onShare}
-            onComment={this.onComment}
-            onPraise={this.onPraise}
-            isLiked={isLike}
-            tipData={{ postId, threadId }}
-          />
-        </View>
+        </Page>
       );
     }
 }

@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ImagePreviewer } from '@discuzq/design';
 import img from './index.module.scss';
 import { View, Text, Image } from '@tarojs/components';
+import Page from '@components/page';
 
 const Index = ({ imgData = [] }) => {
   console.log(imgData, '图片地址');
@@ -80,19 +81,21 @@ const Index = ({ imgData = [] }) => {
     );
   };
   return (
-    <View className={img.indexImage}>
-      <View className={img.imageBox}>
-        <HomeImg />
+    <Page>
+      <View className={img.indexImage}>
+        <View className={img.imageBox}>
+          <HomeImg />
+        </View>
+        <ImagePreviewer
+          visible={visible}
+          onClose={() => {
+            setVisible(false);
+          }}
+          imgUrls={imagePreviewers}
+          currentUrl={defaultImg}
+        />
       </View>
-      <ImagePreviewer
-        visible={visible}
-        onClose={() => {
-          setVisible(false);
-        }}
-        imgUrls={imagePreviewers}
-        currentUrl={defaultImg}
-      />
-    </View>
+    </Page>
   );
 };
 

@@ -3,6 +3,7 @@ import styles from './index.module.scss';
 import Tip from '../tip';
 import { Icon } from '@discuzq/design';
 import { View, Text } from '@tarojs/components';
+import Page from '@components/page';
 
 /**
  * 帖子底部内容
@@ -54,35 +55,37 @@ const Index = ({
     }
   ]
   return (
-    <View>
-      <View className={styles.user}>
-        {userImgs.length !== 0 ? <View className={styles.userImg}>
-          <View className={styles.portrait}>
-            <Tip tipData={tipData} imgs={imgDatas}></Tip>
+    <Page>
+      <View className={styles.box}>
+        <View className={styles.user}>
+          {userImgs.length !== 0 ? <View className={styles.userImg}>
+            <View className={styles.portrait}>
+              <Tip tipData={tipData} imgs={imgDatas}></Tip>
+            </View>
+            <p className={styles.numText}>
+              {wholeNum}
+            </p>
+          </View> : <View></View>}
+          <View className={styles.commentSharing}>
+            {comment > 0 && <View className={styles.commentNum}>{`${comment}条评论`}</View>}
+            {comment > 0 && sharing > 0 && <View className={styles.division}>·</View>}
+            {sharing > 0 && <View className={styles.commentNum}>{`${sharing}次分享`}</View>}
           </View>
-          <p className={styles.numText}>
-            {wholeNum}
-          </p>
-        </View> : <View></View>}
-        <View className={styles.commentSharing}>
-          {comment > 0 && <View className={styles.commentNum}>{`${comment}条评论`}</View>}
-          {comment > 0 && sharing > 0 && <View className={styles.division}>·</View>}
-          {sharing > 0 && <View className={styles.commentNum}>{`${sharing}次分享`}</View>}
+        </View>
+
+
+        <View className={styles.operation}>
+          {
+            postList.map((item, index) => (
+                <View key={index} className={styles.fabulous} onClick={item.event}>
+                  <Icon className={styles.icon} name={item.icon} size={14} color={`${item.name === '取消' ? '#2469f6' : ''}`}></Icon>
+                  <Text className={styles.fabulousPost}>{item.name}</Text>
+                </View>
+            ))
+          }
         </View>
       </View>
-
-
-      <View className={styles.operation}>
-        {
-          postList.map((item, index) => (
-              <View key={index} className={styles.fabulous} onClick={item.event}>
-                <Icon className={styles.icon} name={item.icon} size={14} color={`${item.name === '取消' ? '#2469f6' : ''}`}></Icon>
-                <Text className={styles.fabulousPost}>{item.name}</Text>
-              </View>
-          ))
-        }
-      </View>
-    </View>
+    </Page>
   );
 };
 export default React.memo(Index);

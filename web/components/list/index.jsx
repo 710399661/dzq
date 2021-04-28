@@ -12,7 +12,7 @@ import styles from './index.module.scss';
  * @prop {function} allowRefresh 是否启用上拉刷新
  */
 
-const List = ({ height, className = '', children, noMore = false, onRefresh, allowRefresh = true }) => {
+const List = ({ height, className = '', children, noMore = false, scrollTops = noop, onRefresh, allowRefresh = true }) => {
   const listWrapper = useRef(null);
   const isLoading = useRef(false);
   const [loadText, setLoadText] = useState('加载中...');
@@ -46,7 +46,7 @@ const List = ({ height, className = '', children, noMore = false, onRefresh, all
     const { clientHeight } = listWrapper.current;
     const { scrollHeight } = listWrapper.current;
     const { scrollTop } = listWrapper.current;
-
+    scrollTops(scrollTop);
     if ((scrollHeight <= clientHeight + scrollTop) && !isLoading.current) {
       isLoading.current = true;
       setLoadText('加载中...');
