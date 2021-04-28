@@ -2,6 +2,7 @@ import React, { useCallback } from 'react';
 
 import styles from './index.module.scss';
 import { View, Text } from '@tarojs/components';
+import Page from '@components/page';
 
 /**
  * 潮流话题
@@ -9,11 +10,13 @@ import { View, Text } from '@tarojs/components';
  * @prop {function} onItemClick 话题点击事件
  */
 const TrendingTopics = ({ data, onItemClick }) => (
+  <Page>
     <View className={styles.list}>
-    {data.map((item, index, arr) => (
-      <Topic key={index} index={index} data={item} onClick={onItemClick} footer={arr.length - index < 3} />
-    ))}
-  </View>
+      {data.map((item, index, arr) => (
+        <Topic key={index} index={index} data={item} onClick={onItemClick} footer={arr.length - index < 3} />
+      ))}
+    </View>
+  </Page>
 );
 
 

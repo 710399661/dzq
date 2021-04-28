@@ -1,10 +1,10 @@
-@import '@common/styles/fn/rem.scss';
 @import '@common/styles/variable/index.scss';
 
 .container {
   display: flex;
   flex-direction: row;
   align-items: center;
+  background: var(--color-white);
 }
 .inputWrapper {
   display: flex;

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Spin } from '@discuzq/design';
 import { View, Text, ScrollView } from '@tarojs/components';
 import styles from './index.module.scss';
+import Page from '@components/page';
 
 /**
  * 列表组件，集成上拉刷新能力
@@ -64,21 +65,23 @@ const List = ({ height, className = '', children, noMore = false, onRefresh, all
   }, 50);
 
   return (
-    <ScrollView 
-      scrollY 
-      className={`${styles.container} ${className}`} 
-      style={{ height }} 
-      onScrollToLower={onTouchMove}
-      lowerThreshold={80}
-    >
-      {children}
-      {allowRefresh && (
-            <View className={styles.footer}>
-              { loadText === '加载中...' && <Spin className={styles.spin} type="spinner" /> }
-              { loadText }
-            </View>
-      )}
-    </ScrollView>
+    <Page>
+      <ScrollView 
+        scrollY 
+        className={`${styles.container} ${className}`} 
+        style={{ height }} 
+        onScrollToLower={onTouchMove}
+        lowerThreshold={80}
+      >
+        {children}
+        {allowRefresh && (
+              <View className={styles.footer}>
+                { loadText === '加载中...' && <Spin className={styles.spin} type="spinner" /> }
+                { loadText }
+              </View>
+        )}
+      </ScrollView>
+    </Page>
   );
 };
 

@@ -1,4 +1,6 @@
+@import '@common/styles/variable/index.scss';
 .list {
   width: 100%;
   flex: 1;
+  background: var(--color-white);
 }
