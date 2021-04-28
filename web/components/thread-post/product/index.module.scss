@@ -42,6 +42,18 @@
         line-height: 30px;
         color: #e02433;
       }
+      .delete-icon {
+        position: absolute;
+        bottom: -3px;
+        right: -14px;
+        padding: 5px;
+      }
+      .delete-icon-pc {
+        position: absolute;
+        bottom: 26px;
+        right: 13px;
+        padding: 5px;
+      }
     }
   }
   .delete-icon {
