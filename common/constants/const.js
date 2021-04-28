@@ -47,42 +47,49 @@ const activeColor = '#2469f6';
 
 /**
  * 默认的操作栏 icon，TODO: 待更新
+ * canInsert：控制当前选项是否有发布权限
  */
 export const defaultIcon = [
   {
     name: 'SmilingFaceOutlined', // emoji
     active: activeColor,
     id: defaultOperation.emoji,
+    canInsert: true,
   },
   {
     name: 'AtOutlined', // @
     active: activeColor,
     id: defaultOperation.at,
-    type: THREAD_TYPE.at
+    type: THREAD_TYPE.at,
+    canInsert: true,
   },
   {
     name: 'SharpOutlined', // #
     active: activeColor,
     id: defaultOperation.topic,
-    type: THREAD_TYPE.topic
+    type: THREAD_TYPE.topic,
+    canInsert: true,
   },
   {
     name: 'PaperClipOutlined', // 附件
     active: activeColor,
     id: defaultOperation.attach,
-    type: THREAD_TYPE.file
+    type: THREAD_TYPE.file,
+    canInsert: false,
   },
   {
     name: 'WalletOutlined', // 红包
     active: activeColor,
     id: defaultOperation.redpacket,
-    type: THREAD_TYPE.redPacket
+    type: THREAD_TYPE.redPacket,
+    canInsert: false,
   },
   {
     name: 'DollarLOutlined', // 付费
     active: activeColor,
     id: defaultOperation.pay,
-    type: THREAD_TYPE.paid
+    type: THREAD_TYPE.paid,
+    canInsert: false,
   },
 ];
 
@@ -91,6 +98,7 @@ export const attachIcon = [
     name: 'PictureOutlinedBig',
     active: activeColor,
     type: THREAD_TYPE.image,
+    canInsert: false,
   },
   {
     name: 'VideoOutlined',
@@ -102,21 +110,25 @@ export const attachIcon = [
     data: {
       type: ATTACHMENT_TYPE.video,
     },
+    canInsert: false,
   },
   {
     name: 'MicroOutlined',
     active: activeColor,
     type: THREAD_TYPE.voice,
+    canInsert: false,
   },
   {
     name: 'ShoppingCartOutlined',
     active: activeColor,
     type: THREAD_TYPE.goods,
+    canInsert: false,
   },
   {
     name: 'QuestionOutlined',
     active: activeColor,
     type: THREAD_TYPE.reward,
+    canInsert: false,
   },
 ];
 
