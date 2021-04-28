@@ -2,26 +2,27 @@
  * 切换付费表单
  *手风琴组件待优化
  */
-import React, { memo } from 'react'; 
-import { Dropdown, Icon } from '@discuzq/design'; 
-import styles from './index.module.scss'; 
+import React, { memo } from 'react';
+import { Dropdown, Icon } from '@discuzq/design';
+import styles from './index.module.scss';
 
-import PropTypes from 'prop-types'; 
+import PropTypes from 'prop-types';
 
 
-const PayType = ({ confirm }) => {
+const PayType = ({ confirm, children, menus }) => {
     const handleValue = (e) => {
         confirm(e);
     };
     const menu = () => <Dropdown.Menu>
-        <Dropdown.Item id="1">帖子付费</Dropdown.Item>
-        <Dropdown.Item id="2" >附件付费</Dropdown.Item>
+        {menus.map(item => {
+            return <Dropdown.Item id={item.id} >{item.txt}</Dropdown.Item>
+        })}
     </Dropdown.Menu>;
 
     return (
         <div className={styles['pay-type-wrapper']}>
             <Dropdown menu={menu()} style={{ display: 'inline-block', marginLeft: '40px' }} onChange={key => handleValue(key)}>
-                <Icon className={styles['title-top-right']} name="LikeOutlined" size={20} color="#8490a8"></Icon>
+                {children || <Icon className={styles['title-top-right']} name="LikeOutlined" size={20} color="#8490a8"></Icon>}
             </Dropdown>
         </div>
     );
@@ -35,6 +36,7 @@ PayType.propTypes = {
 // 设置props默认参数
 PayType.defaultProps = {
     confirm: () => { },
+    menus: [{ id: 1, txt: '帖子付费' }, { id: 2, txt: '附件付费' }],
 };
 
 export default memo(PayType);

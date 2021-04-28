@@ -15,6 +15,7 @@ import { inject, observer } from 'mobx-react';
 import PropTypes from 'prop-types';
 import DDialog from '@components/dialog';
 
+@inject('site')
 @inject('threadPost')
 @observer
 class AtSelect extends Component {
@@ -111,7 +112,8 @@ class AtSelect extends Component {
   };
 
   render() {
-    const { visible, threadPost } = this.props;
+    const { visible, threadPost, site } = this.props;
+    const { platform } = site;
     const data = threadPost.follows || [];
     const content = (
       <div className={styles.wrapper}>
@@ -170,13 +172,14 @@ class AtSelect extends Component {
 
     return (
       <Popup
-        className={`${styles.popup}`}
+        className={platform === 'pc' ? '' : styles.popup}
         position="center"
         visible={visible}
       >
         {content}
       </Popup>
-    );
+    )
+
   }
 }
 
@@ -193,11 +196,11 @@ AtSelect.propTypes = {
 AtSelect.defaultProps = {
   data: [],
   visible: false,
-  onSearch: () => {},
-  onCancel: () => {},
-  getAtList: () => {},
-  onScrollTop: () => {},
-  onScrollBottom: () => {},
+  onSearch: () => { },
+  onCancel: () => { },
+  getAtList: () => { },
+  onScrollTop: () => { },
+  onScrollBottom: () => { },
 };
 
 export default AtSelect;

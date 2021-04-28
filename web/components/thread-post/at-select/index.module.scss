@@ -3,18 +3,7 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.popup {
-  :global {
-    .dzq-popup__overlay {
-      background-color: #fff;
-    }
-  }
-}
-
-.wrapper {
-  position: relative;
-  height: 100vh;
-
+@mixin name() {
   :global {
     .dzq-input {
       box-sizing: border-box;
