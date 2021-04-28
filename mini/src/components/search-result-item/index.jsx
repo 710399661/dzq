@@ -3,6 +3,7 @@ import React, { useCallback } from 'react';
 import ThreadContent from '@components/thread';
 import styles from './index.module.scss';
 import { View, Text } from '@tarojs/components';
+import Page from '@components/page';
 
 /**
  * 话题组件
@@ -15,14 +16,16 @@ export const Topic = ({ data, onClick }) => {
   }, [data, onClick]);
 
   return (
-    <View className={styles.topic} onClick={click}>
-      <View className={styles.title}>{data.content || '暂无内容'}</View>
-      <View className={styles.content}>{data.content || ''}</View>
-      <View className={styles.tags}>
-        <View className={styles.tag}>热度{data.viewCount || 0}</View>
-        <View className={styles.tag}>内容{data.threadCount || 0}</View>
+    <Page>
+      <View className={styles.topic} onClick={click}>
+        <View className={styles.title}>{data.content || '暂无内容'}</View>
+        <View className={styles.content}>{data.content || ''}</View>
+        <View className={styles.tags}>
+          <View className={styles.tag}>热度{data.viewCount || 0}</View>
+          <View className={styles.tag}>内容{data.threadCount || 0}</View>
+        </View>
       </View>
-    </View>
+    </Page>
   );
 };
 

@@ -3,6 +3,7 @@ import Avatar from '@components/avatar';
 
 import styles from './index.module.scss';
 import { View, Text } from '@tarojs/components';
+import Page from '@components/page';
 
 /**
  * 活跃用户
@@ -10,23 +11,25 @@ import { View, Text } from '@tarojs/components';
  * @prop {function} onItemClick 用户点击事件
  */
 const ActiveUsers = ({ data, onItemClick }) => (
-  <View className={styles.list}>
-    {data.length > 0
-      && Array(Math.ceil(data.length / 5))
-        .fill('')
-        .map((v, rowIndex, rowArr) => (
-          <View key={rowIndex} className={`${styles.itemRow} ${rowIndex === rowArr.length - 1 ? styles.lastRow : ''}`}>
-            {Array(5)
-              .fill('')
-              .map((v, index) => {
-                const prevIndex = rowIndex * 5;
-                const user = data[index + prevIndex];
-                if (!user) return null;
-                return <User key={index} data={user} onClick={onItemClick} />;
-              })}
-          </View>
-        ))}
-  </View>
+  <Page>
+    <View className={styles.list}>
+      {data.length > 0
+        && Array(Math.ceil(data.length / 5))
+          .fill('')
+          .map((v, rowIndex, rowArr) => (
+            <View key={rowIndex} className={`${styles.itemRow} ${rowIndex === rowArr.length - 1 ? styles.lastRow : ''}`}>
+              {Array(5)
+                .fill('')
+                .map((v, index) => {
+                  const prevIndex = rowIndex * 5;
+                  const user = data[index + prevIndex];
+                  if (!user) return null;
+                  return <User key={index} data={user} onClick={onItemClick} />;
+                })}
+            </View>
+          ))}
+    </View>
+  </Page>
 );
 
 /**

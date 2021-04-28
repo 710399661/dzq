@@ -1,7 +1,7 @@
 import React, { createRef } from 'react';
 import { PullDownRefresh, ScrollView } from '@discuzq/design';
 import { View, Text } from '@tarojs/components';
-
+import Page from '@components/page';
 import styles from './index.module.scss';
 
 /**
@@ -62,25 +62,27 @@ class List extends React.PureComponent {
     const composeClassName = `${styles.container} ${containerClassName || styles.list}`;
 
     return (
-      <View className={composeClassName} ref={this.listRef}>
-        {!!height && (
-          <PullDownRefresh onRefresh={onRefresh} isFinished={!refreshing} height={height}>
-            <ScrollView
-              height={height}
-              rowCount={data.length}
-              rowData={data}
-              rowRenderer={renderItem || renderView}
-              renderBottom={renderView}
-              isRowLoaded={emptyFunction}
-              onPullingUp={emptyFunction}
-              onScrollBottom={onScrollBottom}
-              {...props}
-            >
-              {chlidren}
-            </ScrollView>
-          </PullDownRefresh>
-        )}
-      </View>
+      <Page>
+        <View className={composeClassName} ref={this.listRef}>
+          {!!height && (
+            <PullDownRefresh onRefresh={onRefresh} isFinished={!refreshing} height={height}>
+              <ScrollView
+                height={height}
+                rowCount={data.length}
+                rowData={data}
+                rowRenderer={renderItem || renderView}
+                renderBottom={renderView}
+                isRowLoaded={emptyFunction}
+                onPullingUp={emptyFunction}
+                onScrollBottom={onScrollBottom}
+                {...props}
+              >
+                {chlidren}
+              </ScrollView>
+            </PullDownRefresh>
+          )}
+        </View>
+      </Page>
     );
   }
 }

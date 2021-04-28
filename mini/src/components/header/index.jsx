@@ -3,6 +3,7 @@ import styles from './index.module.scss';
 import { Icon } from '@discuzq/design';
 import Router from '@discuzq/sdk/dist/router';
 import { View, Text } from '@tarojs/components';
+import Page from '@components/page';
 
 export default function H5Header(props) {
   const { isBackCustom } = props;
@@ -25,21 +26,23 @@ export default function H5Header(props) {
   }, []);
 
   return (
-    <View className={styles.header}>
-        <View className={styles.headerContent}>
-            <View onClick={gobackClickHandle} className={styles.left}>返回</View>
-            <View className={styles.right}>
-                <Icon onClick={() => {
-                  iconClickHandle('home');
-                }} name="HomeOutlined" color="#C4C9D6" size={20} />
-                <Icon onClick={() => {
-                  iconClickHandle('msg');
-                }} name="MessageOutlined" color="#C4C9D6" size={20} />
-                <Icon onClick={() => {
-                  iconClickHandle('user');
-                }} name="ProfessionOutlined" color="#C4C9D6" size={20} />
-            </View>
-        </View>
-    </View>
+    <Page>
+      <View className={styles.header}>
+          <View className={styles.headerContent}>
+              <View onClick={gobackClickHandle} className={styles.left}>返回</View>
+              <View className={styles.right}>
+                  <Icon onClick={() => {
+                    iconClickHandle('home');
+                  }} name="HomeOutlined" color="#C4C9D6" size={20} />
+                  <Icon onClick={() => {
+                    iconClickHandle('msg');
+                  }} name="MessageOutlined" color="#C4C9D6" size={20} />
+                  <Icon onClick={() => {
+                    iconClickHandle('user');
+                  }} name="ProfessionOutlined" color="#C4C9D6" size={20} />
+              </View>
+          </View>
+      </View>
+    </Page>
   );
 }

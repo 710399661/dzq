@@ -3,6 +3,7 @@ import { Input, Icon } from '@discuzq/design';
 
 import styles from './index.module.scss';
 import { View, Text } from '@tarojs/components';
+import Page from '@components/page';
 
 /**
  * 搜索输入框
@@ -17,25 +18,27 @@ const SearchInput = ({ onSearch, onCancel, defaultValue = '', isShowCancel = tru
   const [value, setValue] = React.useState(defaultValue);
 
   return (
-    <View className={styles.container}>
-      <View className={styles.inputWrapper}>
-        <Icon name="SearchOutlined" size={16} />
-        <Input
-          clearable={true}
-          value={value}
-          onEnter={e => onSearch(e.target.value)}
-          onChange={e => setValue(e.target.value)}
-          className={styles.input}
-        />
+    <Page>
+      <View className={styles.container}>
+        <View className={styles.inputWrapper}>
+          <Icon name="SearchOutlined" size={16} />
+          <Input
+            clearable={true}
+            value={value}
+            onEnter={e => onSearch(e.target.value)}
+            onChange={e => setValue(e.target.value)}
+            className={styles.input}
+          />
+        </View>
+        {
+          isShowCancel && (
+            <View className={styles.cancel} onClick={() => {onSearch(value)}}>
+              搜索
+            </View>
+          )
+        }
       </View>
-      {
-        isShowCancel && (
-          <View className={styles.cancel} onClick={() => {onSearch(value)}}>
-            搜索
-          </View>
-        )
-      }
-    </View>
+    </Page>
   );
 };
 
