@@ -14,6 +14,7 @@ import Page from '@components/page';
 
 @inject('index')
 @inject('site')
+@inject('user')
 @inject('thread')
 @inject('threadPost')
 @observer
@@ -38,6 +39,7 @@ class Index extends Component {
   componentWillMount() { }
 
   async componentDidMount() {
+    this.redirectToHome();
     await this.fetchCategories(); // 请求分类
     const { params } = getCurrentInstance().router;
     const id = parseInt(params.threadId);
@@ -49,10 +51,15 @@ class Index extends Component {
     }
   }
 
+  componentDidUpdate() {
+    this.redirectToHome();
+  }
+
   componentWillUnmount() {
-    // 卸载发帖页时清理数据
+    // 卸载发帖页时清理定时器，重置发帖数据
+    const { resetPostData } = this.props.threadPost;
+    resetPostData();
     clearInterval(this.timer);
-    this.resetData();
   }
 
   componentDidShow() { }
@@ -62,6 +69,14 @@ class Index extends Component {
   // handle
   postToast = (title, icon = 'none', duration = 2000) => { // toast
     Taro.showToast({ title, icon, duration });
+  }
+
+  redirectToHome = () => { // 检查发帖权限，没有则重定向首页
+    const { permissions } = this.props.user;
+    if (permissions && !permissions.createThread?.enable) {
+      this.postToast('暂无发帖权限');
+      Taro.redirectTo({ url: '/pages/index/index' })
+    }
   }
 
   async fetchCategories() { // 若当前store内分类列表数据为空，则主动请求分类
@@ -317,29 +332,8 @@ class Index extends Component {
     }
   }
 
-  resetData = () => {
-    const { setPostData } = this.props.threadPost;
-    setPostData({
-      title: '',
-      categoryId: 0,
-      anonymous: 0,
-      draft: 0,
-      price: 0,
-      attachmentPrice: 0,
-      freeWords: 1,
-      position: {},
-      contentText: '',
-      audio: {},
-      rewardQa: {},
-      product: {},
-      redpacket: {},
-      video: {},
-      images: {},
-      files: {},
-    })
-  }
-
   render() {
+    const { permissions } = this.props.user;
     const { categories } = this.props.index;
     const { postData, setPostData, createThread } = this.props.threadPost;
     const { rewardQa, redpacket, video, product, position } = postData;
@@ -380,9 +374,11 @@ class Index extends Component {
           {/* 工具栏区域、include各种插件触发图标、发布等 */}
           <View className={styles['toolbar']}>
             <View className={styles['location-bar']}>
-              <Position currentPosition={position} positionChange={(position) => {
-                setPostData({ position });
-              }} />
+              {permissions?.insertPosition?.enable &&
+                <Position currentPosition={position} positionChange={(position) => {
+                  setPostData({ position });
+                }} />
+              }
               <Text className={styles['text-length']}>{`还能输入${contentTextLength}个字`}</Text>
             </View>
 
@@ -414,12 +410,14 @@ class Index extends Component {
               }
             </View>
             <PluginToolbar
+              permissions={permissions}
               clickCb={(item) => {
                 this.handlePluginClick(item);
               }}
               onCategoryClick={() => this.setState({ showClassifyPopup: true })}
             />
             <DefaultToolbar
+              permissions={permissions}
               onPluginClick={(item) => {
                 this.handlePluginClick(item);
               }}
