@@ -3,18 +3,7 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.popup {
-  :global {
-    .dzq-popup__overlay {
-      background-color: #fff;
-    }
-  }
-}
-
-.wrapper {
-  position: relative;
-  height: 100vh;
-
+@mixin name() {
   :global {
     .dzq-input {
       box-sizing: border-box;
@@ -138,4 +127,28 @@
       }
     }
   }
+}
+.popup {
+  :global {
+    .dzq-popup__overlay {
+      background-color: #fff;
+    }
+  }
+}
+
+// pc样式
+.wrapper-pc {
+  position: relative;
+  margin: 0 auto;
+  width: 620px;
+  height: 660px;
+  // overflow-y: auto;
+  background-color: #fff;
+  @include name();
+
+}
+.wrapper {
+  position: relative;
+  height: 100vh;
+  @include name();
 }

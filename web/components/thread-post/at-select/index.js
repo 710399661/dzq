@@ -14,6 +14,7 @@ import styles from './index.module.scss';
 import { inject, observer } from 'mobx-react';
 import PropTypes from 'prop-types';
 
+@inject('site')
 @inject('threadPost')
 @observer
 class AtSelect extends Component {
@@ -109,16 +110,16 @@ class AtSelect extends Component {
   };
 
   render() {
-    const { visible, threadPost } = this.props;
+    const { visible, threadPost, site } = this.props;
+    const { platform } = site;
     const data = threadPost.follows || [];
-
     return (
       <Popup
-        className={`${styles.popup}`}
+        className={platform === 'pc' ? '' : styles.popup}
         position="center"
         visible={visible}
       >
-        <div className={styles.wrapper}>
+        <div className={platform === 'pc' ? styles['wrapper-pc'] : styles.wrapper}>
           {/* 搜索框 */}
           <Input
             value={this.state.keywords}
@@ -160,7 +161,8 @@ class AtSelect extends Component {
           </div>
         </div >
       </Popup>
-    );
+    )
+
   }
 }
 
@@ -177,11 +179,11 @@ AtSelect.propTypes = {
 AtSelect.defaultProps = {
   data: [],
   visible: false,
-  onSearch: () => {},
-  onCancel: () => {},
-  getAtList: () => {},
-  onScrollTop: () => {},
-  onScrollBottom: () => {},
+  onSearch: () => { },
+  onCancel: () => { },
+  getAtList: () => { },
+  onScrollTop: () => { },
+  onScrollBottom: () => { },
 };
 
 export default AtSelect;
