@@ -113,7 +113,7 @@ export default class index extends Component {
         <CommonPayoffPwd whetherIsShowPwdBox={true} list={list} updatePwd={this.updatePwd} />
         {/* 关闭按钮 */}
         <div className={styles.payBoxCloseIcon} onClick={this.handleCancel}>
-          <Icon name="PaperClipOutlined" size={16} />
+          <Icon name="CloseOutlined" size={14} />
         </div>
       </div>
     );

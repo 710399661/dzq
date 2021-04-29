@@ -226,7 +226,7 @@ export default class index extends Component {
             onClick={this.onClose}
             className={styles.paymentCloseBtn}
           >
-            X
+            <Icon name="CloseOutlined" size={14} />
           </div>
         </div>
       </div>
