@@ -11,6 +11,7 @@ import styles from './index.module.scss';
 import DDialog from '@components/dialog';
 import PropTypes from 'prop-types';
 
+@inject('site')
 @inject('threadPost')
 @observer
 class TopicSelect extends Component {
@@ -106,7 +107,8 @@ class TopicSelect extends Component {
   }
 
   render() {
-    const { visible = false, threadPost, cancelTopic } = this.props;
+    const { visible = false, threadPost, cancelTopic, site} = this.props;
+    const { platform } = site;
     const { topics = [] } = threadPost;
     const content = (
       <div className={styles.wrapper}>

@@ -37,6 +37,31 @@ const maxCount = 5000;
 @inject('thread')
 @observer
 class ThreadCreate extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      emoji: {},
+      // 分类选择显示状态
+      categoryChooseShow: false,
+      atList: [],
+      topic: '',
+      isVditorFocus: false,
+      // 当前默认工具栏的操作 @common/constants/const defaultOperation
+      currentDefaultOperation: '',
+      // 当前附件工具栏的操作显示交互状态
+      currentAttachOperation: false,
+      // 解析完后显示商品信息
+      productShow: false,
+      // 语音贴上传成功的语音地址
+      audioSrc: '',
+      paySelectText: ['帖子付费', '附件付费'],
+      curPaySelect: '',
+      count: 0,
+      draftShow: false,
+      titleShow:true,
+      // 顶部标题的显示
+    };
+  }
   componentDidMount() {
     window.addEventListener('scroll', this.handler);
   }
@@ -44,6 +69,152 @@ class ThreadCreate extends React.Component {
   componentWillUnmount() {
     window.removeEventListener('scroll', this.handler);
   }
+
+  getPostDataFromLocal() {
+    const postData = localData.getThreadPostDataLocal();
+    localData.removeThreadPostDataLocal();
+    return postData;
+  }
+
+  setPostData(data) {
+    const { threadPost } = this.props;
+    threadPost.setPostData(data);
+  }
+
+  async fetchCategories() {
+    const { index, thread, threadPost } = this.props;
+    let { categories } = index;
+    if (!categories || (categories && categories.length === 0)) {
+      categories = await index.getReadCategories();
+    }
+    // 如果是编辑操作，需要获取链接中的帖子id，通过帖子id获取帖子详情信息
+    const { query } = this.props.router;
+    if (query && query.id) {
+      const id = Number(query.id);
+      let ret = {};
+      if (id === (thread.threadData && thread.threadData.id) && thread.threadData) {
+        ret.data = thread.threadData;
+        ret.code = 0;
+      } else ret = await thread.fetchThreadDetail(id);
+      if (ret.code === 0) {
+        const { categoryId } = ret.data;
+        this.setCategory(categoryId);
+        threadPost.formatThreadDetailToPostData(ret.data);
+      } else {
+        Toast.error({ content: ret.msg });
+      }
+    }
+  }
+
+  setCategory(categoryId) {
+    const categorySelected = this.props.index.getCategorySelectById(categoryId);
+    this.props.threadPost.setCategorySelected(categorySelected);
+  }
+
+  // 处理录音完毕后的音频上传
+  handleAudioUpload = async (blob) => {
+    const formData = new FormData();
+    formData.append('file', blob);
+    formData.append('type', ATTACHMENT_TYPE.audio);
+    const res = await createAttachment(formData);
+    const { code, data } = res;
+    if (code === 0) {
+      // 拼接不是很对，联调时和后台对一下，先本地模拟一下
+      // const audioSrc = `/${data.file_path}${data.attachment}`;
+      const audioSrc = window.URL.createObjectURL(blob);
+      this.setState({
+        audioSrc,
+      });
+      this.setPostData({ audio: data, audioSrc });
+    }
+  }
+
+  handleEmojiClick = (emoji) => {
+    this.setState({ emojiShow: false, emoji, currentDefaultOperation: '' });
+  };
+
+  handleCategoryClick = () => {
+    this.setState({ categoryChooseShow: true });
+  };
+
+  handleAttachClick = (item) => {
+    this.setState({ currentAttachOperation: item.type });
+  };
+
+  handleUploadChange = (fileList, type) => {
+    const { postData } = this.props.threadPost;
+    const { images, files } = postData;
+    const changeData = {};
+    (fileList || []).map((item) => {
+      let tmp = images[item.uid];
+      if (type === THREAD_TYPE.file) tmp = files[item.uid];
+      if (tmp) changeData[item.uid] = tmp;
+      return item;
+    });
+    if (type === THREAD_TYPE.image) this.setPostData({ images: changeData });
+    if (type === THREAD_TYPE.file) this.setPostData({ files: changeData });
+  };
+
+  handleUploadComplete = (ret, file, type) => {
+    const { uid } = file;
+    const { data } = ret;
+    const { postData } = this.props.threadPost;
+    const { images, files } = postData;
+    if (type === THREAD_TYPE.image) images[uid] = data;
+    if (type === THREAD_TYPE.file) files[uid] = data;
+    this.setPostData({ images, files });
+  }
+
+  handleVideoUploadComplete = (ret, file) => {
+    // 上传视频
+    const { fileId, video } = ret;
+    this.setPostData({
+      video: {
+        id: fileId,
+        thumbUrl: video.url,
+        type: file.type,
+      },
+    });
+  }
+
+  handleVditorChange = (vditor) => {
+    this.setState({titleShow:false})
+    if (vditor) {
+      const htmlString = vditor.getHTML();
+      this.setPostData({ contentText: htmlString });
+    }
+  };
+
+  handleAtListChange = (atList) => {
+    this.setState({ atList });
+  }
+
+  submit = async (isDraft) => {
+    const { postData } = this.props.threadPost;
+    if (!isDraft && !postData.contentText) {
+      Toast.info({ content: '请填写您要发布的内容' });
+      return;
+    }
+    if (!isDraft && this.state.count > maxCount) {
+      Toast.info({ content: `输入的内容不能超过${maxCount}字` });
+      return;
+    }
+    Toast.loading({ content: isDraft ? '保存草稿中...' : '创建中...' });
+    const { threadPost, thread } = this.props;
+    const threadId = this.props.router.query.id || '';
+    let ret = {};
+    if (threadId) ret = await threadPost.updateThread(threadId);
+    else ret = await threadPost.createThread();
+    const { code, data, msg } = ret;
+    if (code === 0) {
+      thread.setThreadData(data);
+      if (!isDraft) this.props.router.replace(`/thread/${data.threadId}`);
+      return true;
+    }
+    Toast.error({ content: msg });
+
+    return false;
+  };
 
   handleDraft = async (val) => {
     this.props.handleSetState({ draftShow: false });
@@ -154,7 +325,7 @@ class ThreadCreate extends React.Component {
         <div className={styles['post-inner']}>
           {/* 标题 */}
           <Title
-            isDisplay={true}
+            isDisplay={this.state.titleShow}
             title={postData.title}
             onChange={title => this.props.setPostData({ title })}
             onFocus={this.setBottomFixed}

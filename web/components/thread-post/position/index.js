@@ -87,10 +87,10 @@ const Position = (props) => {
       onClose={
         () => setCurrentPosition({ location: '添加位置' })
       }
-      className={styles.tag}
+      className={currentPosition.location ? styles.tag : styles.taggray}
     >
-      <Icon name="PositionOutlined" color="#2469F6" size={12} />
-      {currentPosition.location || '添加位置'}
+      <Icon name="PositionOutlined" color={currentPosition.location ? "#2469F6" : "#4f5a70"} size={12} />
+      {currentPosition.location || '你在哪里？'}
     </Tag>
   );
 };
@@ -110,7 +110,7 @@ Position.defaultProps = {
   },
   // TODO: 待改成从 forum 中取
   key: 'FF7BZ-27T3X-C574Z-73YBG-FGAJ2-4CF7I',
-  onChange: () => {},
+  onChange: () => { },
 };
 
 export default memo(withRouter(Position));
