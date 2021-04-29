@@ -28,15 +28,15 @@ const Title = ({ title, placeholder, isDisplay, onChange,  onFocus, onBlur, ...p
 
   return (
     <div className={`${isDisplay ? '' : styles['is-display']}`}>
-      <Input
-        className={`${styles.title} ${isDisplay ? styles['is-display'] : ''}`}
-        value={titleVal}
-        placeholder={placeholder}
-        onChange={e => setTitleVal(e.target.value)}
-        onFocus={onFocus}
-        onBlur={onBlur}
-        {...props}
-      />
+    <Input
+      className={`${styles.title} `}
+      value={titleVal}
+      placeholder={placeholder}
+      onChange={e => setTitleVal(e.target.value)}
+      onFocus={onFocus}
+      onBlur={onBlur}
+      {...props}
+    />
     </div>
   );
 };
@@ -53,7 +53,7 @@ Title.propTypes = {
 // 设置props默认类型
 Title.defaultProps = {
   title: '',
-  isDisplay: false,
+  isDisplay: true,
   placeholder: '标题(可选)',
   onChange: () => { },
   onFocus: () => { },
