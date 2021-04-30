@@ -84,14 +84,12 @@ const Position = (props) => {
       closeable
       size="md"
       onClick={choosePosition}
-      onClose={
-        () => setCurrentPosition({ location: '添加位置' })
-      }
-      className={styles.tag}
-    >
-      <Icon name="PositionOutlined" color="#2469F6" size={12} />
-      {currentPosition.location || '添加位置'}
-    </Tag>
+      onClose={ () => setCurrentPosition({ location: '添加位置' }) }
+      className={currentPosition.location ? styles.tag : styles.taggray}
+      >
+        <Icon name="PositionOutlined" color={currentPosition.location ? "#2469F6" : "#4f5a70"} size={12} />
+        {currentPosition.location || '你在哪里？'}
+      </Tag>
   );
 };
 

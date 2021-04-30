@@ -14,7 +14,6 @@ import PropTypes from 'prop-types';
 const Title = ({ title, placeholder, isDisplay, onChange,  onFocus, onBlur, ...props }) => {
   // state 标题值
   const [titleVal, setTitleVal] = useState('');
-
   // hooks
   useEffect(() => {
     // 设置标题回显
@@ -29,7 +28,7 @@ const Title = ({ title, placeholder, isDisplay, onChange,  onFocus, onBlur, ...p
   return (
     <div className={`${isDisplay ? '' : styles['is-display']}`}>
       <Input
-        className={`${styles.title} ${isDisplay ? styles['is-display'] : ''}`}
+        className={styles.title}
         value={titleVal}
         placeholder={placeholder}
         onChange={e => setTitleVal(e.target.value)}

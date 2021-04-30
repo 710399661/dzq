@@ -68,13 +68,13 @@ export const defaultIcon = [
   },
   {
     name: 'PaperClipOutlined', // 附件
-    active: activeColor,
+    active: '#3ac15f',
     id: defaultOperation.attach,
     type: THREAD_TYPE.file,
   },
   {
     name: 'WalletOutlined', // 红包
-    active: activeColor,
+    active: '#e02433',
     id: defaultOperation.redpacket,
     type: THREAD_TYPE.redPacket,
   },
