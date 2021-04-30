@@ -1,13 +1,11 @@
-.tag {
+@mixin tagcolor(){
   display: inline-flex;
   height: 25px;
   line-height: 24px;
   padding: 4px 8px;
   font-size: 12px;
-  color: #2469f6;
   border: none;
   border-radius: 5px;
-  background: #e8f0fe;
   align-items: center;
   cursor: pointer;
   :global {
@@ -18,4 +16,14 @@
       margin-right: 0;
     }
   }
+}
+.tag {
+  @include tagcolor();
+  color: #2469f6;
+  background: #e8f0fe;
+}
+.taggray{
+  @include tagcolor();
+  color: #4f5a70;
+  background: #f0f1f3;
 }

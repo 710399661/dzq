@@ -32,6 +32,7 @@ import Router from '@discuzq/sdk/dist/router';
 
 const maxCount = 5000;
 
+@inject('site')
 @inject('threadPost')
 @inject('site')
 @inject('index')
@@ -93,9 +94,9 @@ class ThreadCreate extends React.Component {
   }
 
   render() {
-    const { threadPost, index, user } = this.props;
+    const { threadPost, index, user, site } = this.props;
     const { threadExtendPermissions, permissions } = user;
-
+    const { platform } = site;
     const { postData } = threadPost;
     const { emoji, topic, atList, currentDefaultOperation, currentAttachOperation, categoryChooseShow } = this.props;
     const category = ((index.categories && index.categories.slice()) || []).filter(item => item.name !== '全部');
@@ -159,7 +160,7 @@ class ThreadCreate extends React.Component {
         <div className={styles['post-inner']}>
           {/* 标题 */}
           <Title
-            isDisplay={true}
+            isDisplay={platform === 'pc' ? true : this.props.titleShow}
             title={postData.title}
             onChange={title => this.props.setPostData({ title })}
             onFocus={this.setBottomFixed}
