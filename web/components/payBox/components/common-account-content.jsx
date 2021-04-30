@@ -8,6 +8,21 @@ import { ORDER_TRADE_TYPE } from '../../../../common/constants/payBoxStoreConsta
 @inject('payBox')
 @observer
 export default class CommonAccountContent extends Component {
+
+  constructor(props) {
+    super(props)
+    this.state = {
+      combine_payment: [
+        {
+          type: ORDER_TRADE_TYPE.RED_PACKET, // 表示红包
+        },
+        {
+          type: ORDER_TRADE_TYPE.POST_REWARD, // 表示悬赏
+        }
+      ]
+    }
+  }
+
   /**
    * 渲染不同交易类型
    * @param {String} type
@@ -31,6 +46,8 @@ export default class CommonAccountContent extends Component {
       case ORDER_TRADE_TYPE.COMBIE_PAYMENT:
         value = '红包+悬赏'
         break
+      case ORDER_TRADE_TYPE.RED_PACKET://表示红包
+        value = '红包'
       default:
         break;
     }
@@ -39,6 +56,7 @@ export default class CommonAccountContent extends Component {
 
   // 转换金额小数
   transMoneyToFixed = (num) => {
+    if (!num) return ''
     return Number(num).toFixed(2);
   };
 
@@ -47,8 +65,9 @@ export default class CommonAccountContent extends Component {
   }
 
   render() {
+    const { combine_payment = [] } = this.state
     const { currentPaymentData = {} } = this.props;
-    const { type, amount, isAnonymous, title } = currentPaymentData;
+    const { type, amount, isAnonymous, title, redAmount, rewardAmount } = currentPaymentData;
     const { platform } = this.props?.site;
 
     return (
@@ -57,33 +76,70 @@ export default class CommonAccountContent extends Component {
         <div className={styles.amountTitle} style={{ textAlign: platform === 'pc' ? 'center' : 'left' }}>确认金额</div>
         {/* 主要内容区域 */}
         <div className={styles.amountContent}>
-          <div className={styles.acExplain}>
-            <span className={styles.acExplainLabel}>交易类型</span>{' '}
-            <span className={styles.acExplainValue}>{this.renderDiffTradeType(type)}</span>
-            {/* {
-              type === ORDER_TRADE_TYPE.COMBIE_PAYMENT && (
-                <span></span>
-              )
-            } */}
-          </div>
-          <Divider className={styles.acExplainDivider} />
-          <div className={styles.acExplain}>
-            <span className={styles.acExplainLabel}>商品名称</span>{' '}
-            <span className={styles.acExplainValue}>{title}</span>
-          </div>
-          <Divider className={styles.acExplainDivider} />
-          <div className={styles.acExplain}>
-            <span className={styles.acExplainLabel}>支付金额</span>
-            <span className={styles.acExplainNum}>￥{this.transMoneyToFixed(amount)}</span>
-          </div>
           {
-            type === ORDER_TRADE_TYPE.REGEISTER_SITE &&
-            (
-              <div className={styles.acExplain}>
-                <Checkbox checked={this.props.payBox.isAnonymous} onChange={this.handleChangeIsAnonymous} /> 隐藏我的付费信息
-              </div>
-            )}
-          <Divider className={styles.acExplainDivider} />
+            type === ORDER_TRADE_TYPE.COMBIE_PAYMENT ? (
+              <>
+                {
+                  combine_payment.map((item,index) => {
+                    let numberValue = item.type === ORDER_TRADE_TYPE.RED_PACKET ? redAmount : rewardAmount
+                    return (
+                      <>
+                        <div className={styles.acExplain}>
+                          <span className={styles.acExplainLabel}>交易类型</span>{' '}
+                          <span className={styles.acExplainValue}>{this.renderDiffTradeType(item.type)}</span>
+                        </div>
+                        <Divider className={styles.acExplainDivider} />
+                        <div className={styles.acExplain}>
+                          <span className={styles.acExplainLabel}>商品名称</span>{' '}
+                          <span className={styles.acExplainValue}>{title}</span>
+                        </div>
+                        <Divider className={styles.acExplainDivider} />
+                        <div className={styles.acExplain}>
+                          <span className={styles.acExplainLabel}>支付金额</span>
+                          <span className={styles.acExplainNum}>￥{this.transMoneyToFixed(numberValue)}</span>
+                        </div>
+                        {
+                          type === ORDER_TRADE_TYPE.REGEISTER_SITE &&
+                          (
+                            <div className={styles.acExplain}>
+                              <Checkbox checked={this.props.payBox.isAnonymous} onChange={this.handleChangeIsAnonymous} /> 隐藏我的付费信息
+                            </div>
+                          )}
+                        <Divider className={styles.acExplainDivider} />
+                        {index === 0 && <div className={styles.combineAmount}></div>}
+                      </>
+                    )
+                  })
+                }
+              </>
+            ) : (
+              <>
+                <div className={styles.acExplain}>
+                  <span className={styles.acExplainLabel}>交易类型</span>{' '}
+                  <span className={styles.acExplainValue}>{this.renderDiffTradeType(type)}</span>
+                </div>
+                <Divider className={styles.acExplainDivider} />
+                <div className={styles.acExplain}>
+                  <span className={styles.acExplainLabel}>商品名称</span>{' '}
+                  <span className={styles.acExplainValue}>{title}</span>
+                </div>
+                <Divider className={styles.acExplainDivider} />
+                <div className={styles.acExplain}>
+                  <span className={styles.acExplainLabel}>支付金额</span>
+                  <span className={styles.acExplainNum}>￥{this.transMoneyToFixed(amount)}</span>
+                </div>
+                {
+                  type === ORDER_TRADE_TYPE.REGEISTER_SITE &&
+                  (
+                    <div className={styles.acExplain}>
+                      <Checkbox checked={this.props.payBox.isAnonymous} onChange={this.handleChangeIsAnonymous} /> 隐藏我的付费信息
+                    </div>
+                  )}
+                <Divider className={styles.acExplainDivider} />
+              </>
+            )
+          }
+
         </div>
       </>
     );

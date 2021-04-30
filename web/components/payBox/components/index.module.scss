@@ -16,6 +16,12 @@
   justify-content: center;
   margin: rem($margin-6n) 0 rem($margin-4n);
   font-size: rem(14);
+  .combineAmount {
+    width: auto;
+    height: rem(10);
+    background-color: #F4F6F7;
+    margin: 0 rem(-32);
+  }
   // 交易内容item
   .acExplain {
     display: flex;

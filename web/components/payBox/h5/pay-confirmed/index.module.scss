@@ -7,10 +7,14 @@
   .title{
     text-align: center;
     padding: rem($padding-4n) 0;
-    background-color: #f2f2f2;
+    // background-color: #f2f2f2;
     p{
-      font-size: rem($font-size-large);
+      font-size: rem(30);
       font-weight: bold;
+      display: inline-block;
+    }
+    span {
+      font-size: rem(24);
     }
   }
   .list{

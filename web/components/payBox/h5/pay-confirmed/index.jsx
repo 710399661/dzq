@@ -125,7 +125,7 @@ export default class PayBox extends React.Component {
     return (
       <div className={styles.payBox}>
         <div className={styles.title}>
-          <p>支付金额：￥{options.amount}</p>
+          <span>￥</span><p>{options.amount}</p>
         </div>
         <div className={styles.list}>
           <Radio.Group

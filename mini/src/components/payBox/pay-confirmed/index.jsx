@@ -1,8 +1,7 @@
 import React from 'react';
 import styles from './index.module.scss';
 import { inject, observer } from 'mobx-react';
-import { Icon, Radio,Button } from '@discuzq/design';
-import isWeixin from '@common/utils/is-weixin';
+import { Icon, Radio, Button, Divider } from '@discuzq/design';
 import { View, Text } from '@tarojs/components';
 import { PAY_MENT_MAP, PAYWAY_MAP, STEP_MAP } from '../../../../../common/constants/payBoxStoreConstants.js';
 import { listenWXJsBridgeAndExecCallback, onBridgeReady, wxValidator, mode } from '../../../../../common/store/pay/weixin-miniprogram-backend.js'
@@ -110,7 +109,7 @@ export default class PayBox extends React.Component {
     return (
       <View className={styles.payBox}>
         <View className={styles.title}>
-          <Text>支付金额：￥{options.amount}</Text>
+          <Text>￥</Text><Text>{options.amount}</Text>
         </View>
         <View className={styles.list}>
           <Radio.Group
@@ -121,26 +120,35 @@ export default class PayBox extends React.Component {
           >
             {payConfig.map((item, key) => {
               return (
-                <View key={key} className={styles.listItem}>
-                  <View className={styles.left}>
-                    <Icon className={styles.icon} name={item.icon} color={item.color} size={20} />
-                    <Text className={styles.text}>{item.name}</Text>
+                <>
+                  <View key={key} className={styles.listItem}>
+                    <View className={styles.left}>
+                      <Icon className={styles.icon} name={item.icon} color={item.color} size={20} />
+                      <Text className={styles.text}>{item.name}</Text>
+                    </View>
+                    <View className={styles.right}>
+                      {item.paymentType === PAYWAY_MAP.WALLET && this.walletPaySubText()}
+                      {(item.paymentType === PAYWAY_MAP.WX || canWalletPay) && <Radio name={item.paymentType} />}
+                    </View>
                   </View>
-                  <View className={styles.right}>
-                    {item.paymentType === PAYWAY_MAP.WALLET && this.walletPaySubText()}
-                    {(item.paymentType === PAYWAY_MAP.WX || canWalletPay) && <Radio name={item.paymentType} />}
-                  </View>
-                </View>
+                  {key === 0 && <Divider className={styles.payWayDivider} />}
+                </>
               );
             })}
+
           </Radio.Group>
         </View>
         {/* <View className={styles.tips}>
             <Text>asdadsadsd</Text>
           </View> */}
         <View className={styles.btnBox}>
-          <Button full disabled={disabled} className={styles.btn} onClick={this.handlePayConfirmed}>确认支付￥{options.amount}元</Button>
-          <Button full onClick={this.handleCancel} className={styles.btn}>取消</Button>
+          <Divider className={styles.payWayDivider} />
+          <Button full disabled={disabled} className={styles.btn} onClick={this.handlePayConfirmed} type="primary">确认支付￥{options.amount}元</Button>
+          {/* <Button full onClick={this.handleCancel} className={styles.btn}>取消</Button> */}
+        </View>
+        {/* 关闭按钮 */}
+        <View onClick={this.handleCancel} className={styles.payBoxCloseIcon}>
+          <Icon name="CloseOutlined" size={16} />
         </View>
       </View>
     );
