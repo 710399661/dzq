@@ -9,6 +9,7 @@ import ThreadContent from '@components/thread';
 import ActiveUsersMore from './components/active-users-more';
 import Stepper from './components/stepper';
 import goToLoginPage from '@common/utils/go-to-login-page';
+import Copyright from '@components/copyright';
 import { Toast } from '@discuzq/design';
 
 @inject('site')
@@ -60,11 +61,18 @@ class SearchPCPage extends React.Component {
       goToLoginPage({ url: '/user/login' });
       return;
     }
-
     if (type === '1') {
-      this.props.search.postFollow(id)
+      this.props.search.postFollow(id).then(result => {
+        if (result) {
+          this.props.search.updateActiveUserInfo(id, { isFollow: true })
+        }
+      })
     } else {
-      this.props.search.cancelFollow({ id, type: 1 })
+      this.props.search.cancelFollow({ id, type: 1 }).then(result => {
+        if (result) {
+          this.props.search.updateActiveUserInfo(id, { isFollow: false })
+        }
+      })
     }
   }
 
@@ -73,12 +81,14 @@ class SearchPCPage extends React.Component {
     return (
       <div className={styles.searchRight}>
         <Stepper/>
+        <Copyright/>
       </div>
     )
   }
   // 中间 -- 潮流话题 活跃用户 热门内容
   renderContent = () => {
     const { indexTopics, indexUsers, indexThreads } = this.props.search;
+
     const { pageData: topicsPageData = [] } = indexTopics || {};
     const { pageData: usersPageData = [] } = indexUsers || {};
     const { pageData: threadsPageData = [] } = indexThreads || {};
@@ -86,18 +96,34 @@ class SearchPCPage extends React.Component {
     return (
       <div className={styles.searchContent}>
         <div className={styles.section}>
-          <SectionTitle title="潮流话题" onShowMore={this.redirectToSearchResultTopic} />
+          <SectionTitle
+            title="潮流话题"
+            icon={{ type: 1, name: 'StrongSharpOutlined' }}
+            onShowMore={this.redirectToSearchResultTopic}
+          />
           <TrendingTopicMore data={topicsPageData} onItemClick={this.onTopicClick}/>
         </div>
         <div className={styles.section}>
-          <SectionTitle title="活跃用户" onShowMore={this.redirectToSearchResultUser} />
+          <SectionTitle
+            title="活跃用户"
+            icon={{ type: 2, name: 'MemberOutlined' }}
+            onShowMore={this.redirectToSearchResultUser}
+          />
           <ActiveUsersMore data={usersPageData} onItemClick={this.onUserClick} onFollow={this.onFollow} />
         </div>
-        <div className={styles.section}>
-          <SectionTitle title="热门内容" onShowMore={this.redirectToSearchResultPost} />
-          {
-            threadsPageData?.map((item, index) => <ThreadContent className={styles.threadContent} data={item} key={index} />)
-          }
+        <div>
+          <div className={styles.postTitle}>
+            <SectionTitle
+              title="热门内容"
+              icon={{ type: 3, name: 'HotOutlined' }}
+              onShowMore={this.redirectToSearchResultPost}
+            />
+          </div>
+          <div className={styles.postContent}>
+            {
+              threadsPageData?.map((item, index) => <ThreadContent className={styles.threadContent} data={item} key={index} />)
+            }
+          </div>
         </div>
       </div>
     )
@@ -107,7 +133,6 @@ class SearchPCPage extends React.Component {
       <div className={styles.searchWrap}>
         <BaseLayout
           onSearch={this.onSearch}
-          left={() => <div></div>}
           right={ this.renderRight }
         >
           { this.renderContent() }

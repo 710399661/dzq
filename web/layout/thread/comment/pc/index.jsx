@@ -4,7 +4,7 @@ import { withRouter } from 'next/router';
 import styles from './index.module.scss';
 import AuthorInfo from '../../pc/components/author-info/index';
 import CommentList from '../../pc/components/comment-list/index';
-import RecommendContent from '../../pc/components/recommend-content/index';
+import Recommend from '@components/recommend';
 import Header from '@components/header';
 import { Icon, Toast } from '@discuzq/design';
 import LoadingTips from '../../pc/components/loading-tips';
@@ -53,6 +53,16 @@ class CommentPCPage extends React.Component {
       Toast.error({
         content: msg,
       });
+    }
+  }
+
+  // 点击关注
+  onFollowClick() {
+    console.log(this.props.comment)
+    if (this.props.comment?.commentDetail?.userId) {
+      this.props.comment?.authorInfo?.follow === 2 || this.props.comment?.authorInfo?.follow === 1
+        ? this.props.comment.cancelFollow({ id: this.props.comment.commentDetail.userId, type: 1 })
+        : this.props.comment.postFollow(this.props.comment.commentDetail.userId);
     }
   }
 
@@ -206,12 +216,15 @@ class CommentPCPage extends React.Component {
           <div className={styles.bodyRigth}>
             <div className={styles.authorInfo}>
               {this.props.comment?.authorInfo
-                ? <AuthorInfo user={this.props.comment?.authorInfo}></AuthorInfo>
+                ? <AuthorInfo
+                  user={this.props.comment?.authorInfo}
+                  onFollowClick={() => this.onFollowClick()}>
+                </AuthorInfo>
                 : <LoadingTips type='init'></LoadingTips>
               }
             </div>
             <div className={styles.recommend}>
-              <RecommendContent></RecommendContent>
+              <Recommend></Recommend>
             </div>
           </div>
         </div>

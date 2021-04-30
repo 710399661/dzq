@@ -2,7 +2,6 @@ import React, { Fragment } from 'react';
 import { inject, observer } from 'mobx-react';
 import { withRouter } from 'next/router';
 
-import RecommendContent from './components/recommend-content/index';
 import AuthorInfo from './components/author-info/index';
 import CommentList from './components/comment-list/index';
 import CommentInput from './components/comment-input/index';
@@ -31,7 +30,10 @@ import AttachmentView from '@components/thread/attachment-view';
 import throttle from '@common/utils/thottle';
 import classnames from 'classnames';
 import h5Share from '@discuzq/sdk/dist/common_modules/share/h5';
-import BottomEvent from '@components/thread/bottom-event';
+import Copyright from '@components/copyright';
+import threadPay from '@common/pay-bussiness/thread-pay';
+import Recommend from '@components/recommend';
+import QcCode from '@components/qcCode';
 
 const typeMap = {
   101: 'IMAGE',
@@ -48,7 +50,7 @@ const typeMap = {
 };
 
 // 帖子内容
-const RenderThreadContent = observer((props) => {
+const RenderThreadContent = inject('user')(observer((props) => {
   const { store: threadStore } = props;
   const { text, indexes } = threadStore?.threadData?.content || {};
   const tipData = {
@@ -68,6 +70,15 @@ const RenderThreadContent = observer((props) => {
   const canEssence = threadStore?.threadData?.ability?.canEssence;
   const canStick = threadStore?.threadData?.ability?.canStick;
 
+  // 是否附件付费
+  const isAttachmentPay = threadStore?.threadData?.payType === 2 && threadStore?.threadData?.paid === false;
+  const attachmentPrice = threadStore?.threadData?.attachmentPrice || 0;
+  // 是否帖子付费
+  const isThreadPay = threadStore?.threadData?.payType === 1 && threadStore?.threadData?.paid === false;
+  const threadPrice = threadStore?.threadData?.price || 0;
+  // 是否作者自己
+  const isSelf = props.user?.userInfo?.id && props.user?.userInfo?.id === threadStore?.threadData.userId;
+
 
   const parseContent = {};
   if (indexes && Object.keys(indexes)) {
@@ -78,6 +89,16 @@ const RenderThreadContent = observer((props) => {
       }
     });
   }
+
+  const onContentClick = async () => {
+    const thread = props.store.threadData;
+    const { success } = await threadPay(thread, props.user?.userInfo);
+
+    // 支付成功重新请求帖子数据
+    if (success && threadStore?.threadData?.threadId) {
+      threadStore.fetchThreadDetail(threadStore?.threadData?.threadId);
+    }
+  };
 
   const onLikeClick = () => {
     typeof props.onLikeClick === 'function' && props.onLikeClick();
@@ -142,9 +163,18 @@ const RenderThreadContent = observer((props) => {
 
       {
         isApproved === 1
-        && <div className={topic.body}>
+        && <div className={topic.body} onClick={onContentClick}>
           {/* 文字 */}
           {text && <PostContent content={text || ''} />}
+
+          {/* 付费附件 */}
+          {
+            isAttachmentPay && !isSelf
+            && <div style={{ textAlign: 'center' }} onClick={onContentClick}>
+              <Button className={topic.payButton} type='primary' size='large'>支付{attachmentPrice}元查看附件</Button>
+            </div>
+          }
+
           {/* 视频 */}
           {parseContent.VIDEO && (
             <VideoPlay
@@ -192,9 +222,16 @@ const RenderThreadContent = observer((props) => {
           )}
 
           {/* <div style={{ textAlign: 'center' }}>
-          <Button className={topic.rewardButton} type='primary' size='large'>打赏</Button>
-        </div> */}
-          {/* 附件 */}
+            <Button className={topic.rewardButton} type='primary' size='large'>打赏</Button>
+          </div> */}
+
+          {/* 帖子付费 */}
+          {
+            isThreadPay && !isSelf
+            && <div style={{ textAlign: 'center' }} onClick={onContentClick}>
+              <Button className={topic.payButton} type='primary' size='large'>支付{threadPrice}元查看剩余内容</Button>
+            </div>
+          }
         </div>
       }
       <div className={topic.footer}>
@@ -231,7 +268,7 @@ const RenderThreadContent = observer((props) => {
 
     </div>
   );
-});
+}));
 
 // 评论列表
 @inject('thread')
@@ -555,6 +592,11 @@ class ThreadPCPage extends React.Component {
     }
   }
 
+  async onContentClick() {
+    const thread = this.props.thread.threadData;
+    // const res = await PayThread(thread);
+  }
+
   // 加载评论列表
   async loadCommentList() {
     const { isCommentReady } = this.props.thread;
@@ -844,6 +886,15 @@ class ThreadPCPage extends React.Component {
     }
   }
 
+  // 点击关注
+  onFollowClick() {
+    if (this.props.thread.threadData.userId) {
+      this.props.thread?.authorInfo?.follow === 2 || this.props.thread?.authorInfo?.follow === 1
+        ? this.props.thread.cancelFollow({ id: this.props.thread.threadData.userId, type: 1 })
+        : this.props.thread.postFollow(this.props.thread.threadData.userId);
+    }
+  }
+
   render() {
     const { thread: threadStore } = this.props;
     const { isReady, isCommentReady, isNoMore, totalCount } = threadStore;
@@ -874,6 +925,7 @@ class ThreadPCPage extends React.Component {
                   onCollectionClick={() => this.onCollectionClick()}
                   onShareClick={() => this.onShareClick()}
                   onReportClick={() => this.onReportClick()}
+                  onContentClick={() => this.onContentClick()}
                 ></RenderThreadContent>
               ) : (
                 <LoadingTips type="init"></LoadingTips>
@@ -904,12 +956,18 @@ class ThreadPCPage extends React.Component {
             <div className={layout.authorInfo}>
               {
                 threadStore?.authorInfo
-                  ? <AuthorInfo user={threadStore.authorInfo}></AuthorInfo>
+                  ? <AuthorInfo user={threadStore.authorInfo} onFollowClick={() => this.onFollowClick()}></AuthorInfo>
                   : <LoadingTips type='init'></LoadingTips>
               }
             </div>
             <div className={layout.recommend}>
-              <RecommendContent></RecommendContent>
+              <Recommend></Recommend>
+            </div>
+            <div className={layout.qrcode}>
+              <QcCode></QcCode>
+            </div>
+            <div className={layout.copyright}>
+              <Copyright></Copyright>
             </div>
           </div>
         </div>
