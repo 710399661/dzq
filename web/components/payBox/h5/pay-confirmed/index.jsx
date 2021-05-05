@@ -1,7 +1,7 @@
 import React from 'react';
 import styles from './index.module.scss';
 import { inject, observer } from 'mobx-react';
-import { Popup, Icon, Button, Radio } from '@discuzq/design';
+import { Popup, Icon, Button, Radio, Divider } from '@discuzq/design';
 import Router from '@discuzq/sdk/dist/router';
 import { PAY_MENT_MAP, PAYWAY_MAP, STEP_MAP } from '../../../../../common/constants/payBoxStoreConstants';
 import isWeixin from '@common/utils/is-weixin';
@@ -90,7 +90,7 @@ export default class PayBox extends React.Component {
       try {
         await this.props.payBox.walletPayEnsure();
       } catch (error) {
-        
+
       }
       // this.props.payBox.visible = false;
       // this.goSetPayPwa()
@@ -125,7 +125,7 @@ export default class PayBox extends React.Component {
     return (
       <div className={styles.payBox}>
         <div className={styles.title}>
-          <p>支付金额：￥{options.amount}</p>
+          <span>￥</span><p>{options.amount}</p>
         </div>
         <div className={styles.list}>
           <Radio.Group
@@ -136,16 +136,19 @@ export default class PayBox extends React.Component {
           >
             {payConfig.map((item, key) => {
               return (
-                <div key={key} className={styles.listItem}>
-                  <div className={styles.left}>
-                    <Icon className={styles.icon} name={item.icon} color={item.color} size={20} />
-                    <p className={styles.text}>{item.name}</p>
+                <>
+                  <div key={key} className={styles.listItem}>
+                    <div className={styles.left}>
+                      <Icon className={styles.icon} name={item.icon} color={item.color} size={20} />
+                      <p className={styles.text}>{item.name}</p>
+                    </div>
+                    <div className={styles.right}>
+                      {item.paymentType === PAYWAY_MAP.WALLET && this.walletPaySubText()}
+                      {(item.paymentType === PAYWAY_MAP.WX || canWalletPay) && <Radio name={item.paymentType} />}
+                    </div>
                   </div>
-                  <div className={styles.right}>
-                    {item.paymentType === PAYWAY_MAP.WALLET && this.walletPaySubText()}
-                    {(item.paymentType === PAYWAY_MAP.WX || canWalletPay) && <Radio name={item.paymentType} />}
-                  </div>
-                </div>
+                  {key === 0 && <Divider className={styles.payWayDivider} />}
+                </>
               );
             })}
           </Radio.Group>
@@ -154,12 +157,17 @@ export default class PayBox extends React.Component {
           <p>asdadsadsd</p>
         </div> */}
         <div className={styles.btnBox}>
+          <Divider className={styles.payWayDivider} />
           <Button disabled={disabled} className={styles.btn} type="primary" size="large" full onClick={this.handlePayConfirmed}>
             确认支付￥{options.amount} 元
           </Button>
-          <Button onClick={this.handleCancel} className={styles.btn} size="large" full>
+          {/* <Button onClick={this.handleCancel} className={styles.btn} size="large" full>
             取消
-          </Button>
+          </Button> */}
+        </div>
+        {/* 关闭按钮 */}
+        <div onClick={this.handleCancel} className={styles.payBoxCloseIcon}>
+          <Icon name="CloseOutlined" size={16} />
         </div>
       </div>
     );

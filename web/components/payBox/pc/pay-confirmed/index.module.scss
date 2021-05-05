@@ -106,6 +106,7 @@
     .walletSettingPwd {
       color: var(--color-primary3);
       cursor: pointer;
+      font-size: rem(14);
       &:hover {
         text-decoration: underline;
       }

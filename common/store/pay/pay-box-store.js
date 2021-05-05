@@ -138,6 +138,7 @@ class PayBoxStore {
       }
       this.resErrorFactory(createRes);
     } catch (error) {
+      console.log(error);
       if (error.Code) {
         throw error;
       }

@@ -2,23 +2,18 @@ import React, { Component } from 'react';
 import styles from './index.module.scss';
 import { inject, observer } from 'mobx-react';
 import { STEP_MAP } from '../../../../common/constants/payBoxStoreConstants';
+import { Button, Input } from '@discuzq/design';
 
 @inject('payBox')
 @observer
 export default class Index extends Component {
-  constructor(props) {
-    super(props);
-    this.state = {
-      list: [],
-    };
-  }
 
   componentDidMount() {
-    document.addEventListener('keydown', this.handleKeyDown);
+    // document.addEventListener('keydown', this.handleKeyDown);
   }
 
   componentWillUnmount() {
-    document.removeEventListener('keydown', this.handleKeyDown);
+    // document.removeEventListener('keydown', this.handleKeyDown);
   }
 
   // 匹配输入的数字
@@ -77,9 +72,9 @@ export default class Index extends Component {
       // 表示输入数字
       let set_num = this.toMarryNumber(e.keyCode);
       this.props.updatePwd && this.props.updatePwd(set_num, 'add');
-    } else if (e.keyCode == 13) {
+    } else if (e.keyCode === 13) {
       // 表示输入回车
-    } else if (e.keyCode == 8) {
+    } else if (e.keyCode === 8) {
       // 表示回退事件
       this.props.updatePwd && this.props.updatePwd('', 'delete');
     } else {
@@ -124,7 +119,7 @@ export default class Index extends Component {
     let title = '';
     switch (step) {
       case STEP_MAP.WALLET_PASSWORD: // 表示钱包支付
-        // title = '输入支付密码';
+        title = '输入支付密码';
         break;
       case STEP_MAP.SET_PASSWORD: // 表示设置支付密码
         title = '设置支付密码';
@@ -135,21 +130,35 @@ export default class Index extends Component {
     return title
   };
 
+  handleChangePwd = (e) => {
+    this.props.payBox.password = e.target.value
+  }
+
+  handleSubmit = () => {
+    let timer= null
+    if (timer) clearTimeout(timer)
+    timer = setTimeout(() => {
+      this.props.submitPwa && this.props.submitPwa()
+    },1000)
+  }
+
   render() {
     return (
-      <div>
+      <div className={styles.payCommonPwd}>
         {
           this.showTitle() && (
             <p className={styles.title}>{this.showTitle()}</p>
           )
         }
-        <div className={styles.payList}>{this.renderPwdItem()}</div>
+        {/* <div className={styles.payList}>{this.renderPwdItem()}</div> */}
+        <Input maxLength={10} onChange={this.handleChangePwd} mode="password" placeholder={this.showTitle()} value={this.props.payBox.password} />
+        <div style={{ width: '100%', textAlign: 'center' }}><Button onClick={this.handleSubmit} disabled={!this.props.payBox.password} className={styles.btn} type="primary">设置支付密码</Button></div>
       </div>
     );
   }
 }
 
 Index.defaultProps = {
-  updatePwd: function () {}, // 更新密码回调
+  updatePwd: function () { }, // 更新密码回调
   whetherIsShowPwdBox: false, // 是否显示输入密码框 默认显示下划线密码输入（样式）
 };
