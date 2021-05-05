@@ -42,7 +42,7 @@ const InputPop = (props) => {
           <div className={styles.headerLeft}>采纳回复悬赏</div>
           <div className={styles.headerIcon}>
             {/* 叉号icon不显示，暂用对号代替 */}
-            <Icon size={14} name="CheckOutlined" onClick={onCancel}></Icon>
+            <Icon size={14} name="CloseOutlined" onClick={onCancel}></Icon>
           </div>
         </div>
         <div className={styles.percentage}>
@@ -62,11 +62,11 @@ const InputPop = (props) => {
           <div> </div>
         </div>
         <div className={styles.button}>
-        <Button full={true} onClick={onSubmitClick} className={styles.ok} type="primary" size="large">
-          确定
+          <Button onClick={onSubmitClick} className={styles.ok} type="primary" size="large">
+            确定
         </Button>
-        <Button full={true} onClick={onCancel} className={styles.cancel} type="primary" size="large">
-          取消
+          <Button onClick={onCancel} className={styles.cancel} type="primary" size="large">
+            取消
         </Button>
         </div>
       </div>
