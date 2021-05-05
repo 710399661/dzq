@@ -41,21 +41,28 @@ export default class index extends Component {
           list: [].concat(list_, [set_num]),
         },
         () => {
+          this.props.payBox.password = [].concat(list_, [set_num]).join('')
           if (this.state.list.length === 6) {
-            this.submitPwa();
+            // this.submitPwa();
           }
         },
       );
     } else if (type == 'delete') {
       this.setState({
-        list: list.slice(0, list.length - 1),
+        list: list.slice(0, this.state.list.length - 1),
+      },() => {
+        this.props.payBox.password = list.join('')
       });
     }
   };
 
-  async submitPwa() {
+  submitPwa = async()=> {
     let { list = [] } = this.state;
-    let pwd = list.join('');
+    let pwd = this.props.payBox.password
+    console.log(list.length);
+    if (list.length !== 0) {
+      pwd = list.join('');
+    }
     this.props.payBox.password = pwd;
     if (this.props.payBox.step === STEP_MAP.WALLET_PASSWORD) {
       // 表示钱包支付密码
@@ -76,6 +83,7 @@ export default class index extends Component {
         this.setState({
           list: [],
         });
+        this.props.payBox.password = null
       }
     } else if (this.props.payBox.step === STEP_MAP.SET_PASSWORD) {
       //表示设置支付密码
@@ -86,8 +94,8 @@ export default class index extends Component {
         await this.props.user.updateUserInfo(id);
         this.props.payBox.step = STEP_MAP.PAYWAY;
         this.props.payBox.visible = true;
+        this.props.payBox.password = null
       } catch (error) {
-        console.log(error, 'sssssssssss_设置支付密码异常回调');
         Toast.error({
           content: '设置密码失败',
           hasMask: false,
@@ -96,6 +104,7 @@ export default class index extends Component {
         this.setState({
           list: [],
         });
+        this.props.payBox.password = null
       }
     }
   }
@@ -110,7 +119,7 @@ export default class index extends Component {
     const { list = [] } = this.state;
     return (
       <div className={styles.payPwdWrapper}>
-        <CommonPayoffPwd whetherIsShowPwdBox={true} list={list} updatePwd={this.updatePwd} />
+        <CommonPayoffPwd submitPwa={this.submitPwa} whetherIsShowPwdBox={true} list={list} updatePwd={this.updatePwd} />
         {/* 关闭按钮 */}
         <div className={styles.payBoxCloseIcon} onClick={this.handleCancel}>
           <Icon name="CloseOutlined" size={14} />

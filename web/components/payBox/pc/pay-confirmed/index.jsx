@@ -16,11 +16,9 @@ export default class index extends Component {
   }
 
   onClose = () => {
-    this.props.payBox.visible = false
-    // FIXME: 延时回调的修复
-    setTimeout(() => {
-      this.props.payBox.clear();
-    },1000)
+    // 回到上一步
+    this.props.payBox.step = STEP_MAP.SURE
+    this.props.payBox.payWay = null
   }
 
   async componentDidMount() {
@@ -108,7 +106,7 @@ export default class index extends Component {
   // 渲染微信支付内容
   renderWechatCodePaymementContent = () => (
     <div className={styles.wechatPayment}>
-      <div style={{display: 'flex',alignItems:'center'}}>{/* 二维码 */}
+      <div style={{ display: 'flex', alignItems: 'center' }}>{/* 二维码 */}
         <div className={styles.wPaymentCode}>
           <img src={this.props.payBox.wechatQRCode} alt="二维码" />
         </div>
@@ -145,6 +143,10 @@ export default class index extends Component {
         </div>
         {!canWalletPay ? (
           <>
+            <div className={styles.walletDec}>
+              <span>钱包余额</span>
+              <span className={styles.walletBalance}>￥{this.props.payBox?.walletAvaAmount}</span>
+            </div>
             <div className={styles.walletDec}>
               <span>支付密码</span>
               <span>

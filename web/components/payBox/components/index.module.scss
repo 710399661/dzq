@@ -54,10 +54,11 @@
 }
 
 .title{
-  color: var(--color-text-primary);
-  font-size: rem($font-size-large);
-  padding: rem($padding-4n);
-  margin-top: rem($margin-4n);
+  color: #0B0B37;
+  font-size: rem(16);
+  // padding: rem($padding-4n);
+  text-align: center;
+  font-weight: rem(600);
 }
 
 .payList{
@@ -100,5 +101,28 @@
     &.activation{
       border-color: #C5C6CA;
     }
+  }
+}
+
+.payCommonPwd {
+  margin: auto;
+  :global {
+    .dzq-input {
+      width: 100%;
+      margin: rem(24) 0 rem(32);
+    }
+    .dzq-input__inner {
+      height: rem(44);
+      line-height: rem(44);
+    }
+    .dzq-input__icon {
+      height: rem(44);
+      line-height: rem(44);
+    }
+  }
+  .btn {
+    width: rem(248);
+    height: rem(36);
+    border-radius: rem(5);
   }
 }
