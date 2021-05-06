@@ -59,7 +59,6 @@ export default class index extends Component {
   submitPwa = async()=> {
     let { list = [] } = this.state;
     let pwd = this.props.payBox.password
-    console.log(list.length);
     if (list.length !== 0) {
       pwd = list.join('');
     }

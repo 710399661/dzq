@@ -8,6 +8,11 @@ import { Button, Input } from '@discuzq/design';
 @observer
 export default class Index extends Component {
 
+  constructor(props) {
+    super(props)
+    this.timer = null
+  }
+
   componentDidMount() {
     // document.addEventListener('keydown', this.handleKeyDown);
   }
@@ -135,10 +140,10 @@ export default class Index extends Component {
   }
 
   handleSubmit = () => {
-    let timer= null
-    if (timer) clearTimeout(timer)
-    timer = setTimeout(() => {
+    if (this.timer) return
+    this.timer = setTimeout(() => {
       this.props.submitPwa && this.props.submitPwa()
+      this.timer = null
     },1000)
   }
 

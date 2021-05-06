@@ -1,0 +1,70 @@
+@import '@common/styles/variable/index.scss';
+
+.title{
+  color: #0B0B37;
+  font-size: 20px;
+  padding: 8px;
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+.payList{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px;
+  .payListItem{
+    border-bottom: var(--border-border);
+    width: 46px;
+    height: 49px;
+    text-align: center;
+    line-height: 49px;
+    font-size: 30px;
+    &:not(:last-child) {
+      margin-right: 4px;
+    }
+
+    &.curr{
+      border-bottom-color: var(--color-black);
+    }
+    &.activation{
+      border-bottom-color: var(--color-black);
+    }
+  }
+}
+
+.keyboard{
+  width: 100%;
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  .line{
+    display: flex;
+    align-items: center;
+    .column{
+      box-sizing: border-box;
+      flex:1;
+      font-size: 30px;
+      color: var(--color-text-primary);
+      height: 50px;
+      text-align: center;
+      border: 1px solid var(--border-line-color);
+      border-bottom: none;
+      border-right: none;
+      line-height: 50px;
+    }
+    .special{
+      box-sizing: border-box;
+      flex:1;
+      font-size: 16px;
+      color: var(--color-text-primary);
+      height: 50px;
+      text-align: center;
+      border: 1px solid var(--border-line-color);
+      border-bottom: none;
+      border-right: none;
+      line-height: 50px;
+      background: #ededed;
+    }
+  }
+}

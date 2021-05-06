@@ -7,6 +7,7 @@ import { inject, observer } from 'mobx-react';
 
 @inject('site')
 @inject('user')
+@inject('payBox')
 @observer
 class PayPassword extends React.Component {
   constructor(props) {
@@ -19,7 +20,7 @@ class PayPassword extends React.Component {
     this.renderPwdItem = this.renderPwdItem.bind(this);
   }
 
-  componentDidMount() {}
+  componentDidMount() { }
 
   keyboardClickHander(e) {
     const key = e.target.getAttribute('data-key');
@@ -47,41 +48,59 @@ class PayPassword extends React.Component {
   }
 
   async submitPwa() {
-    const { list } = this.state;
-    const { router, user } = this.props;
-    const { userInfo } = user;
-    const { id } = userInfo;
-    const { query } = router;
-    const { token = '' } = query;
-    ('');
-    const data = {
-      id,
-      payPasswordToken: token,
-      payPassword: list.join(''),
-      payPasswordConfirmation: list.join(''),
-    };
-
-    const target = Toast.loading({
-      content: '提交中...',
-      duration: 0,
-    });
-
-    const result = await user.updateUserInfo(id);
-    target.hide();
-    if (result) {
-      Toast.error({
-        content: '更新用户信息错误！',
-        duration: 1000,
-      });
+    let { list = [] } = this.state;
+    let pwd = list.join('');
+    this.props.payBox.password = pwd;
+    if (this.props.payBox.step === STEP_MAP.WALLET_PASSWORD) {
+      // 表示钱包支付密码
+      try {
+        await this.props.payBox.walletPayOrder();
+        Toast.success({
+          content: '支付成功',
+          hasMask: false,
+          duration: 1000,
+        });
+        await this.props.payBox.clear();
+      } catch (error) {
+        Toast.error({
+          content: '支付失败，请重新输入',
+          hasMask: false,
+          duration: 1000,
+        });
+        this.setState({
+          list: [],
+        });
+        this.props.payBox.password = null
+      }
+    } else if (this.props.payBox.step === STEP_MAP.SET_PASSWORD) {
+      //表示设置支付密码
+      try {
+        let id = this.props.user.id;
+        if (!id) return;
+        await this.props.payBox.setPayPassword(id);
+        await this.props.user.updateUserInfo(id);
+        this.props.payBox.step = STEP_MAP.PAYWAY;
+        this.props.payBox.visible = true;
+        this.props.payBox.password = null
+      } catch (error) {
+        Toast.error({
+          content: '设置密码失败，请重新输入',
+          hasMask: false,
+          duration: 1000,
+        });
+        this.setState({
+          list: [],
+        });
+        this.props.payBox.password = null
+      }
     }
-    router.back();
   }
 
   renderPwdItem() {
     const { list } = this.state;
     const nodeList = list.map((item, key) => (
       <div className={`${styles.payListItem} ${styles.activation}`} key={key}>
-        {item}
+        {'*'}
       </div>
     ));
     if (nodeList.length < 6) {
@@ -100,10 +119,11 @@ class PayPassword extends React.Component {
   }
 
   render() {
+    const { list = [] } = this.state
     return (
       <div>
         <Header />
-        <p className={styles.title}>输入支付密码</p>
+        <p className={styles.title}>设置支付密码</p>
         <div className={styles.payList}>{this.renderPwdItem()}</div>
         <div className={styles.keyboard} onClick={this.keyboardClickHander}>
           <div className={styles.line}>
@@ -145,7 +165,7 @@ class PayPassword extends React.Component {
               0
             </div>
             <div data-key="-1" className={`${styles.column} ${styles.special}`}>
-              取消
+              {list.length === 0 ? '取消' : '删除'}
             </div>
           </div>
         </div>

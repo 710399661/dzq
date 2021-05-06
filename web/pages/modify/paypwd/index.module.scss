@@ -2,10 +2,11 @@
 @import '@common/styles/variable/index.scss';
 
 .title{
-  color: var(--color-text-primary);
-  font-size: rem($font-size-middle);
+  color: #0B0B37;
+  font-size: rem(20);
   padding: rem($padding-4n);
   margin-top: rem($margin-4n);
+  font-weight: 600;
 }
 
 .payList{
@@ -19,7 +20,8 @@
     height: rem(49);
     text-align: center;
     line-height: rem(49);
-    font-size: rem($font-size-large);
+    font-size: rem(24);
+    font-weight: 600;
     &:not(:last-child) {
       margin-right: rem($margin-2n);
     }
