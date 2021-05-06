@@ -66,6 +66,7 @@
   align-items: center;
   justify-content: space-between;
   padding: rem($padding-4n);
+  padding-left: 0;
   .payListItem{
     border-bottom: var(--border-border);
     width: rem(46);
@@ -73,6 +74,7 @@
     text-align: center;
     line-height: rem(49);
     font-size: rem(50);
+    border-radius: rem(5);
     &:not(:last-child) {
       // margin-right: rem($margin-2n);
     }
@@ -86,7 +88,7 @@
   }
   .payListItem01 {
     border: var(--border-border);
-    width: rem(46);
+    width: rem(48);
     height: rem(49);
     text-align: center;
     line-height: rem(69);

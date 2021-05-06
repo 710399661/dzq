@@ -4,12 +4,14 @@ import styles from './index.module.scss';
 import CommonPayoffPwd from '../../components/common-paypwd-content';
 import { STEP_MAP } from '../../../../../common/constants/payBoxStoreConstants';
 import { Toast, Icon } from '@discuzq/design';
+import HOCFetchSiteData from '@common/middleware/HOCFetchSiteData';
+import HOCWithLogin from '@common/middleware/HOCWithLogin';
 
 @inject('site')
 @inject('user')
 @inject('payBox')
 @observer
-export default class index extends Component {
+class index extends Component {
   constructor(props) {
     super(props);
     this.state = {
@@ -72,7 +74,11 @@ export default class index extends Component {
           hasMask: false,
           duration: 1000,
         });
-        await this.props.payBox.clear();
+        // FIXME: 延时回调的修复
+        this.props.payBox.visible = false
+        setTimeout(() => {
+          this.props.payBox.clear();
+        },1000)
       } catch (error) {
         Toast.error({
           content: '支付失败，请重新输入',
@@ -127,3 +133,5 @@ export default class index extends Component {
     );
   }
 }
+
+export default index

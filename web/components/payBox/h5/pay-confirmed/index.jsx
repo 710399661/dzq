@@ -11,7 +11,6 @@ import {
   wxValidator,
   mode,
 } from '../../../../../common/store/pay/weixin-h5-backend';
-// import browser from '@common/utils/browser';
 
 @inject('user')
 @inject('payBox')

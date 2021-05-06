@@ -10,7 +10,7 @@ import PayConfirmed from './pay-confirmed';
 import PayPwd from './payPwd';
 import { ToastProvider } from '@discuzq/design/dist/components/toast/ToastProvider';
 
-class PayBoxEmitter extends EventEmitter {}
+class PayBoxEmitter extends EventEmitter { }
 
 const payBoxEmitter = new PayBoxEmitter();
 
@@ -34,7 +34,7 @@ export default class PayBox extends Component {
     this.props.payBox.options = {
       ...options.data,
     };
-    const noop = () => {};
+    const noop = () => { };
     this.props.payBox.onSuccess = options.success || noop;
     this.props.payBox.onFailed = options.failed || noop;
     this.props.payBox.onCompleted = options.completed || noop;
@@ -59,8 +59,8 @@ export default class PayBox extends Component {
               {this.props.payBox.step === STEP_MAP.PAYWAY && <PayConfirmed />}
             </Popup>
           </View>
-          {(this.props.payBox.step === STEP_MAP.WALLET_PASSWORD ||
-            this.props.payBox.step === STEP_MAP.SET_PASSWORD) && <PayPwd />}
+          {this.props.payBox.step === STEP_MAP.WALLET_PASSWORD
+            && <PayPwd />}
         </ToastProvider>
       </>
     );

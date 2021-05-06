@@ -128,6 +128,11 @@
       width: rem(248);
       border-radius: rem(5);
     }
+    :global {
+      .dzq-input__icon {
+        line-height: rem(40);
+      }
+    }
   }
   .walletDec > span:nth-child(1) {
     color: #4F5A70;
