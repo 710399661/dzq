@@ -6,6 +6,7 @@ import { View, Text } from '@tarojs/components';
 import { PAY_MENT_MAP, PAYWAY_MAP, STEP_MAP } from '../../../../../common/constants/payBoxStoreConstants.js';
 import { listenWXJsBridgeAndExecCallback, onBridgeReady, wxValidator, mode } from '../../../../../common/store/pay/weixin-miniprogram-backend.js'
 import Router from '@discuzq/sdk/dist/router';
+import Taro, { getCurrentInstance, redirectTo, navigateTo  } from '@tarojs/taro';
 @inject('user')
 @inject('payBox')
 @observer
@@ -65,7 +66,8 @@ export default class PayBox extends React.Component {
   }
 
   goSetPayPwa() {
-    Router.push('/modify/paypwd?title=设置支付密码');
+    navigateTo({url:'/pages/modify/paypwd/index?title=设置支付密码'});
+    // Router.push({url:'/modify/paypwd?title=设置支付密码'});
     // this.props.payBox.step = STEP_MAP.SET_PASSWORD;
     // this.props.payBox.visible = false;
   }

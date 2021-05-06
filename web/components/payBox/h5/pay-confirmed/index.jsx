@@ -71,9 +71,9 @@ export default class PayBox extends React.Component {
 
   goSetPayPwa() {
     // Router.redirect({url: '/test/payoffpwd?title=设置支付密码'});
-    Router.push('/modify/paypwd?title=设置支付密码');
+    Router.push({url:'/modify/paypwd?title=设置支付密码'});
     // this.props.payBox.step = STEP_MAP.SET_PASSWORD;
-    // this.props.payBox.visible = false;
+    this.props.payBox.visible = false;
   }
 
   /**

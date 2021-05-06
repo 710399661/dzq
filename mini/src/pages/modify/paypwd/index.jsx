@@ -1,7 +1,7 @@
 import React from 'react';
 import styles from './index.module.scss';
 import Header from '@components/header';
-import { Toast, Video } from '@discuzq/design';
+import { Input, Toast, Video, Button } from '@discuzq/design';
 import HOCFetchSiteData from '@common/middleware/HOCFetchSiteData';
 import { inject, observer } from 'mobx-react';
 import { View, Text } from '@tarojs/components';
@@ -21,19 +21,23 @@ class PayPassword extends React.Component {
     this.renderPwdItem = this.renderPwdItem.bind(this);
   }
 
-  componentDidMount() {}
+  componentDidMount() { }
 
   keyboardClickHander(e) {
-    const key = e.target.getAttribute('data-key');
+    const key = e.target?.dataset?.key;
     if (key == null) {
       return null;
     }
     const { list } = this.state;
 
     if (key === '-1') {
-      this.setState({
-        list: list.slice(0, list.length - 1),
-      });
+      if (list.length === 0) {
+        this.handleCancel()
+      } else {
+        this.setState({
+          list: list.slice(0, list.length - 1),
+        });
+      }
     } else if (list.length < 6) {
       this.setState(
         {
@@ -41,11 +45,18 @@ class PayPassword extends React.Component {
         },
         () => {
           if (this.state.list.length === 6) {
-            this.submitPwa();
+            // this.submitPwa();
           }
         },
       );
     }
+  }
+
+  // 点击取消或者关闭---回到上个页面
+  handleCancel = () => {
+    this.props.payBox.step = STEP_MAP.PAYWAY
+    Router.back()
+    this.initState()
   }
 
   async submitPwa() {
@@ -97,34 +108,49 @@ class PayPassword extends React.Component {
     }
   }
 
-  renderPwdItem() {
-    const { list } = this.state;
-    const nodeList = list.map((item, key) => (
-      <View className={`${styles.payListItem} ${styles.activation}`} key={key}>
-        {item}
-      </View>
-    ));
-    if (nodeList.length < 6) {
-      let curr = false;
-      for (let i = nodeList.length; i < 6; i++) {
-        if (!curr) {
-          curr = true;
-          nodeList.push(<View className={`${styles.payListItem} ${styles.curr}`} key={i}></View>);
-        } else {
-          nodeList.push(<View className={styles.payListItem} key={i}></View>);
-        }
-      }
-    }
+  // renderPwdItem() {
+  //   const { list } = this.state;
+  //   const nodeList = list.map((item, key) => (
+  //     <View className={`${styles.payListItem} ${styles.activation}`} key={key}>
+  //       {'*'}
+  //     </View>
+  //   ));
+  //   if (nodeList.length < 6) {
+  //     let curr = false;
+  //     for (let i = nodeList.length; i < 6; i++) {
+  //       if (!curr) {
+  //         curr = true;
+  //         nodeList.push(<View className={`${styles.payListItem} ${styles.curr}`} key={i}></View>);
+  //       } else {
+  //         nodeList.push(<View className={styles.payListItem} key={i}></View>);
+  //       }
+  //     }
+  //   }
 
-    return nodeList;
+  //   return nodeList;
+  // }
+
+  renderPwdItem() {
+    const { list = [] } = this.state
+    let value = list.join("")
+    return (
+      <View className={styles.pwdInput}>
+        <Input value={value} placeholder="请输入支付密码" mode="password" />
+      </View>
+    )
   }
 
   render() {
+    const { list = [] } = this.state
+    let disabled = list.length === 0
     return (
-      <View>
-        <Header />
-        <p className={styles.title}>设置支付密码</p>
+      <View className={styles.payPwdWrapper}>
+        {/* <Header /> */}
+        <Text className={styles.title}>设置支付密码</Text>
         <View className={styles.payList}>{this.renderPwdItem()}</View>
+        <View className={styles.pwdSubmit}>
+          <Button disabled={disabled} type="primary" onClick={this.handleSubmit}>提交</Button>
+        </View>
         <View className={styles.keyboard} onClick={this.keyboardClickHander}>
           <View className={styles.line}>
             <View data-key="1" className={styles.column}>
@@ -165,7 +191,7 @@ class PayPassword extends React.Component {
               0
             </View>
             <View data-key="-1" className={`${styles.column} ${styles.special}`}>
-              取消
+              {list.length === 0 ? '取消' : '删除'}
             </View>
           </View>
         </View>
