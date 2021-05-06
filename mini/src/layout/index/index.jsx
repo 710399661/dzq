@@ -123,23 +123,23 @@ class IndexMiniPage extends React.Component {
   }
   
   componentDidMount() {
-    PayBox.createPayBox({
-      data: {
-        amount: 0.03,
-        type: 11,
-        threadId: 4,
-        payeeId: 16,
-        redAmount: 0.01,
-        rewardAmount:0.02,
-        isAnonymous: false,
-      },
-      success: (orderInfo) => {
-        console.log(orderInfo);
-      },
-      failed: (orderInfo) => {
-        console.log(orderInfo);
-      },
-    });
+    // PayBox.createPayBox({
+    //   data: {
+    //     amount: 0.03,
+    //     type: 11,
+    //     threadId: 4,
+    //     payeeId: 16,
+    //     redAmount: 0.01,
+    //     rewardAmount:0.02,
+    //     isAnonymous: false,
+    //   },
+    //   success: (orderInfo) => {
+    //     console.log(orderInfo);
+    //   },
+    //   failed: (orderInfo) => {
+    //     console.log(orderInfo);
+    //   },
+    // });
   }
 
   renderHeaderContent = (fixedTab = false) => {
