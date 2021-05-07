@@ -15,7 +15,6 @@ class PayPassword extends React.Component {
     super(props);
     this.state = {
       list: [],
-      target: 0,
     };
     this.keyboardClickHander = this.keyboardClickHander.bind(this);
     this.renderPwdItem = this.renderPwdItem.bind(this);
