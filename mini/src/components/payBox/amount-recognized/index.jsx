@@ -42,14 +42,14 @@ export default class AmountRecognized extends Component {
    * @param {String} type
    * @returns 返回对应交易类型名称
    */
-  renderDiffTradeType = (type) => {
+   renderDiffTradeType = (type) => {
     let value = '';
     switch (type) {
       case ORDER_TRADE_TYPE.THEME: // 表示付费贴
         value = '付费帖';
         break;
-      case ORDER_TRADE_TYPE.POST_REWARD: // 表示打赏
-        value = '打赏';
+      case ORDER_TRADE_TYPE.POST_REWARD: // 表示悬赏
+        value = '悬赏';
         break;
       case ORDER_TRADE_TYPE.REGEISTER_SITE:
         value = '表示付费加入';
@@ -62,6 +62,16 @@ export default class AmountRecognized extends Component {
         break
       case ORDER_TRADE_TYPE.RED_PACKET://表示红包
         value = '红包'
+        break;
+      case ORDER_TRADE_TYPE.AUTHORITY_GROUP:// 表示购买权限组
+        value = '购买权限组'
+        break
+      case ORDER_TRADE_TYPE.ATTACHMEMENT: // 表示附件
+        value = '附件'
+        break
+      case ORDER_TRADE_TYPE.REWARD: // 表示打赏
+        value = '打赏'
+        break
       default:
         break;
     }
