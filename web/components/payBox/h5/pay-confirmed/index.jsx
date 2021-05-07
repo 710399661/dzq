@@ -11,7 +11,6 @@ import {
   wxValidator,
   mode,
 } from '../../../../../common/store/pay/weixin-h5-backend';
-// import browser from '@common/utils/browser';
 
 @inject('user')
 @inject('payBox')
@@ -71,9 +70,9 @@ export default class PayBox extends React.Component {
 
   goSetPayPwa() {
     // Router.redirect({url: '/test/payoffpwd?title=设置支付密码'});
-    // Router.push('/test/payoffpwd?title=设置支付密码');
-    this.props.payBox.step = STEP_MAP.SET_PASSWORD;
-    // this.props.payBox.visible = false;
+    Router.push({url:'/modify/paypwd?title=设置支付密码'});
+    // this.props.payBox.step = STEP_MAP.SET_PASSWORD;
+    this.props.payBox.visible = false;
   }
 
   /**

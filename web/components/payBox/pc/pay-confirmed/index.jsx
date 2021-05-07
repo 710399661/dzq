@@ -3,11 +3,13 @@ import styles from './index.module.scss';
 import { Dialog, Button, Checkbox, Icon, Input, Toast, Radio, Divider } from '@discuzq/design';
 import { inject, observer } from 'mobx-react';
 import { PAYWAY_MAP, STEP_MAP, PAY_MENT_MAP } from '../../../../../common/constants/payBoxStoreConstants';
+// import HOCFetchSiteData from '@common/middleware/HOCFetchSiteData';
+// import HOCWithLogin from '@common/middleware/HOCWithLogin';
 
 @inject('user')
 @inject('payBox')
 @observer
-export default class index extends Component {
+class Index extends Component {
   constructor(props) {
     super(props);
     this.state = {
@@ -41,9 +43,8 @@ export default class index extends Component {
   }
 
   onPasswordChange = (e) => {
-    console.log(e.target.value);
-    if (isNaN(e.target.value)) return;
-    this.props.payBox.password = e.target.value;
+    // if (isNaN(e.target.value)) return;
+    this.props.payBox.password = e?.target?.value;
   };
 
   goSetPayPwa = () => {
@@ -89,7 +90,7 @@ export default class index extends Component {
           hasMask: false,
           duration: 1000,
         })
-        this.props.payBox.password = null
+        this.initState()
       }
     }
   };
@@ -132,9 +133,10 @@ export default class index extends Component {
 
   // 渲染钱包支付内容
   renderWalletPaymementContent = () => {
-    const { user } = this.props;
+    const { user, payBox } = this.props;
     const { userInfo = {} } = user;
     const { canWalletPay } = userInfo || {};
+    const { password } = payBox
     return (
       <div className={styles.walletPayment}>
         <div className={styles.walletTitle}>
@@ -169,7 +171,7 @@ export default class index extends Component {
                 mode="password"
                 className={styles.walletChangePwd}
                 placeholder="请输入密码"
-                value={this.props.payBox.password}
+                value={password}
                 onChange={this.onPasswordChange}
               />
             </div>
@@ -179,7 +181,7 @@ export default class index extends Component {
                 size="large"
                 className={styles.walletConfirmBtn}
                 type="primary"
-                disabled={!this.props?.payBox?.password}
+                disabled={!password}
                 full
               >
                 确认支付
@@ -235,3 +237,5 @@ export default class index extends Component {
     );
   }
 }
+
+export default Index

@@ -4,9 +4,15 @@ import { inject, observer } from 'mobx-react';
 import { STEP_MAP } from '../../../../common/constants/payBoxStoreConstants';
 import { Button, Input } from '@discuzq/design';
 
+@inject('site')
 @inject('payBox')
 @observer
 export default class Index extends Component {
+
+  constructor(props) {
+    super(props)
+    this.timer = null
+  }
 
   componentDidMount() {
     // document.addEventListener('keydown', this.handleKeyDown);
@@ -135,24 +141,37 @@ export default class Index extends Component {
   }
 
   handleSubmit = () => {
-    let timer= null
-    if (timer) clearTimeout(timer)
-    timer = setTimeout(() => {
+    if (this.timer) return
+    this.timer = setTimeout(() => {
       this.props.submitPwa && this.props.submitPwa()
-    },1000)
+      this.timer = null
+    }, 1000)
   }
 
   render() {
+    const { platform } = this.props.site;
+    const { password } = this.props.payBox
     return (
       <div className={styles.payCommonPwd}>
         {
-          this.showTitle() && (
-            <p className={styles.title}>{this.showTitle()}</p>
+          platform === 'pc' ? (
+            <>
+              {
+                this.showTitle() && (
+                  <p className={styles.title}>{this.showTitle()}</p>
+                )
+              }
+              {/* <div className={styles.payList}>{this.renderPwdItem()}</div> */}
+              <Input maxLength={10} onChange={this.handleChangePwd} mode="password" placeholder={this.showTitle()} value={password} />
+              <div style={{ width: '100%', textAlign: 'center' }}><Button onClick={this.handleSubmit} disabled={!password} className={styles.btn} type="primary">设置支付密码</Button></div>
+            </>
+          ) : (
+            <>
+              <div className={styles.payList}>{this.renderPwdItem()}</div>
+            </>
           )
         }
-        {/* <div className={styles.payList}>{this.renderPwdItem()}</div> */}
-        <Input maxLength={10} onChange={this.handleChangePwd} mode="password" placeholder={this.showTitle()} value={this.props.payBox.password} />
-        <div style={{ width: '100%', textAlign: 'center' }}><Button onClick={this.handleSubmit} disabled={!this.props.payBox.password} className={styles.btn} type="primary">设置支付密码</Button></div>
+
       </div>
     );
   }

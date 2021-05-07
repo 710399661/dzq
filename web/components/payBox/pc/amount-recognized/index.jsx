@@ -3,9 +3,10 @@ import styles from './index.module.scss';
 import { Dialog, Button, Checkbox, Icon } from '@discuzq/design';
 import CommonAccountContent from '../../components/common-account-content';
 import { inject } from 'mobx-react';
+// import HOCFetchSiteData from '@common/middleware/HOCFetchSiteData';
 
 @inject('payBox')
-export default class index extends Component {
+class index extends Component {
 
   onClose = () => {
     // FIXME: 延时回调的修复
@@ -51,3 +52,5 @@ export default class index extends Component {
     );
   }
 }
+
+export default index
