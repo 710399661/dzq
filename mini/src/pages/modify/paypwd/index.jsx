@@ -5,6 +5,8 @@ import { Input, Toast, Video, Button } from '@discuzq/design';
 import HOCFetchSiteData from '@common/middleware/HOCFetchSiteData';
 import { inject, observer } from 'mobx-react';
 import { View, Text } from '@tarojs/components';
+import Router from '@discuzq/sdk/dist/router';
+import { STEP_MAP } from '../../../../../common/constants/payBoxStoreConstants';
 
 @inject('site')
 @inject('user')
@@ -18,6 +20,7 @@ class PayPassword extends React.Component {
     };
     this.keyboardClickHander = this.keyboardClickHander.bind(this);
     this.renderPwdItem = this.renderPwdItem.bind(this);
+    this.timer = null
   }
 
   componentDidMount() { }
@@ -59,9 +62,9 @@ class PayPassword extends React.Component {
   }
 
   async submitPwa() {
-    let { list = [] } = this.state;
-    let pwd = list.join('');
-    this.props.payBox.password = pwd;
+    // let { list = [] } = this.state;
+    // let pwd = list.join('');
+    // this.props.payBox.password = pwd;
     if (this.props.payBox.step === STEP_MAP.WALLET_PASSWORD) {
       // 表示钱包支付密码
       try {
@@ -93,6 +96,7 @@ class PayPassword extends React.Component {
         this.props.payBox.step = STEP_MAP.PAYWAY;
         this.props.payBox.visible = true;
         this.props.payBox.password = null
+        Router.back()
       } catch (error) {
         Toast.error({
           content: '设置密码失败，请重新输入',
@@ -129,28 +133,40 @@ class PayPassword extends React.Component {
   //   return nodeList;
   // }
 
+  handleChange = (e) => {
+    this.props.payBox.password = e.target.value
+  }
+
+  handleSubmit = () => {
+    if (this.timer) return
+    this.timer = setTimeout(() => {
+      this.submitPwa()
+      this.timer = null
+    }, 1000)
+  }
+
   renderPwdItem() {
-    const { list = [] } = this.state
-    let value = list.join("")
+    // const { list = [] } = this.state
+    // let value = list.join("")
     return (
       <View className={styles.pwdInput}>
-        <Input value={value} placeholder="请输入支付密码" mode="password" />
+        <Input maxLength={6} value={this.props.payBox.password} placeholder="请输入支付密码" mode="password" onChange={this.handleChange} />
       </View>
     )
   }
 
   render() {
-    const { list = [] } = this.state
-    let disabled = list.length === 0
+    // const { list = [] } = this.state
+    // let disabled = list.length === 0
     return (
       <View className={styles.payPwdWrapper}>
         {/* <Header /> */}
         <Text className={styles.title}>设置支付密码</Text>
         <View className={styles.payList}>{this.renderPwdItem()}</View>
         <View className={styles.pwdSubmit}>
-          <Button disabled={disabled} type="primary" onClick={this.handleSubmit}>提交</Button>
+          <Button disabled={!this.props.payBox.password} type="primary" onClick={this.handleSubmit}>提交</Button>
         </View>
-        <View className={styles.keyboard} onClick={this.keyboardClickHander}>
+        {/* <View className={styles.keyboard} onClick={this.keyboardClickHander}>
           <View className={styles.line}>
             <View data-key="1" className={styles.column}>
               1
@@ -193,7 +209,7 @@ class PayPassword extends React.Component {
               {list.length === 0 ? '取消' : '删除'}
             </View>
           </View>
-        </View>
+        </View> */}
       </View>
     );
   }

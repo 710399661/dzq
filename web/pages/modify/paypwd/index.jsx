@@ -67,9 +67,9 @@ class PayPassword extends React.Component {
   }
 
   async submitPwa() {
-    let { list = [] } = this.state;
-    let pwd = list.join('');
-    this.props.payBox.password = pwd;
+    // let { list = [] } = this.state;
+    // let pwd = list.join('');
+    // this.props.payBox.password = pwd;
     if (this.props.payBox.step === STEP_MAP.WALLET_PASSWORD) {
       // 表示钱包支付密码
       try {
@@ -138,12 +138,16 @@ class PayPassword extends React.Component {
   //   return nodeList;
   // }
 
+  handleChange = (e) => {
+    this.props.payBox.password = e.target.value
+  }
+
   renderPwdItem() {
-    const { list = [] } = this.state
-    let value = list.join("")
+    // const { list = [] } = this.state
+    // let value = list.join("")
     return (
       <div className={styles.pwdInput}>
-        <Input mode="password" value={value} placeholder="请输入你的支付密码" />
+        <Input maxLength={6} mode="password" value={this.props.payBox.password} placeholder="请输入你的支付密码" onChange={this.handleChange} />
       </div>
     )
   }
@@ -157,15 +161,15 @@ class PayPassword extends React.Component {
   }
 
   render() {
-    const { list = [] } = this.state
-    let disabled = list.length === 0
+    // const { list = [] } = this.state
+    // let disabled = list.length === 0
     return (
       <div>
         <Header />
         <p className={styles.title}>设置支付密码</p>
         <div className={styles.payList}>{this.renderPwdItem()}</div>
-        <div className={styles.pwdSubmit}><Button disabled={disabled} type="primary" onClick={this.handleSubmit}>提交</Button></div>
-        <div className={styles.keyboard} onClick={this.keyboardClickHander}>
+        <div className={styles.pwdSubmit}><Button disabled={!this.props.payBox.password} type="primary" onClick={this.handleSubmit}>提交</Button></div>
+        {/* <div className={styles.keyboard} onClick={this.keyboardClickHander}>
           <div className={styles.line}>
             <div data-key="1" className={styles.column}>
               1
@@ -208,7 +212,7 @@ class PayPassword extends React.Component {
               {list.length === 0 ? '取消' : '删除'}
             </div>
           </div>
-        </div>
+        </div> */}
       </div>
     );
   }

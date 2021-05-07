@@ -95,7 +95,9 @@
 
 .pwdSubmit {
   width: 100%;
-  margin-top: rem(380);
+  // margin-top: rem(380);
+  position: fixed;
+  bottom: rem(40);
   text-align: center;
   button {
     width: 90%;

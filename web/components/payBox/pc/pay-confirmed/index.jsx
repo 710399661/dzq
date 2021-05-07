@@ -173,6 +173,7 @@ class Index extends Component {
                 placeholder="请输入密码"
                 value={password}
                 onChange={this.onPasswordChange}
+                maxLength={6}
               />
             </div>
             <div className={styles.walletConfirmBc}>
