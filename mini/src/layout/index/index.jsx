@@ -53,7 +53,6 @@ class IndexMiniPage extends React.Component {
       fixedTab: !(scrollTop < 160),
       showNavBar: !(scrollTop < 160),
     })
-
   }
   // 点击更多弹出筛选
   searchClick = () => {
@@ -164,7 +163,7 @@ class IndexMiniPage extends React.Component {
               activeId={currentIndex}
               external={
                 <View onClick={this.searchClick} className={styles.tabIcon}>
-                  <Icon name="SecondaryMenuOutlined" />
+                  <Icon className={styles.moreIcon} name="SecondaryMenuOutlined" />
                 </View>
               }
             >
