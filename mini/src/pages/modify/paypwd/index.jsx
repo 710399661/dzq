@@ -5,6 +5,8 @@ import { Input, Toast, Video, Button } from '@discuzq/design';
 import HOCFetchSiteData from '@common/middleware/HOCFetchSiteData';
 import { inject, observer } from 'mobx-react';
 import { View, Text } from '@tarojs/components';
+import Router from '@discuzq/sdk/dist/router';
+import { STEP_MAP } from '../../../../../common/constants/payBoxStoreConstants';
 
 @inject('site')
 @inject('user')
@@ -18,6 +20,7 @@ class PayPassword extends React.Component {
     };
     this.keyboardClickHander = this.keyboardClickHander.bind(this);
     this.renderPwdItem = this.renderPwdItem.bind(this);
+    this.timer = null
   }
 
   componentDidMount() { }
@@ -93,6 +96,7 @@ class PayPassword extends React.Component {
         this.props.payBox.step = STEP_MAP.PAYWAY;
         this.props.payBox.visible = true;
         this.props.payBox.password = null
+        Router.back()
       } catch (error) {
         Toast.error({
           content: '设置密码失败，请重新输入',
@@ -131,6 +135,14 @@ class PayPassword extends React.Component {
 
   handleChange = (e) => {
     this.props.payBox.password = e.target.value
+  }
+
+  handleSubmit = () => {
+    if (this.timer) return
+    this.timer = setTimeout(() => {
+      this.submitPwa()
+      this.timer = null
+    }, 1000)
   }
 
   renderPwdItem() {
