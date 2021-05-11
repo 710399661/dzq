@@ -426,7 +426,7 @@ class UserAction extends SiteStore {
   async getTargetUserThreads(id) {
     const targetUserThreadList = await readThreadList({
       params: {
-        page: this.targetUsersPage,
+        page: this.targetUserThreadsPage,
         filter: {
           toUserId: id,
           complex: 5,
@@ -439,6 +439,10 @@ class UserAction extends SiteStore {
     this.targetUserThreadsTotalPage = totalPage;
     this.targetUserThreads = [...this.targetUserThreads, ...pageData];
     this.targetUserThreadsTotalCount = get(targetUserThreadList, 'data.totalCount', 0);
+
+    if (this.targetUserThreadsPage < this.targetUserThreadsTotalPage) {
+      this.targetUserThreadsPage += 1;
+    }
 
     return this.targetUserThreads;
   }

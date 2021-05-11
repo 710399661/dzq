@@ -20,25 +20,26 @@ class H5OthersPage extends React.Component {
   }
 
   componentDidMount = async () => {
-    const { query } = this.props.router
+    const { query } = this.props.router;
     console.log(query);
     if (query.otherId) {
       await this.props.user.getTargetUserInfo(query.otherId);
-      await this.props.user.getTargetUserThreads(query.otherId);
     }
   };
 
   render() {
     const { site, user } = this.props;
     const { platform } = site;
-    const { targetUserThreads, targetUserThreadsTotalCount, targetUsersPage, targetUserThreadsTotalPage } = user;
+    const { query } = this.props.router;
+    const { targetUserThreads, targetUserThreadsTotalCount, targetUserThreadsPage, targetUserThreadsTotalPage } = user;
     return (
       <BaseLayout
-        // curr={'my'}
         showHeader={false}
         showTabBar={false}
-        onRefresh={user.getTargetUserThreads}
-        noMore={targetUserThreadsTotalPage >= targetUsersPage}
+        onRefresh={async () => {
+          await user.getTargetUserThreads(query.otherId);
+        }}
+        noMore={targetUserThreadsTotalPage <= targetUserThreadsPage}
       >
         <div className={styles.mobileLayout}>
           <UserCenterHeaderImage />
