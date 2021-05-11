@@ -43,18 +43,5 @@
   font-size: rem($font-size-label);
   text-align: left;
   color: var(--color-text-secondary);
-  padding: rem($padding-5n) 0;
-}
-
-.button {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  :global {
-    .dzq-button {
-      width: rem(248);
-      height: rem(36);
-    }
-  }
+  padding: rem($padding-6n) 0;
 }

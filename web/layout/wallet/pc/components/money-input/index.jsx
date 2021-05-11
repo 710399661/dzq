@@ -1,12 +1,21 @@
 
-import React, { useEffect, useState } from 'react';
-import { Input, Button } from '@discuzq/design';
+import React, { useState, useEffect } from 'react';
+import { Input } from '@discuzq/design';
 import styles from './index.module.scss';
 
 const MoneyInput = (props) => {
-  const { onSubmit } = props;
+  const { getmoneyNum, visible } = props;
 
   const [value, setValue] = useState('');
+
+  const onChange = (data) => {
+    setValue(data);
+    getmoneyNum(data);
+  };
+
+  useEffect(() => {
+    setValue('');
+  }, [visible]);
 
   return (
     <div className={styles.container}>
@@ -16,14 +25,11 @@ const MoneyInput = (props) => {
         <Input
           value={value}
           placeholder="0.00"
-          onChange={e => setValue(e.target.value)}
+          onChange={e => onChange(e.target.value)}
           mode='number'
         />
      </div>
      <div className={styles.leastMoney}>提现金额最低1元</div>
-     <div className={styles.button}>
-      <Button type='primary'>提现到微信钱包</Button>
-     </div>
     </div>);
 };
 
