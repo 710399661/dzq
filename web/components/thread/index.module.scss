@@ -6,6 +6,10 @@
   padding-bottom: 0;
   background: #fff;
   cursor: pointer;
+
+  &:hover {
+    background: rgba(229, 242, 255, 0.3);
+  }
   .title {
     font-size: rem($font-size-middle);
     line-height: rem(26);
@@ -14,7 +18,7 @@
   }
 
   .header {
-    padding-bottom: rem(24);
+    padding-bottom: rem(16);
     padding-top: rem(16);
   }
   .content {
@@ -27,9 +31,9 @@
       position: absolute;
       right: 0;
       left: 0;
-      top: 0;
+      top: rem(-16);
       bottom: 0;
-      // background-color: rgba($color: #000, $alpha: 0.5);
+      background-color: rgba($color: #000, $alpha: 0.5);
       z-index: 10;
       display: flex;
       align-items: center;
@@ -58,4 +62,12 @@
       margin-right: rem($margin-10);
     }
   }
+}
+
+.containerBottom {
+  margin-bottom: rem(10);
+}
+
+.containerPC {
+  border-radius: rem(5);
 }
