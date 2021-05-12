@@ -105,6 +105,7 @@
     .walletSettingPwd {
       color: var(--color-primary3);
       cursor: pointer;
+      font-size: rem(14);
       &:hover {
         text-decoration: underline;
       }
@@ -125,6 +126,11 @@
       display: block;
       width: rem(248);
       border-radius: rem(5);
+    }
+    :global {
+      .dzq-input__icon {
+        line-height: rem(40);
+      }
     }
   }
   .walletDec > span:nth-child(1) {

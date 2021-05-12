@@ -107,6 +107,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    position: fixed;
+    bottom: rem(20);
     button {
       width: rem(166);
       height: rem(42);

@@ -6,11 +6,18 @@
   .title{
     text-align: center;
     padding: rem($padding-4n) 0;
-    background-color: #f2f2f2;
+    // background-color: #f2f2f2;
     p{
-      font-size: rem($font-size-large);
+      font-size: rem(30);
       font-weight: bold;
+      display: inline-block;
     }
+    span {
+      font-size: rem(24);
+    }
+  }
+  .payWayDivider{
+    margin: 0;
   }
   .list{
     margin-top: rem($margin-2n);
@@ -23,7 +30,8 @@
           display: flex;
           align-items: center;
           justify-content: flex-start;
-          width: 50%;
+          // width: 50%;
+          flex-shrink: 0;
           .icon{
             margin-right: rem($margin-2n);
           }
@@ -36,7 +44,8 @@
           display: flex;
           align-items: center;
           justify-content: flex-end;
-          width: 50%;
+          // width: 50%;
+          flex-shrink: 0;
           .subText{
             font-size: rem($font-size-label);
             color: var(--color-text-secondary);
@@ -53,10 +62,14 @@
   }
 
   .btnBox{
-    margin-top: rem($margin-2n);
-    background: var(--background-color);
+    margin-top: rem(104);
+    padding: 0.08rem 0.16rem 0.16rem;
+    width: 100%;
+    box-sizing: border-box;
     .btn{
-      height: rem(50);
+      height: rem(42);
+      border-radius: rem(5);
+      width: rem(343);
       &:not(:first-child) {
         margin-top: rem($margin-2n);
       }
@@ -64,3 +77,16 @@
   }
 }
 
+.payBoxCloseIcon {
+  position: absolute;
+  right: rem(14);
+  top: rem(8);
+  width: rem(40);
+  height: rem(40);
+  // background-color: pink;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8490A8;
+  cursor: pointer;
+}

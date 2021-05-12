@@ -10,6 +10,20 @@
   padding-bottom: 24px;
 }
 
+.asBtn {
+  border-radius: 5px !important;
+  height: 42px;
+  line-height: 28px;
+  font-size: 16px;
+}
+
+.combineAmount {
+  width: auto;
+  height: 10px;
+  background-color: #F4F6F7;
+  margin: 0 -32px;
+}
+
 // 金额确认标题
 .amountTitle {
   font-weight: 600;

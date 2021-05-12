@@ -21,7 +21,7 @@ class IndexH5Page extends React.Component {
       filter: {},
       currentIndex: '',
       scroll: true,
-      isFinished: true
+      isFinished: true,
     };
     this.listRef = createRef();
     this.renderItem = this.renderItem.bind(this);
@@ -42,7 +42,7 @@ class IndexH5Page extends React.Component {
 
   onScroll = ({ scrollTop = 0 } = {}) => {
     if (!this.listRef.current) {
-      return
+      return;
     }
     const el = this.listRef.current.offsetTop;
 
@@ -167,10 +167,10 @@ class IndexH5Page extends React.Component {
 
   // 下拉刷新
   onPullDown = () => {
-    this.setState({ isFinished: false }) 
-    setTimeout(() => { 
-      this.setState({ isFinished: true }) 
-    }, 2000)
+    this.setState({ isFinished: false });
+    setTimeout(() => {
+      this.setState({ isFinished: true });
+    }, 2000);
   }
 
 

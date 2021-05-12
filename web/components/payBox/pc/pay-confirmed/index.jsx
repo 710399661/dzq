@@ -3,11 +3,13 @@ import styles from './index.module.scss';
 import { Dialog, Button, Checkbox, Icon, Input, Toast, Radio, Divider } from '@discuzq/design';
 import { inject, observer } from 'mobx-react';
 import { PAYWAY_MAP, STEP_MAP, PAY_MENT_MAP } from '../../../../../common/constants/payBoxStoreConstants';
+// import HOCFetchSiteData from '@common/middleware/HOCFetchSiteData';
+// import HOCWithLogin from '@common/middleware/HOCWithLogin';
 
 @inject('user')
 @inject('payBox')
 @observer
-export default class index extends Component {
+class Index extends Component {
   constructor(props) {
     super(props);
     this.state = {
@@ -16,11 +18,9 @@ export default class index extends Component {
   }
 
   onClose = () => {
-    this.props.payBox.visible = false
-    // FIXME: 延时回调的修复
-    setTimeout(() => {
-      this.props.payBox.clear();
-    },1000)
+    // 回到上一步
+    this.props.payBox.step = STEP_MAP.SURE
+    this.props.payBox.payWay = null
   }
 
   async componentDidMount() {
@@ -43,9 +43,8 @@ export default class index extends Component {
   }
 
   onPasswordChange = (e) => {
-    console.log(e.target.value);
-    if (isNaN(e.target.value)) return;
-    this.props.payBox.password = e.target.value;
+    // if (isNaN(e.target.value)) return;
+    this.props.payBox.password = e?.target?.value;
   };
 
   goSetPayPwa = () => {
@@ -91,7 +90,7 @@ export default class index extends Component {
           hasMask: false,
           duration: 1000,
         })
-        this.props.payBox.password = null
+        this.initState()
       }
     }
   };
@@ -108,7 +107,7 @@ export default class index extends Component {
   // 渲染微信支付内容
   renderWechatCodePaymementContent = () => (
     <div className={styles.wechatPayment}>
-      <div style={{display: 'flex',alignItems:'center'}}>{/* 二维码 */}
+      <div style={{ display: 'flex', alignItems: 'center' }}>{/* 二维码 */}
         <div className={styles.wPaymentCode}>
           <img src={this.props.payBox.wechatQRCode} alt="二维码" />
         </div>
@@ -134,9 +133,10 @@ export default class index extends Component {
 
   // 渲染钱包支付内容
   renderWalletPaymementContent = () => {
-    const { user } = this.props;
+    const { user, payBox } = this.props;
     const { userInfo = {} } = user;
     const { canWalletPay } = userInfo || {};
+    const { password } = payBox
     return (
       <div className={styles.walletPayment}>
         <div className={styles.walletTitle}>
@@ -145,6 +145,10 @@ export default class index extends Component {
         </div>
         {!canWalletPay ? (
           <>
+            <div className={styles.walletDec}>
+              <span>钱包余额</span>
+              <span className={styles.walletBalance}>￥{this.props.payBox?.walletAvaAmount}</span>
+            </div>
             <div className={styles.walletDec}>
               <span>支付密码</span>
               <span>
@@ -167,8 +171,9 @@ export default class index extends Component {
                 mode="password"
                 className={styles.walletChangePwd}
                 placeholder="请输入密码"
-                value={this.props.payBox.password}
+                value={password}
                 onChange={this.onPasswordChange}
+                maxLength={6}
               />
             </div>
             <div className={styles.walletConfirmBc}>
@@ -177,7 +182,7 @@ export default class index extends Component {
                 size="large"
                 className={styles.walletConfirmBtn}
                 type="primary"
-                disabled={!this.props?.payBox?.password}
+                disabled={!password}
                 full
               >
                 确认支付
@@ -198,7 +203,7 @@ export default class index extends Component {
           {/* 头部 */}
           <div className={styles.payTitle}>支付</div>
           {/* 支付金额显示 */}
-          <div className={styles.payMoney}>支付金额 <span className={styles.payM}>￥{amount}</span></div>
+          <div className={styles.payMoney}><span className={styles.payM}>￥{amount}</span></div>
           {/* tab切换支付方式 */}
           <div>
             <div className={styles.payTab_top}>
@@ -226,10 +231,12 @@ export default class index extends Component {
             onClick={this.onClose}
             className={styles.paymentCloseBtn}
           >
-            X
+            <Icon name="CloseOutlined" size={14} />
           </div>
         </div>
       </div>
     );
   }
 }
+
+export default Index

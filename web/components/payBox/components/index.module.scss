@@ -14,6 +14,12 @@
   justify-content: center;
   margin: rem($margin-6n) 0 rem($margin-4n);
   font-size: rem(14);
+  .combineAmount {
+    width: auto;
+    height: rem(10);
+    background-color: #F4F6F7;
+    margin: 0 rem(-32);
+  }
   // 交易内容item
   .acExplain {
     display: flex;
@@ -46,10 +52,11 @@
 }
 
 .title{
-  color: var(--color-text-primary);
-  font-size: rem($font-size-large);
-  padding: rem($padding-4n);
-  margin-top: rem($margin-4n);
+  color: #0B0B37;
+  font-size: rem(16);
+  // padding: rem($padding-4n);
+  text-align: center;
+  font-weight: rem(600);
 }
 
 .payList{
@@ -57,6 +64,7 @@
   align-items: center;
   justify-content: space-between;
   padding: rem($padding-4n);
+  padding-left: 0;
   .payListItem{
     border-bottom: var(--border-border);
     width: rem(46);
@@ -64,6 +72,7 @@
     text-align: center;
     line-height: rem(49);
     font-size: rem(50);
+    border-radius: rem(5);
     &:not(:last-child) {
       // margin-right: rem($margin-2n);
     }
@@ -77,7 +86,7 @@
   }
   .payListItem01 {
     border: var(--border-border);
-    width: rem(46);
+    width: rem(48);
     height: rem(49);
     text-align: center;
     line-height: rem(69);
@@ -92,5 +101,28 @@
     &.activation{
       border-color: #C5C6CA;
     }
+  }
+}
+
+.payCommonPwd {
+  margin: auto;
+  :global {
+    .dzq-input {
+      width: 100%;
+      margin: rem(24) 0 rem(32);
+    }
+    .dzq-input__inner {
+      height: rem(44);
+      line-height: rem(44);
+    }
+    .dzq-input__icon {
+      height: rem(44);
+      line-height: rem(44);
+    }
+  }
+  .btn {
+    width: rem(248);
+    height: rem(36);
+    border-radius: rem(5);
   }
 }

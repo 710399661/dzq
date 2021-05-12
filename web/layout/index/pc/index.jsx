@@ -13,7 +13,7 @@ import ThreadContent from '@components/thread';
 import Copyright from '@components/copyright';
 import { readThreadList } from '@server';
 import PayBox from '@components/payBox';
-import { Button } from '@discuzq/design'
+import { Button } from '@discuzq/design';
 
 @inject('site')
 @inject('user')
@@ -95,7 +95,7 @@ class IndexPCPage extends React.Component {
   onScroll = ({ scrollTop }) => {
     this.setState({
       visibility: scrollTop > 10 ? 'visible' : 'hidden',
-    })
+    });
   }
 
   // 后台接口的分类数据不会包含「全部」，此处前端手动添加
@@ -134,7 +134,7 @@ class IndexPCPage extends React.Component {
     );
   }
   // 右侧 -- 二维码 推荐内容
-  renderRight = (data) => (
+  renderRight = data => (
     <div className={styles.indexRight}>
       <QcCode />
       <div className={styles.indexRightCon}>
@@ -188,8 +188,8 @@ class IndexPCPage extends React.Component {
     return (
       <BaseLayout
         onSearch={this.onSearch}
-        onRefresh={this.onPullingUp} 
-        noMore={currentPage >= totalPage} 
+        onRefresh={this.onPullingUp}
+        noMore={currentPage >= totalPage}
         onScroll={this.onScroll}
         showRefresh={false}
         left={ this.renderLeft(countThreads) }
