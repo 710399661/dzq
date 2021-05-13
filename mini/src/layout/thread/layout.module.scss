@@ -1,5 +1,5 @@
 @import '@common/styles/index.scss';
-
+@import '@common/styles/_variable.scss';
 .container {
   display: flex;
   flex-direction: column;
@@ -29,7 +29,7 @@
   height: 50px;
   padding: 0 16px;
   box-sizing: border-box;
-  background: var(--color-white);
+  background: $white;
   border-top: var(--border-border);
   display: flex;
   align-items: center;

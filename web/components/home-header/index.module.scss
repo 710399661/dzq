@@ -1,5 +1,6 @@
 
 @import '@common/styles/index.scss';
+@import '@common/styles/_variable.scss';
 .container {
   overflow: hidden;
   height: rem(165);
@@ -16,7 +17,7 @@
     box-sizing: border-box;
     .left{
       font-size: rem($font-size-middle);
-      color: var(--color-white);
+      color: $white;
     }
     .goback{
       transform: rotate(180deg);
@@ -44,7 +45,7 @@
       font-weight: normal;
       font-size: rem($font-size-primary);
       line-height: rem($font-line-height-middle);
-      color: var(--color-white);
+      color: $white;
     }
   }
   .siteInfo {

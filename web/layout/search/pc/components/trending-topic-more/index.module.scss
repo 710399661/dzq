@@ -15,7 +15,7 @@
       text-align: center;
       line-height: rem(116);
       font-size: rem($font-line-height-large);
-      color: var(--color-white);
+      color: $white;
       border-radius: rem($border-radius-small);
     }
     .img {

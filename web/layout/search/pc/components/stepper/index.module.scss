@@ -5,7 +5,7 @@
   width: 100%;
   overflow: hidden;
   padding: rem($padding-6n);
-  background: var(--color-white);
+  background: $white;
   border-radius: rem($border-radius-small);
   .stepsItem {
     display: flex;

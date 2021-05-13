@@ -139,7 +139,7 @@
 
 .examine {
   padding: rem(8) 0;
-  background: var(--color-error);
+  background: $error-color;
   color: var(--color-white);
   text-align: center;
   font-size: rem(14);
@@ -159,7 +159,7 @@
     color: var(--color-text-primary);
   }
   .rewardNumber {
-    color: var(--color-error);
+    color: $error-color;
   }
 
   .rewardTime {

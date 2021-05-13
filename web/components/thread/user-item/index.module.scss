@@ -1,5 +1,5 @@
 @import '@common/styles/index.scss';
-
+@import '@common/styles/_variable.scss';
 .listItem {
   position: relative;
   display: flex;
@@ -44,10 +44,10 @@
       border-radius: rem($border-radius-big);
       height: rem(20);
       width: rem(20);
-      border: var(--color-white) solid rem(1);
+      border: $white solid rem(1);
       text-align: center;
       line-height: rem(20);
-      color: var(--color-white);
+      color: $white;
     }
   }
 

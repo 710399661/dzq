@@ -1,5 +1,5 @@
 @import '@common/styles/index.scss';
-
+@import '@common/styles/_variable.scss';
 .page {
   height: 100vh;
   display: flex;
@@ -7,7 +7,7 @@
   flex-direction: column;
   box-sizing: border-box;
   overflow: hidden;
-  background: var(--color-white);
+  background: $white;
 }
 .searchInput {
   padding: 0 16px;

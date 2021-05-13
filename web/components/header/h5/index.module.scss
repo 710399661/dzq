@@ -1,4 +1,5 @@
 @import '@common/styles/index.scss';
+@import '@common/styles/_variable.scss';
 .header{
     height: rem(44);
     display: block;
@@ -6,7 +7,7 @@
         display: flex;
         padding: rem($padding-2n) rem($padding-4n);
         box-sizing: border-box;
-        background: var(--color-white);
+        background: $white;
         position: fixed;
         top: 0;
         left: 0;

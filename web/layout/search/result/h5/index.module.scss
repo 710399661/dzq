@@ -1,9 +1,9 @@
 @import '@common/styles/index.scss';
-
+@import '@common/styles/_variable.scss';
 .page {
   height: 100vh;
   padding-top: rem($padding-4n);
-  background-color: var(--color-white);
+  background-color: $white;
 }
 .searchInput {
   padding: 0 rem($padding-4n);

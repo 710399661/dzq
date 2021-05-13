@@ -29,7 +29,7 @@
           color: var(--color-text-primary);
           margin-left: rem(9);
           .moneyNumber {
-            color: var(--color-error);
+            color: $error-color;
           }
         }
         .more {

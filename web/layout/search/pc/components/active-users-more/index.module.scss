@@ -91,7 +91,7 @@
       background-color: $primary-color;
     }
     .isFollow {
-      background-color: var(--color-primary5);
+      background-color: $primary-disabled-color;
     }
     .withdraw {
       background-color: $warn-color;

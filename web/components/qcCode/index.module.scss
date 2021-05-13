@@ -1,9 +1,10 @@
 
 @import '@common/styles/index.scss';
+@import '@common/styles/_variable.scss';
 .code {
   width: 100%;
   height: rem(115);
-  background: var(--color-white);
+  background: $white;
   display: flex;
   border-radius: rem($border-radius-small);
   padding: rem($padding-4n);

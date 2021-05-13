@@ -1,7 +1,8 @@
 @import '@common/styles/index.scss';
+@import '@common/styles/_variable.scss';
 .text {
   font-size: rem($font-size-label);
-  color: var(--color-error);
+  color: $error-color;
 }
 // .container {
 //   background: var(--background-color-text2);
@@ -9,7 +10,7 @@
 //   flex-direction: column;
 //   height: 100vh;
 .homeContent {
-  background: var(--color-white);
+  background: $white;
   margin-bottom: rem(10);
   position: sticky;
   top: 0;
@@ -17,7 +18,7 @@
 }
 .homeContentText {
   width: 100%;
-  background: var(--color-white);
+  background: $white;
   border-bottom: rem(1) solid var(--color-text-placeholder);
   margin-bottom: rem(10);
   position: fixed;
@@ -27,7 +28,7 @@
 }
 .homeContentTop {
   padding: 0 rem($padding-4n);
-  background: var(--color-white);
+  background: $white;
   margin-bottom: rem(10);
 }
 .tabsBox {

@@ -1,9 +1,10 @@
 @import '@common/styles/index.scss';
+@import '@common/styles/_variable.scss';
 .container {
   box-sizing: border-box;
   padding: 0 rem($padding-4n);
   padding-bottom: 0;
-  background: var(--color-white);
+  background: $white;
 
   // &:hover {
   //   background: rgba(229, 242, 255, 0.3);

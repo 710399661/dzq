@@ -174,7 +174,7 @@
 
 .examine {
   padding: rem($padding-2n) 0;
-  background: var(--color-error);
+  background: $error-color;
   color: var(--color-white);
   text-align: center;
   font-size: rem(14);
@@ -220,7 +220,7 @@
   color: var(--color-text-primary);
 }
 .rewardNumber {
-  color: var(--color-error);
+  color: $error-color;
 }
 
 .rewardTime {
@@ -264,10 +264,10 @@
     }
   }
   .categoryRed {
-    color: var(--color-error);
-    border: rem(1) solid var(--color-error);
+    color: $error-color;
+    border: rem(1) solid $error-color;
     &::after {
-      background-color: var(--color-error);
+      background-color: $error-color;
     }
   }
   .categoryReward {

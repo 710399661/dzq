@@ -1,8 +1,8 @@
 @import '@common/styles/index.scss';
-
+@import '@common/styles/_variable.scss';
 .page {
   padding-top: 16px;
-  background: var(--color-white);
+  background: $white;
 }
 .section {
   padding: 16px;

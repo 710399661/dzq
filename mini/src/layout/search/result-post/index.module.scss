@@ -1,5 +1,5 @@
 @import '@common/styles/index.scss';
-
+@import '@common/styles/_variable.scss';
 .page {
   height: 100vh;
   display: flex;
@@ -9,7 +9,7 @@
   background: var(--background-color-text2);
 }
 .searchInput {
-  background: var(--color-white);
+  background: $white;
   padding: 16px;
 }
 .listItem {
