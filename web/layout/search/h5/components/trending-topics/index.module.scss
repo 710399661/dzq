@@ -1,5 +1,5 @@
 @import '@common/styles/index.scss';
-
+@import '@common/styles/_variable.scss';
 .list {
   padding: rem($padding-4n) 0;
   width: 100%;
@@ -50,25 +50,25 @@
   opacity: 0.5;
 }
 .itemIndex5 {
-  color: var(--color-warn);
+  color: $warn-color;
 }
 .itemIndex6 {
-  color: var(--color-warn);
+  color: $warn-color;
   opacity: 0.8;
 }
 .itemIndex7 {
-  color: var(--color-warn);
+  color: $warn-color;
   opacity: 0.6;
 }
 .itemIndex8 {
-  color: var(--color-warn);
+  color: $warn-color;
   opacity: 0.5;
 }
 .itemIndex9 {
-  color: var(--color-warn);
+  color: $warn-color;
   opacity: 0.4;
 }
 .itemIndex10 {
-  color: var(--color-warn);
+  color: $warn-color;
   opacity: 0.3;
 }

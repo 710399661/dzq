@@ -1,4 +1,5 @@
 @import '@common/styles/index.scss';
+@import '@common/styles/_variable.scss';
 .user {
   display: flex;
   justify-content: space-between;
@@ -63,7 +64,7 @@
     margin-left: rem(8);
     font-size: rem($font-size-primary);
     line-height: rem(20);
-    color: var(--color-primary);
+    color: $primary-color;
   }
   .icon {
     margin-bottom: rem(2);

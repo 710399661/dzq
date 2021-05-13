@@ -1,5 +1,5 @@
 @import '@common/styles/index.scss';
-
+@import '@common/styles/_variable.scss';
 .container {
   padding: rem($padding-4n);
   background: var( --color-white);
@@ -8,7 +8,7 @@
   .title {
     font-size: rem($font-size-middle);
     line-height: rem($font-line-height-primary);
-    color: var(--color-primary);
+    color: $primary-color;
     margin-bottom: rem($margin-4n);
     font-weight: 700;
   }

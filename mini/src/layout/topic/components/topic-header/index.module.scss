@@ -1,5 +1,5 @@
 @import '@common/styles/index.scss';
-
+@import '@common/styles/_variable.scss';
 .container {
   padding: 16px;
   display: flex;
@@ -12,7 +12,7 @@
   }
   :global(.dzq-dropdown__trigger) {
     font-size: 24px;
-    color: var(--color-primary);
+    color: $primary-color;
   }
   :global(.dzq-dropdown-menu__item) {
     padding: 10px 0;

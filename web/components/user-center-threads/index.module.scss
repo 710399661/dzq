@@ -12,6 +12,6 @@
         content: '';
         display: block;
         height: rem(10);
-        background: #F4F6F7;
+        background: var( --mask-background-color);
     }
 }

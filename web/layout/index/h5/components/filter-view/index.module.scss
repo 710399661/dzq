@@ -1,5 +1,6 @@
 
 @import '@common/styles/index.scss';
+@import '@common/styles/_variable.scss';
 .popup{
   max-height: 90%;
   overflow-y: auto;
@@ -53,13 +54,13 @@
   }
 
   .active {
-    background: var(--color-primary);
+    background: $primary-color;
     color: var(--color-white);
   }
 
   .childrenActive {
     background: var(--color-primary10);
-    color: var(--color-primary);
+    color: $primary-color;
   }
 
 

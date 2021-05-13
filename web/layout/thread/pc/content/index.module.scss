@@ -1,5 +1,5 @@
 @import '@common/styles/index.scss';
-
+@import '@common/styles/_variable.scss';
 .container {
   width: 100%;
   background: var(--color-white);
@@ -199,7 +199,7 @@
     }
 
     &.active {
-      color: var(--color-primary) !important;
+      color: $primary-color !important;
     }
   }
 }
@@ -250,10 +250,10 @@
     }
   }
   .categoryText {
-    color: var(--color-success);
-    border: rem(1) solid var(--color-success);
+    color: $success-color;
+    border: rem(1) solid $success-color;
     &::after {
-      background-color: var(--color-success);
+      background-color: $success-color;
     }
   }
   .categoryEssence {
@@ -271,10 +271,10 @@
     }
   }
   .categoryReward {
-    color: var(--color-warn);
-    border: rem(1) solid var(--color-warn);
+    color: $warn-color;
+    border: rem(1) solid $warn-color;
     &::after {
-      background-color: var(--color-warn);
+      background-color: $warn-color;
     }
   }
 }

@@ -1,5 +1,5 @@
 @import '@common/styles/index.scss';
-
+@import '@common/styles/_variable.scss';
 .container {
   display: flex;
   flex-direction: row;
@@ -41,9 +41,9 @@
     color: var(--color-text-primary);
     line-height: rem($font-line-height-primary);
     &:hover {
-      color: var(--color-primary);
+      color: $primary-color;
       .rightIcon {
-        color: var(--color-primary) !important;
+        color: $primary-color !important;
       }
     }
   }
@@ -60,10 +60,10 @@
   }
 }
 .icon1 {
-  color: var(--color-success);
+  color: $success-color;
 }
 .icon2 {
-  color: var(--color-warn);
+  color: $warn-color;
 }
 .icon3 {
   color: var(--color-error);

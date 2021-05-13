@@ -1,5 +1,5 @@
 @import '@common/styles/index.scss';
-
+@import '@common/styles/_variable.scss';
 .setTop {
   width: 375px;
   height: 52px;
@@ -7,7 +7,7 @@
   position: absolute;
   text-align: center;
   line-height: 52px;
-  color: var(--color-success);
+  color: $success-color;
   display: none;
   z-index: var(--zindex-popup);
   .setTopIcon {
@@ -17,7 +17,7 @@
     border-radius: $border-radius-circle;
     line-height: 20px;
     color: var(--color-white);
-    background: var(--color-success);
+    background: $success-color;
     margin-right: 8px;
   }
 }

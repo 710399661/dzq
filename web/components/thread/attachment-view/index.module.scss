@@ -1,4 +1,5 @@
 @import '@common/styles/index.scss';
+@import '@common/styles/_variable.scss';
 .container {
   position: relative;
   display: flex;
@@ -52,7 +53,7 @@
     margin-top: rem(4);
   }
   .containerIcon {
-    color: var(--color-success);
+    color: $success-color;
     font-size: rem(20);
   }
   .content {

@@ -1,5 +1,5 @@
 @import '@common/styles/index.scss';
-
+@import '@common/styles/_variable.scss';
 .list {
   padding: rem($padding-4n) 0 rem($padding-6n);
   .item {
@@ -42,7 +42,7 @@
       .numItem {
         font-size: rem($font-size-primary);
         line-height: rem($font-line-height-small);
-        color: var(--color-primary);
+        color: $primary-color;
         padding: 0 rem($padding-2n);
         margin-right: rem(1);
         position: relative;
@@ -86,13 +86,13 @@
     }
 
     .follow {
-      background-color: var(--color-primary);
+      background-color: $primary-color;
     }
     .isFollow {
       background-color: var(--color-primary5);
     }
     .withdraw {
-      background-color: var(--color-warn);
+      background-color: $warn-color;
     }
   }
 }

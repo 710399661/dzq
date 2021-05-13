@@ -1,6 +1,6 @@
 @import '@common/styles/index.scss';
-
+@import '@common/styles/_variable.scss';
 .text {
-  color: var(--color-error);
+  color: $error-color;
   background-color: var(--background-color);
 }

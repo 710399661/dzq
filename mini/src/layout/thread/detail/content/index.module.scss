@@ -1,5 +1,5 @@
 @import '@common/styles/index.scss';
-
+@import '@common/styles/_variable.scss';
 .container {
   background: var(--color-white);
   padding: 16px;
@@ -87,7 +87,7 @@
 }
 
 .isLiked {
-  color: var(--color-primary);
+  color: $primary-color;
 }
 
 .likeReward {

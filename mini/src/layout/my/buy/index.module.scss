@@ -1,5 +1,5 @@
 
-
+@import '@common/styles/_variable.scss';
 .collectBox {
   background-color: var(--background-color);
 }
@@ -28,6 +28,6 @@
   top: 10px;
   position: absolute;
   .listItemIcon {
-    color: var(--color-primary);
+    color: $primary-color;
   }
 }
