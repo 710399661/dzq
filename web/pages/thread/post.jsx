@@ -44,6 +44,7 @@ class PostPage extends React.Component {
       curPaySelect: '',
       count: 0,
       draftShow: false,
+      isShowTitle: true, // 首次发帖，文本框聚焦时，若标题为空，则此次永久隐藏标题输入
     };
     this.captcha = ''; // 腾讯云验证码实例
     this.ticket = ''; // 腾讯云验证码返回票据
