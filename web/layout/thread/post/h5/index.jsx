@@ -105,7 +105,7 @@ class ThreadCreate extends React.Component {
     this.props.handleSetState({ count });
     const { title } = this.props.threadPost.postData;
     const postType = window.location.href.split("?")[1];
-    if (title === '' && count !== 0 && postType === '') this.props.handleSetState({ isShowTitle: false });
+    if (title === '' && count !== 0 && postType === undefined) this.props.handleSetState({ isShowTitle: false });
   }
   // 分类
   handleCategoryClick = () => {
