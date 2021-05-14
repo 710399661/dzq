@@ -1,4 +1,5 @@
 @import '@common/styles/index.scss';
+@import '@common/styles/_variable.scss';
 .indexLeft {
   width: 100%;
   display: flex;
@@ -20,7 +21,7 @@
   min-width: rem(652);
   .contnetTop {
     width: 100%;
-    background: var(--color-white);
+    background: $white;
     box-sizing: border-box;
     border-radius: rem($border-radius-small);
   }

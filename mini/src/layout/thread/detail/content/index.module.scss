@@ -1,12 +1,12 @@
 @import '@common/styles/index.scss';
-
+@import '@common/styles/_variable.scss';
 .container {
-  background: var(--color-white);
+  background: $white;
   padding: 16px;
 }
 
 .header {
-  background: var(--color-white);
+  background: $white;
   display: flex;
   justify-content: space-between;
 }
@@ -87,7 +87,7 @@
 }
 
 .isLiked {
-  color: var(--color-primary);
+  color: $primary-color;
 }
 
 .likeReward {

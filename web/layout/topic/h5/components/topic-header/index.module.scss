@@ -1,5 +1,5 @@
 @import '@common/styles/index.scss';
-
+@import '@common/styles/_variable.scss';
 .container {
   padding: rem($padding-4n);
   display: flex;
@@ -13,7 +13,7 @@
   }
   :global(.dzq-dropdown__trigger) {
     font-size: rem($font-size-primary);
-    color: var(--color-primary);
+    color: $primary-color;
   }
   :global(.dzq-dropdown-menu__item) {
     padding: rem($padding-10) 0;

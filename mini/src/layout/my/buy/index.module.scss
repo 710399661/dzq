@@ -1,12 +1,12 @@
 
-
+@import '@common/styles/_variable.scss';
 .collectBox {
   background-color: var(--background-color);
 }
 .titleBox {
   width: 100%;
   height: 53px;
-  background-color: var(--color-white);
+  background-color: $white;
   font-size: 14px;
   color: var( --pc-user-info-title);
   padding: 0 16px;
@@ -28,6 +28,6 @@
   top: 10px;
   position: absolute;
   .listItemIcon {
-    color: var(--color-primary);
+    color: $primary-color;
   }
 }

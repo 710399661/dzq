@@ -1,7 +1,7 @@
 @import '@common/styles/index.scss';
-
+@import '@common/styles/_variable.scss';
 .container {
-  background-color: var(--color-white);
+  background-color: $white;
   font-size: var(--font-size-middle);
   position: fixed;
   top: 0;

@@ -1,5 +1,5 @@
 
-
+@import '@common/styles/_variable.scss';
 .shieldBox {
   width: 100%;
   height: 100%;
@@ -8,7 +8,7 @@
 .titleBox {
   width: 100%;
   height: 53px;
-  background-color: var(--color-white);
+  background-color: $white;
   font-size: 14px;
   color: var(--pc-user-info-title);
   padding: 0 16px;
@@ -17,13 +17,13 @@
 }
 .list {
   flex: 1;
-  background-color: var(--color-white);
+  background-color: $white;
 }
 .haieldImg {
   width: 100%;
   height: 70px;
   padding: 0 16px;
-  background-color: var(--color-white);
+  background-color: $white;
   box-sizing: border-box;
 }
 .haieldImgBox {

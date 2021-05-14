@@ -1,5 +1,5 @@
 @import '@common/styles/index.scss';
-
+@import '@common/styles/_variable.scss';
 .container {
   width: 100%;
   background: var(--color-white);
@@ -174,7 +174,7 @@
 
 .examine {
   padding: rem($padding-2n) 0;
-  background: var(--color-error);
+  background: $error-color;
   color: var(--color-white);
   text-align: center;
   font-size: rem(14);
@@ -199,7 +199,7 @@
     }
 
     &.active {
-      color: var(--color-primary) !important;
+      color: $primary-color !important;
     }
   }
 }
@@ -220,7 +220,7 @@
   color: var(--color-text-primary);
 }
 .rewardNumber {
-  color: var(--color-error);
+  color: $error-color;
 }
 
 .rewardTime {
@@ -250,10 +250,10 @@
     }
   }
   .categoryText {
-    color: var(--color-success);
-    border: rem(1) solid var(--color-success);
+    color: $success-color;
+    border: rem(1) solid $success-color;
     &::after {
-      background-color: var(--color-success);
+      background-color: $success-color;
     }
   }
   .categoryEssence {
@@ -264,17 +264,17 @@
     }
   }
   .categoryRed {
-    color: var(--color-error);
-    border: rem(1) solid var(--color-error);
+    color: $error-color;
+    border: rem(1) solid $error-color;
     &::after {
-      background-color: var(--color-error);
+      background-color: $error-color;
     }
   }
   .categoryReward {
-    color: var(--color-warn);
-    border: rem(1) solid var(--color-warn);
+    color: $warn-color;
+    border: rem(1) solid $warn-color;
     &::after {
-      background-color: var(--color-warn);
+      background-color: $warn-color;
     }
   }
 }

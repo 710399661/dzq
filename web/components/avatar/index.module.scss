@@ -1,4 +1,5 @@
 @import '@common/styles/index.scss';
+@import '@common/styles/_variable.scss';
 .avatarBox{
     position: relative;
     .userInfoBox{
@@ -15,7 +16,7 @@
             width: rem(423);
             height: rem(257);
             border-radius: rem(5);
-            background: var(--color-white);
+            background: $white;
             box-shadow: var(--box-shadow);
             .header{
                 display: flex;
@@ -106,7 +107,7 @@
                     }
                 }
                 .ghost{
-                    background: var(--color-white);
+                    background: $white;
                     color: var(--color-primary);
                 }
             }

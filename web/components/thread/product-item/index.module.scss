@@ -1,5 +1,5 @@
 @import '@common/styles/index.scss';
-
+@import '@common/styles/_variable.scss';
 .container {
   width: 100%;
   padding: rem($padding-4n);
@@ -40,7 +40,7 @@
       font-size: rem(20);
       line-height: rem(30);
       text-align: left;
-      color: var(--color-error);
+      color: $error-color;
     }
   }
 }

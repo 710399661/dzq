@@ -1,4 +1,5 @@
 @import '@common/styles/index.scss';
+@import '@common/styles/_variable.scss';
 .index {
   height: 100vh;
   width: 100vw;
@@ -22,7 +23,7 @@
           color: var(--color-text-primary);
           margin-left: rem($margin-2n);
           .moneyNumber {
-            color: var(--color-error);
+            color: $error-color;
           }
         }
       }

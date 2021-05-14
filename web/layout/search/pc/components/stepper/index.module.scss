@@ -1,10 +1,11 @@
 
 @import '@common/styles/index.scss';
+@import '@common/styles/_variable.scss';
 .container {
   width: 100%;
   overflow: hidden;
   padding: rem($padding-6n);
-  background: var(--color-white);
+  background: $white;
   border-radius: rem($border-radius-small);
   .stepsItem {
     display: flex;
@@ -35,7 +36,7 @@
     }
     .itemActive {
       font-weight: 600;
-      color: var(--color-primary);
+      color: $primary-color;
     }
   }
   .circle {
@@ -49,7 +50,7 @@
     width: rem($padding-4n);
     height: rem($padding-4n);
     background: transparent;
-    border: 2px solid var(--color-primary);
+    border: 2px solid $primary-color;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -57,7 +58,7 @@
     .innerRing {
       width: rem($margin-1n);
       height: rem($margin-1n);
-      background: var(--color-primary);
+      background: $primary-color;
       border-radius: 50%;
     }
   }

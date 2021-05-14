@@ -1,5 +1,5 @@
 page {
-  --plugin-background-color: #f5f7f8;
+  --plugin-background-color: var(--background-color);
 }
 
 @mixin img {
@@ -94,7 +94,7 @@ page {
     align-items: center;
     position: absolute;
     color: white;
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: var( --mask-background-color);
     height: 40px;
     bottom: 0;
     width: 100%;

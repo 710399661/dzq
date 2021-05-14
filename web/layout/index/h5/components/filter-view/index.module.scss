@@ -1,5 +1,6 @@
 
 @import '@common/styles/index.scss';
+@import '@common/styles/_variable.scss';
 .popup{
   max-height: 90%;
   overflow-y: auto;
@@ -8,7 +9,7 @@
 .container {
   box-sizing: border-box;
   padding: rem(25) rem(15) rem(16);
-  background-color: var(--color-white);
+  background-color: $white;
   border-top-right-radius: rem($border-radius-small);
   border-top-left-radius: rem($border-radius-small);
   position: relative;
@@ -53,20 +54,20 @@
   }
 
   .active {
-    background: var(--color-primary);
-    color: var(--color-white);
+    background: $primary-color;
+    color: $white;
   }
 
   .childrenActive {
     background: var(--color-primary10);
-    color: var(--color-primary);
+    color: $primary-color;
   }
 
 
 }
 
 .footer {
-  background-color: var(--color-white);
+  background-color: $white;
   text-align: center;
   .button {
     width: rem(290);

@@ -1,8 +1,8 @@
 @import '@common/styles/index.scss';
-
+@import '@common/styles/_variable.scss';
 .list {
   width: 100%;
-  background: var(--color-white);
+  background: $white;
   .item {
     display: flex;
     flex-direction: row;

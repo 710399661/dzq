@@ -1,5 +1,5 @@
 @import '@common/styles/index.scss';
-
+@import '@common/styles/_variable.scss';
 .inputClick {
   width: 176px;
   height: 36px;
@@ -45,8 +45,8 @@
   font-size: 10px;
   text-align: center;
   line-height: 20px;
-  color: var(--color-white);
-  background: var(--color-error);
+  color: $white;
+  background: $error-color;
   border-radius: 50%;
   position: absolute;
   right: -8px;
