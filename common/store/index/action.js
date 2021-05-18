@@ -1,6 +1,6 @@
 import { action } from 'mobx';
 import IndexStore from './store';
-import { readCategories, readStickList, readThreadList, updatePosts, createThreadShare, readRecommends, readPCQcCode } from '@server';
+import { readCategories, readStickList, readThreadList, updatePosts, createThreadShare, readRecommends, readPcQrCode } from '@server';
 import typeofFn from '@common/utils/typeof';
 
 class IndexAction extends IndexStore {
@@ -291,9 +291,9 @@ class IndexAction extends IndexStore {
      * @returns 二维码图片链接
      */
     @action
-    async getPCQcCodeURL({ type } = {}) {
+    async getPcQrCodeURL({ type } = {}) {
       try {
-        const result = await readPCQcCode({ params: { type } })
+        const result = await readPcQrCode({ params: { type } })
         if (result.code === 0 && result.data) {
           return result.data;
         }

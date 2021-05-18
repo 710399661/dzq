@@ -3,7 +3,7 @@ import api from '../api';
 /**
  * PC首页二维码图片链接读取
  */
-export default async function readPCQcCode(opts = {}, ctx = null) {
+export default async function readPcQrCode(opts = {}, ctx = null) {
   try {
     const { params = {}, data = {}, ...others } = opts;
     const options = {

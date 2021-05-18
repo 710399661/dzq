@@ -27,7 +27,7 @@ export { default as updatePosts } from './home/updatePosts';
 export { default as createThreadShare } from './home/createThreadShare';
 export { default as readLikedUsers } from './home/readLikedUsers';
 export { default as readRecommends } from './home/readRecommends';
-export { default as readPCQcCode } from './home/readPCQcCode';
+export { default as readPcQrCode } from './home/readPcQrCode';
 export { default as createFollow } from './search/createFollow';
 export { default as deleteFollow } from './search/deleteFollow';
 export { default as default } from './api';

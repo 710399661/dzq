@@ -20,11 +20,11 @@ class Index extends React.Component {
 
   loadData = async () => {
     const { loginType } = this.state;
-    const { getPCQcCodeURL } = this.props.index;
+    const { getPcQrCodeURL } = this.props.index;
     if(!loginType) return;
-    
+
     try {
-      const result = await getPCQcCodeURL({ type: loginType } );
+      const result = await getPcQrCodeURL({ type: loginType } );
       this.setState({qcCodeUrl: result?.base64Img});
     } catch (error) {
       console.log(error)
