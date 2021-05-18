@@ -1,6 +1,6 @@
 import { action } from 'mobx';
 import IndexStore from './store';
-import { readCategories, readStickList, readThreadList, updatePosts, createThreadShare, readRecommends } from '@server';
+import { readCategories, readStickList, readThreadList, updatePosts, createThreadShare, readRecommends, readPCQcCode } from '@server';
 import typeofFn from '@common/utils/typeof';
 
 class IndexAction extends IndexStore {
@@ -285,6 +285,23 @@ class IndexAction extends IndexStore {
       return null
     }
    }
+
+    /**
+     * 读取二维码图片链接
+     * @returns 二维码图片链接
+     */
+    @action
+    async getPCQcCodeURL({ type } = {}) {
+      try {
+        const result = await readPCQcCode({ params: { type } })
+        if (result.code === 0 && result.data) {
+          return result.data;
+        }
+      } catch(err) {
+        console.err(err);
+        return null
+      }
+    }
 
   /**
    * 推荐帖子
