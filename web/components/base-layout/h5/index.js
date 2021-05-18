@@ -2,6 +2,7 @@ import React,  { useCallback, useEffect, useMemo, useRef, useState } from 'react
 import { inject, observer } from 'mobx-react';
 import Header from '@components/header';
 import List from '@components/list'
+import browser from '@common/utils/browser'
 import BottomNavBar from '@components/bottom-nav-bar'
 import { PullDownRefresh } from "@discuzq/design"
 
@@ -42,6 +43,14 @@ const BaseLayout = (props) => {
   const listRef = useRef(null);
 
   useEffect(() => {
+    if(browser?.env("android")) {
+      const curPathname = window.location.pathname;
+      if( curPathname?.indexOf('/') > 0 &&
+          curPathname[curPathname.length - 1] === '/') {
+        window.location.pathname = curPathname.substr(0, curPathname.length - 1);
+      }
+    }
+
     if (pullDownWrapper?.current) {
       setHeight(pullDownWrapper.current.clientHeight)
     }
