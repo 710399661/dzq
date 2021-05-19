@@ -203,7 +203,7 @@ export default class PayBox extends React.Component {
         </div>
         {/* 关闭按钮 */}
         <div className={styles.payBoxCloseIcon} onClick={this.handleCancel}>
-          <Icon name="CloseOutlined" size={14} />
+          <Icon name="CloseOutlined" size={12} />
         </div>
       </div>
     );

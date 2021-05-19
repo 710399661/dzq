@@ -71,7 +71,9 @@
   }
   .paypwdAmount {
     font-size: rem($font-line-height-large);
+    color: $text-color-primary;
     font-weight: bold;
+    line-height: rem(42);
     margin: rem($margin-4n) 0;
   }
   .paypwdMesg {
@@ -84,6 +86,12 @@
     font-size: rem($font-size-base);
     .payLabel {
       color: $text-color-regular;
+    }
+    .payLabelWallet {
+      line-height: rem(20);
+      color: $text-color-primary;
+      display: flex;
+      align-items: center;
     }
   }
   .walletIcon {
@@ -123,5 +131,21 @@
 
   span {
     color: #4F5A70;
+  }
+}
+
+.myPassword {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: $margin-2n;
+  line-height: rem(20);
+  .myPasswordText {
+    font-size: $font-size-base;
+    color: $text-color-regular;
+  }
+  .myPasswordClick {
+    font-size: $font-size-base;
+    color: $primary-color;
   }
 }
