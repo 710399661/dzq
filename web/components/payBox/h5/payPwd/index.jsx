@@ -151,15 +151,29 @@ class Index extends React.Component {
       <div>
         <Dialog className={styles.paypwdDialogWrapper} visible={isShow} position="center" maskClosable={true}>
           <div className={styles.paypwdDialogContent}>
+            <div className={styles.paypwdTitle}>立即支付</div>
+            <div className={styles.paypwdAmount}><span className={styles.paypwdAmountSymbol}>￥</span>{options.amount}</div>
+            <Divider className={styles.paypwdDivider} />
+            <div className={styles.paypwdMesg}>
+              <span className={styles.payLabel}>支付方式</span>
+              <span className={styles.payLabelWallet}>
+                <Icon className={styles.walletIcon} name="PurseOutlined" />
+                <span style={{ verticalAlign: 'middle' }}>钱包支付</span>
+              </span>
+            </div>
             {
               this.props.payBox.step === STEP_MAP.SET_PASSWORD ? (
                 <>
-                  <div className={styles.paypwdTitle}>设置支付密码</div>
-                  <CommonPayoffPwd list={list} updatePwd={this.updatePwd} whetherIsShowPwdBox={true} />
+                  {/* <div className={styles.paypwdTitle}>设置支付密码</div>
+                  <CommonPayoffPwd list={list} updatePwd={this.updatePwd} whetherIsShowPwdBox={true} /> */}
+                  <div className={styles.myPassword}>
+                    <p className={styles.myPasswordText}>支付密码</p>
+                    <p className={styles.myPasswordClick}>请设置支付密码</p>
+                  </div>
                 </>
               ) : (
                 <>
-                  <div className={styles.paypwdTitle}>立即支付</div>
+                  {/* <div className={styles.paypwdTitle}>立即支付</div>
                   <div className={styles.paypwdAmount}>￥{options.amount}</div>
                   <Divider className={styles.paypwdDivider} />
                   <div className={styles.paypwdMesg}>
@@ -168,7 +182,7 @@ class Index extends React.Component {
                       <Icon className={styles.walletIcon} name="PurseOutlined" />
                       <span style={{ verticalAlign: 'middle' }}>钱包支付</span>
                     </span>
-                  </div>
+                  </div> */}
                   <div className={styles.paypwdMesg}>
                     <span className={styles.payLabel}>支付密码</span>
                   </div>
@@ -185,7 +199,7 @@ class Index extends React.Component {
 
             {/* 关闭按钮 */}
             <div className={styles.payBoxCloseIcon} onClick={this.handleCancel}>
-              <Icon name="CloseOutlined" size={16} />
+              <Icon name="CloseOutlined" size={12} />
             </div>
           </div>
         </Dialog>
