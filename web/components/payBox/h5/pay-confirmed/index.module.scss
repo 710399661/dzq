@@ -11,8 +11,11 @@
   .title{
     text-align: center;
     p{
+      height: rem(42);
       font-size: rem($paybox-pay-text-font-size);
       font-weight: bold;
+      color: $text-color-primary;
+      line-height: rem(42);
     }
   }
 
@@ -31,7 +34,7 @@
         align-items: center;
         justify-content: space-between;
         padding: rem($padding-4n) 0;
-
+        box-sizing: border-box;
         &:first-child {
           border-bottom: 1px solid $paybox-border-line-color;
         }
@@ -47,7 +50,7 @@
           }
           .text{
             font-size: rem($font-size-primary);
-            color: var(--color-text-primary)
+            color: $text-color-primary;
           }
         }
         .right{
@@ -59,7 +62,7 @@
           word-break: break-all;
           .subText{
             font-size: rem($font-size-label);
-            color: var(--color-text-secondary);
+            color: $text-color-regular;
             margin-right: rem($margin-4n);
           }
           :global {
@@ -121,5 +124,8 @@
   justify-content: center;
   color: #8590A6;
   cursor: pointer;
+}
+.paypwdAmountSymbol {
+  font-size: $font-size-large;
 }
 

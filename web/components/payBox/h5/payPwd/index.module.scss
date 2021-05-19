@@ -40,7 +40,8 @@
 .paypwdDialogWrapper {
   :global {
     .dzq-modal__container {
-      width: 80%;
+      width: rem(283);
+      min-height: rem(337);
       top: 36%;
       box-sizing: border-box;
       border-radius: $border-radius-small;
@@ -69,8 +70,13 @@
     color: $text-color-primary;
     margin-top: rem(8);
   }
+  .paypwdAmountSymbol {
+    font-size: $font-size-large;
+  }
   .paypwdAmount {
     font-size: rem($font-line-height-large);
+    line-height: rem(40);
+    color: $text-color-primary;
     font-weight: bold;
     margin: rem($margin-4n) 0;
   }
@@ -84,6 +90,12 @@
     font-size: rem($font-size-base);
     .payLabel {
       color: $text-color-regular;
+    }
+    .payLabelWallet {
+      line-height: rem(20);
+      color: $text-color-primary;
+      display: flex;
+      align-items: center;
     }
   }
   .walletIcon {
@@ -123,5 +135,21 @@
 
   span {
     color: #4F5A70;
+  }
+}
+
+.myPassword {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: $margin-2n;
+  line-height: rem(20);
+  .myPasswordText {
+    font-size: $font-size-base;
+    color: $text-color-regular;
+  }
+  .myPasswordClick {
+    font-size: $font-size-base;
+    color: $primary-color;
   }
 }
