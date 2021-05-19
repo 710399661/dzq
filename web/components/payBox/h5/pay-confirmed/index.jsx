@@ -142,6 +142,11 @@ export default class PayBox extends React.Component {
     this.props.payBox.payWay = null;
   };
 
+  // 转换金额小数
+  transMoneyToFixed = (num) => {
+    return Number(num).toFixed(2);
+  };
+
   render() {
     const { options = {} } = this.props.payBox;
     const { payConfig, paymentType } = this.state;
@@ -153,7 +158,7 @@ export default class PayBox extends React.Component {
     return (
       <div className={styles.payBox}>
         <div className={styles.title}>
-          <p>￥{options.amount}</p>
+          <p><span className={styles.paypwdAmountSymbol}>￥</span>{this.transMoneyToFixed(options.amount)}</p>
         </div>
         <div className={styles.list}>
           <Radio.Group
@@ -173,8 +178,8 @@ export default class PayBox extends React.Component {
                     {item.paymentType === PAYWAY_MAP.WALLET && this.walletPaySubText()}
                     {(item.paymentType === PAYWAY_MAP.WX ||
                       (canWalletPay && this.props.payBox?.walletAvaAmount >= options.amount)) && (
-                      <Radio name={item.paymentType} />
-                    )}
+                        <Radio name={item.paymentType} />
+                      )}
                   </div>
                 </div>
               );
@@ -198,7 +203,7 @@ export default class PayBox extends React.Component {
         </div>
         {/* 关闭按钮 */}
         <div className={styles.payBoxCloseIcon} onClick={this.handleCancel}>
-          <Icon name="CloseOutlined" size={14} />
+          <Icon name="CloseOutlined" size={12} />
         </div>
       </div>
     );

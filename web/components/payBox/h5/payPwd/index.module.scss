@@ -5,7 +5,7 @@
   position: fixed;
   left: 0;
   bottom: 0;
-  z-index: 1111;
+  z-index: 2000;
   background-color: var(--color-white);
   .line{
     display: flex;
@@ -40,22 +40,43 @@
 .paypwdDialogWrapper {
   :global {
     .dzq-modal__container {
-      width: 80%;
+      width: rem(283);
+      min-height: rem(337);
       top: 36%;
       box-sizing: border-box;
+      border-radius: $border-radius-small;
+    }
+
+    .dzq-checkbox-wrap {
+      padding: 0;
     }
   }
+
+  :global {
+    .dzq-modal__body {
+      padding: 0;
+    }
+  }
+
+  line-height: 21px;
 }
 .paypwdDialogContent {
   display: flex;
   align-items: center;
   flex-direction: column;
+
   .paypwdTitle {
     font-size: rem($font-size-middle);
     color: $text-color-primary;
+    margin-top: rem(8);
+  }
+  .paypwdAmountSymbol {
+    font-size: $font-size-large;
   }
   .paypwdAmount {
     font-size: rem($font-line-height-large);
+    line-height: rem(40);
+    color: $text-color-primary;
     font-weight: bold;
     margin: rem($margin-4n) 0;
   }
@@ -69,6 +90,12 @@
     font-size: rem($font-size-base);
     .payLabel {
       color: $text-color-regular;
+    }
+    .payLabelWallet {
+      line-height: rem(20);
+      color: $text-color-primary;
+      display: flex;
+      align-items: center;
     }
   }
   .walletIcon {
@@ -95,5 +122,34 @@
         font-size: rem($font-size-primary) !important;
       }
     }
+  }
+}
+
+.forgetPasswordContainer {
+  width: 100%;
+  margin-top: rem(16);
+  margin-bottom: rem(8);
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+
+  span {
+    color: #4F5A70;
+  }
+}
+
+.myPassword {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: $margin-2n;
+  line-height: rem(20);
+  .myPasswordText {
+    font-size: $font-size-base;
+    color: $text-color-regular;
+  }
+  .myPasswordClick {
+    font-size: $font-size-base;
+    color: $primary-color;
   }
 }
