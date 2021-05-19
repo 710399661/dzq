@@ -6,10 +6,14 @@
   padding: rem($padding-6n) rem($padding-4n) rem($padding-4n) rem($padding-4n);
   height: rem(337);
   box-sizing: border-box;
+
+
   .title{
     text-align: center;
     p{
       font-size: rem($paybox-pay-text-font-size);
+      color: $text-color-primary;
+      line-height: rem(42);
       font-weight: bold;
     }
   }
@@ -18,11 +22,18 @@
     margin-top: rem($margin-2n);
     margin-bottom: rem(100);
 
+    :global {
+      .dzq-checkbox-wrap {
+        padding: 0;
+      }
+    }
+
     .listItem{
         display: flex;
         align-items: center;
         justify-content: space-between;
         padding: rem($padding-4n) 0;
+        box-sizing: border-box;
 
         &:first-child {
           border-bottom: 1px solid $paybox-border-line-color;
@@ -32,23 +43,26 @@
           display: flex;
           align-items: center;
           justify-content: flex-start;
-          width: 50%;
+          // width: 50%;
+          flex-shrink: 0;
           .icon{
             margin-right: rem($margin-2n);
           }
           .text{
             font-size: rem($font-size-primary);
-            color: var(--color-text-primary)
+            color: $text-color-primary;
           }
         }
         .right{
           display: flex;
           align-items: center;
           justify-content: flex-end;
-          width: 50%;
+          // width: 50%;
+          flex: 1;
+          word-break: break-all;
           .subText{
             font-size: rem($font-size-label);
-            color: var(--color-text-secondary);
+            color: $text-color-regular;
             margin-right: rem($margin-4n);
           }
           :global {
@@ -70,22 +84,27 @@
   }
 
   .btnBox{
-    position: relative;
+    position: absolute;
     bottom: 0;
+    left: 0;
+    right: 0;
     margin-top: rem($margin-2n);
     height: rem(60);
     box-sizing: border-box;
-    width: 100%;
+    width: calc(100% - 32px);
+    padding-left: 16px;
+    padding-right: 16px;
     @include ios-safe-area-inset-bottom;
 
     &::before {
       content: '';
       display: block;
-      width: 100%;
+      // width: 100%;
       height: rem(1);
       background: var(--border-line-color);
       position: relative;
       top: rem(-8);
+      margin: 0 rem(-$margin-4n);
     }
 
     .btn{
