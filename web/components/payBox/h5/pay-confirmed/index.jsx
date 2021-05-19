@@ -158,7 +158,7 @@ export default class PayBox extends React.Component {
     return (
       <div className={styles.payBox}>
         <div className={styles.title}>
-          <p>￥{this.transMoneyToFixed(options.amount)}</p>
+          <p><span className={styles.paypwdAmountSymbol}>￥</span>{this.transMoneyToFixed(options.amount)}</p>
         </div>
         <div className={styles.list}>
           <Radio.Group
@@ -203,7 +203,7 @@ export default class PayBox extends React.Component {
         </div>
         {/* 关闭按钮 */}
         <div className={styles.payBoxCloseIcon} onClick={this.handleCancel}>
-          <Icon name="CloseOutlined" size={14} />
+          <Icon name="CloseOutlined" size={12} />
         </div>
       </div>
     );

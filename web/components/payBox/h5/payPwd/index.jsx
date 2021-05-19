@@ -160,11 +160,11 @@ class Index extends React.Component {
               ) : (
                 <>
                   <div className={styles.paypwdTitle}>立即支付</div>
-                  <div className={styles.paypwdAmount}>￥{options.amount}</div>
+                  <div className={styles.paypwdAmount}><span className={styles.paypwdAmountSymbol}>￥</span>{options.amount}</div>
                   <Divider className={styles.paypwdDivider} />
                   <div className={styles.paypwdMesg}>
                     <span className={styles.payLabel}>支付方式</span>
-                    <span>
+                    <span className={styles.payLabelWallet}>
                       <Icon className={styles.walletIcon} name="PurseOutlined" />
                       <span style={{ verticalAlign: 'middle' }}>钱包支付</span>
                     </span>
