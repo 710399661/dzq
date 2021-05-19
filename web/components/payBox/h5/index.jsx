@@ -26,9 +26,8 @@ export default class index extends Component {
           onClose={this.onClose}
           className={styles.payPopup}
         >
-          <PayConfirmed />
-          {/* {step === STEP_MAP.SURE && <AmountRecognized />}
-          {step === STEP_MAP.PAYWAY && <PayConfirmed />} */}
+          {step === STEP_MAP.SURE && <AmountRecognized />}
+          {step === STEP_MAP.PAYWAY && <PayConfirmed />}
         </Popup>
         {step === STEP_MAP.WALLET_PASSWORD && <PayPwd />}
       </>
