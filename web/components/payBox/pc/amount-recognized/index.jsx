@@ -27,7 +27,9 @@ export default class index extends Component {
       this.onClose()
     }
   };
-
+  transMoneyToFixed = (num) => {
+    return Number(num).toFixed(2);
+  };
   render() {
     const { options = {} } = this.props.payBox;
     const { amount } = options;
@@ -39,7 +41,7 @@ export default class index extends Component {
               <CommonAccountContent currentPaymentData={options} />
               {/* 按钮区域-提交内容 */}
               <div className={styles.amountAddUp}>
-                合计：<span className={styles.amountMoney}>￥ {amount} 元</span>
+                合计：<span className={styles.amountMoney}>￥ {this.transMoneyToFixed(amount)}</span>
               </div>
               <div className={styles.amountSubmit}>
                 <Button type="primary" onClick={this.goToThePayConfirmPage} size="large" className={styles.asBtn} full>
