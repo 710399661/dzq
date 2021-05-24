@@ -34,9 +34,9 @@ export default function UserInfo(props) {
   const isPc = props.platform === 'pc';
 
   return (
-    <div className={styles.contianer}>
+    <div className={classNames(styles.contianer, !props.hideInfoPopip && styles.cursor)}>
       <Avatar
-        isShowUserInfo={props.platform === 'pc'}
+        isShowUserInfo={!props.hideInfoPopip && props.platform === 'pc'}
         userId={props.userId}
         className={styles.avatar}
         circle={true}
@@ -75,9 +75,9 @@ export default function UserInfo(props) {
           </div>
         )}
         {/* {props.isEssence && <Tag type="primary">精华</Tag>} */}
-        {props.isPay && <Tag type="success">{tagsNumber > 2 && !isPc ? '付' : '付费'}</Tag>}
         {props.isReward && <Tag type="warning">{tagsNumber > 2 && !isPc ? '悬' : '悬赏'}</Tag>}
         {props.isRed && <Tag type="danger">{tagsNumber > 2 && !isPc ? '红' : '红包'}</Tag>}
+        {props.isPay && <Tag type="success">{tagsNumber > 2 && !isPc ? '付' : '付费'}</Tag>}
       </div>
     </div>
   );

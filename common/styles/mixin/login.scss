@@ -68,6 +68,14 @@
   font-size: rem($font-size-middle);
   padding: rem($padding-10) 0;
   box-sizing: border-box;
+  color: var(--color-white) !important;
+  background-color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+  &:active{
+    color: var(--color-white) !important;
+    background: var(--color-primary6) !important;
+    border-color: var(--color-primary6) !important;
+  }
 }
 @mixin functionalRegion {
   margin-top: rem($margin-6n);
@@ -125,6 +133,28 @@
     line-height: rem($font-line-height-large);
   }
 }
+@mixin btn_select {
+  display: flex;
+  text-align: center;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  :global(.dzq-icon){
+    margin-right: $margin-2n;
+  }
+}
+@mixin btn_wx {
+  background-color: $success-color !important;
+}
+@mixin btn_user {
+  background-color: $primary-color !important;
+  margin-top: $margin-4n;
+}
+@mixin btn_phone {
+  background-color: $warn-color !important;
+  margin-top: $margin-4n;
+}
 
 // ------------PC;
 
@@ -136,7 +166,7 @@
   margin: 60px auto 0;
   text-align: center;
   padding-bottom: 50px;
-  min-height: calc(100vh - 190px);
+  min-height: calc(100vh - 198px);
 }
 @mixin pc_content {
   width: 300px;
@@ -209,6 +239,7 @@
   padding-bottom: $padding-2n;
 }
 @mixin pc_titleTips {
+  margin-bottom: 32px;
   font-size: $font-size-middle;
   line-height: $font-line-height-large;
   text-align: left;
@@ -222,7 +253,17 @@
 @mixin pc_body_background {
   background: $body-bg-color;
   padding-top: $padding-5n;
-  padding-bottom: 60px;
+}
+@mixin pc_bottom {
+  height: 68px;
+  box-sizing: border-box;
+  padding: $padding-6n 0;
+  text-align: center;
+  font-weight: normal;
+  font-size: $font-size-small;
+  line-height: $font-line-height-small;
+  color: $text-color-secondary;
+  background: $body-bg-color;
 }
 
 // -------------------------------------小程序
