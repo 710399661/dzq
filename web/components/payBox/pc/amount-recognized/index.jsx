@@ -51,7 +51,9 @@ export default class index extends Component {
   transMoneyToFixed = (num) => {
     return Number(num).toFixed(2);
   };
-
+  transMoneyToFixed = (num) => {
+    return Number(num).toFixed(2);
+  };
   render() {
     const { isLoading } = this.state
     const { options = {} } = this.props.payBox;
