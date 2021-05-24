@@ -6,6 +6,8 @@ import { observer } from 'mobx-react';
 import classnames from 'classnames'
 import { Icon } from '@discuzq/design'
 import CommentInput from '../comment-input/index';
+import s9e from '@common/utils/s9e';
+import xss from '@common/utils/xss';
 
 @observer
 export default class ReplyList extends React.Component {
@@ -20,6 +22,14 @@ export default class ReplyList extends React.Component {
   // 跳转至评论详情
   toCommentDetail() {
     console.log('跳至评论详情');
+  }
+
+  filterContent() {
+    let newContent = this.props?.data?.content || '';
+    newContent = s9e.parse(newContent);
+    newContent = xss(newContent);
+
+    return newContent;
   }
 
   likeClick() {
@@ -67,15 +77,15 @@ export default class ReplyList extends React.Component {
             </div>
             <div className={styles.replyListText}>
               {
-                this.props.data.commentUserId
+                this.props.data.commentUserId && this.props.data?.replyUser
                   ? <div className={styles.commentUser}>
                     <div className={styles.replyedAvatar} onClick={this.props.avatarClick()}>
                       <Avatar
                         className={styles.avatar}
-                        image={this.props.data.user.avatar}
-                        name={this.props.data.user.username || this.props.data.user.userName || ''}
+                        image={this.props.data.replyUser.avatar}
+                        name={this.props.data.replyUser.username || this.props.data.replyUser.userName || ''}
                         circle={true}
-                        userId={this.props.data.user.id}
+                        userId={this.props.data.replyUser.id}
                         isShowUserInfo={true}
                         size='mini'>
                       </Avatar>
@@ -85,7 +95,10 @@ export default class ReplyList extends React.Component {
                     </span>
                   </div> : ''
               }
-              {this.props.data.content}
+              <div
+                className={classnames(styles.content,this.props.isShowOne && styles.isShowOne)}
+                dangerouslySetInnerHTML={{ __html: this.filterContent()}}
+              ></div>
             </div>
           </div>
           <div className={styles.replyListFooter}>

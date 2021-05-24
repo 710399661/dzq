@@ -1,6 +1,6 @@
 @import '@common/styles/index.scss';
 .commentList {
-  padding: rem($padding-4n) 0;
+  padding: rem($padding-6n) 0;
 
   .header {
     display: flex;
@@ -38,6 +38,16 @@
           text-align: left;
           color: var(--color-text-primary);
           word-break: break-word;
+          @include lamp-clamp(2);
+
+          p {
+            @include lamp-clamp(2);
+            line-height: rem(24);
+          }
+
+          img {
+            height: rem(22);
+          }
         }
       }
 
@@ -103,8 +113,8 @@
 
 .icon {
   margin-right: rem(8);
-  font-size: rem(14) !important;
-  color: $icon-color;
+  font-size: rem(16) !important;
+  color: $text-color-secondary;
 }
 
 .active {
@@ -126,4 +136,8 @@
 .revise {
   display: flex;
   align-items: center;
+}
+
+.hover {
+  cursor: pointer;
 }

@@ -19,7 +19,7 @@
   /* mobile viewport bug fix */
   min-height: -webkit-fill-available;
 
-.input {
+  .input {
     box-sizing: border-box;
     display: flex;
     align-items: center;
@@ -36,7 +36,6 @@
       color: $disabled-color;
     }
   }
-
 
   :global {
     .dzq-input {
@@ -115,6 +114,7 @@
 .pc {
   .wrapper {
     height: 500px;
+    min-height: 50vh;
     .input {
       margin-top: 0;
       margin-left: 0;
@@ -129,10 +129,14 @@
     }
   }
   .topic-wrap {
-    height: calc(500px - 102px);
+    height: 398px;
+    min-height: calc(50vh - 102px);
+    .list__inner {
+      @include scrollbar();
+    }
   }
   .topic-item {
     margin-left: 0;
-    margin-right: 0;
+    margin-right: $margin-5n;
   }
 }

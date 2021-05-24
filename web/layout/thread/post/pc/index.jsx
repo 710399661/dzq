@@ -58,75 +58,83 @@ class ThreadPCPage extends React.Component {
               isDisplay={true}
               onChange={title => this.props.setPostData({ title })}
             />
-            <div className={styles.editor}>
-              <DVditor
-                pc
-                value={postData.contentText}
-                emoji={emoji}
-                atList={atList}
-                topic={topic}
-                onChange={this.props.handleVditorChange}
-                onCountChange={count => this.props.handleSetState({ count })}
-                onFocus={() => { }}
-                onBlur={() => { }}
-              />
-
-              {/* 插入图片 */}
-              {(currentAttachOperation === THREAD_TYPE.image
-                || Object.keys(postData.images).length > 0) && (
-                <ImageUpload
-                  className={styles['no-padding']}
-                  fileList={Object.values(postData.images)}
-                  onChange={fileList => this.props.handleUploadChange(fileList, THREAD_TYPE.image)}
-                  onComplete={(ret, file) => this.props.handleUploadComplete(ret, file, THREAD_TYPE.image)}
-                />
-              )}
-
-              {/* 视频组件 */}
-              {(postData.video && postData.video.thumbUrl) && (
-                <VideoDisplay
+            <div className={styles.editor} onClick={this.props.handleVditorFocus}>
+              <div className={styles['editor-inner']}>
+                <DVditor
                   pc
-                  src={postData.video.thumbUrl}
-                  onDelete={() => this.props.setPostData({ video: {} })}
-                  onReady={this.props.onVideoReady} />
-              )}
-
-              {/* 录音组件 */}
-              {(currentAttachOperation === THREAD_TYPE.voice) && (
-                <AudioRecord duration={60} onUpload={(blob) => {
-                  this.props.handleAudioUpload(blob);
-                }}
+                  value={postData.contentText}
+                  emoji={emoji}
+                  atList={atList}
+                  topic={topic}
+                  onChange={this.props.handleVditorChange}
+                  onCountChange={count => this.props.handleSetState({ count })}
+                  onFocus={() => { }}
+                  onBlur={() => { }}
+                  onInit={this.props.handleVditorInit}
                 />
-              )}
-              {/* 语音组件 */}
-              {(Boolean(postData.audio.mediaUrl))
-                && (<Audio src={postData.audio.mediaUrl} />)}
 
-              {/* 附件上传组件 */}
-              {(currentDefaultOperation === defaultOperation.attach || Object.keys(postData.files).length > 0) && (
-                <FileUpload
-                  className={styles['no-padding']}
-                  fileList={Object.values(postData.files)}
-                  onChange={fileList => this.props.handleUploadChange(fileList, THREAD_TYPE.file)}
-                  onComplete={(ret, file) => this.props.handleUploadComplete(ret, file, THREAD_TYPE.file)}
-                />
-              )}
+                {/* 插入图片 */}
+                {(currentAttachOperation === THREAD_TYPE.image
+                  || Object.keys(postData.images).length > 0) && (
+                  <ImageUpload
+                    className={styles['no-padding']}
+                    fileList={Object.values(postData.images)}
+                    onChange={fileList => this.props.handleUploadChange(fileList, THREAD_TYPE.image)}
+                    onComplete={(ret, file) => this.props.handleUploadComplete(ret, file, THREAD_TYPE.image)}
+                    beforeUpload = {(cloneList, showFileList) => this.props.beforeUpload(cloneList, showFileList, THREAD_TYPE.image)}
+                  />
+                )}
 
-              {/* 商品组件 */}
-              {postData.product && postData.product.readyContent && (
-                <Product
-                  pc
-                  good={postData.product}
-                  onDelete={() => this.props.setPostData({ product: {} })}
-                />
-              )}
+                {/* 视频组件 */}
+                {(postData.video && postData.video.thumbUrl) && (
+                  <VideoDisplay
+                    pc
+                    src={postData.video.thumbUrl}
+                    onDelete={() => this.props.setPostData({ video: {} })}
+                    onReady={this.props.onVideoReady} />
+                )}
 
+                {/* 录音组件 */}
+                {(currentAttachOperation === THREAD_TYPE.voice) && (
+                  <AudioRecord duration={60} onUpload={(blob) => {
+                    this.props.handleAudioUpload(blob);
+                  }}
+                  />
+                )}
+                {/* 语音组件 */}
+                {(Boolean(postData.audio.mediaUrl))
+                  && (<Audio src={postData.audio.mediaUrl} />)}
+
+                {/* 附件上传组件 */}
+                {(currentDefaultOperation === defaultOperation.attach || Object.keys(postData.files).length > 0) && (
+                  <FileUpload
+                    limit={9}
+                    className={styles['no-padding']}
+                    fileList={Object.values(postData.files)}
+                    onChange={fileList => this.props.handleUploadChange(fileList, THREAD_TYPE.file)}
+                    onComplete={(ret, file) => this.props.handleUploadComplete(ret, file, THREAD_TYPE.file)}
+                    beforeUpload = {(cloneList, showFileList) => this.props.beforeUpload(cloneList, showFileList, THREAD_TYPE.file)}
+                  />
+                )}
+
+                {/* 商品组件 */}
+                {postData.product && postData.product.readyContent && (
+                  <Product
+                    pc
+                    good={postData.product}
+                    onDelete={() => this.props.setPostData({ product: {} })}
+                  />
+                )}
+              </div>
               {/* 设置的金额相关展示 */}
               <MoneyDisplay
                 pc
-                postData={postData} s
-                etPostData={this.props.setPostData}
+                payTotalMoney={threadPost.payTotalMoney}
+                redTotalMoney={threadPost.redpacketTotalAmount}
+                postData={postData} setPostData={this.props.setPostData}
                 handleSetState={this.props.handleSetState}
+                onAttachClick={this.props.handleAttachClick}
+                onDefaultClick={this.props.handleDefaultIconClick}
               />
             </div>
             <div className={styles.toolbar}>
@@ -136,15 +144,7 @@ class ThreadPCPage extends React.Component {
                   postData={postData}
                   permission={user.threadExtendPermissions}
                   value={currentDefaultOperation}
-                  onClick={
-                    (item, child) => {
-                      if (child && child.id) {
-                        this.props.handleSetState({ curPaySelect: child.id, emoji: {} });
-                      } else {
-                        this.props.handleSetState({ currentDefaultOperation: item.id, emoji: {} });
-                      }
-                    }
-                  }
+                  onClick={(item, child) => this.props.handleDefaultIconClick(item, child)}
                   onSubmit={this.props.handleSubmit}>
                   {/* 表情 */}
                   <Emoji
@@ -166,9 +166,8 @@ class ThreadPCPage extends React.Component {
               <div className={styles['toolbar-right']}>
                 {(user?.permissions?.insertPosition?.enable && webConfig?.lbs?.lbs) && (
                   <Position
-                    lbskey={webConfig?.lbs?.qqLbsKey}
+                    lbskey={webConfig.lbs.qqLbsKey}
                     position={postData.position}
-                    // onClick={() => this.props.saveDataLocal()}
                     onChange={position => this.props.setPostData({ position })}
                   />
                 )}
@@ -200,7 +199,10 @@ class ThreadPCPage extends React.Component {
                   this.props.setPostData({ product: data });
                 }
               }
-              cancel={() => this.props.handleSetState({ currentAttachOperation: false })}
+              cancel={() => {
+                this.props.handleSetState({ currentAttachOperation: false });
+                this.props.threadPost.setCurrentSelectedToolbar(false);
+              }}
             />
           )}
           {/* 插入付费 */}
@@ -208,13 +210,9 @@ class ThreadPCPage extends React.Component {
             <AllPostPaid
               pc
               visible={!!this.props.curPaySelect}
-              exhibition={this.props.curPaySelect}
-              cancle={() => {
+              paidType={this.props.curPaySelect}
+              cancel={() => {
                 this.props.handleSetState({ curPaySelect: '', currentDefaultOperation: '' });
-              }}
-              data={{ freeWords, price, attachmentPrice }}
-              confirm={(data) => {
-                this.props.setPostData({ ...data });
               }}
             />
           )}
@@ -258,6 +256,7 @@ class ThreadPCPage extends React.Component {
                 this.props.handleSetState({
                   currentAttachOperation: false,
                 });
+                this.props.threadPost.setCurrentSelectedToolbar(false);
               }}
               data={postData.rewardQa}
             />

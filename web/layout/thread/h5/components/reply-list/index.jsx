@@ -5,6 +5,7 @@ import { diffDate } from '@common/utils/diff-date';
 import { observer } from 'mobx-react';
 import s9e from '@common/utils/s9e';
 import xss from '@common/utils/xss';
+import classnames from 'classnames';
 
 @observer
 export default class ReplyList extends React.Component {
@@ -74,9 +75,8 @@ export default class ReplyList extends React.Component {
                 ''
               )}
               <span
-                onClick={() => this.props.toCommentDetail()}
-                className={styles.commentListText}
-                dangerouslySetInnerHTML={{ __html: this.filterContent() }}
+                className={classnames(styles.content,this.props.isShowOne && styles.isShowOne)}
+                dangerouslySetInnerHTML={{ __html: this.filterContent()}}
               ></span>
             </div>
           </div>

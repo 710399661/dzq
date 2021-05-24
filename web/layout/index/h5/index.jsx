@@ -36,7 +36,10 @@ class IndexH5Page extends React.Component {
     const { filter = {} } = this.props.index
 
     const newFilter = { ...this.state.filter, ...filter }
-    this.setState({ filter: newFilter })
+    const { categoryids } = newFilter
+    const currentIndex = categoryids[0] || ''
+    
+    this.setState({ filter: newFilter, currentIndex })
   }
 
   componentWillUnmount() {
@@ -62,9 +65,6 @@ class IndexH5Page extends React.Component {
   };
 
   onClickTab = (id = '') => {
-    if (id === this.state.currentIndex) {
-      return
-    }
     const { dispatch = () => {} } = this.props;
     const currentIndex = this.resetCategoryids(id);
     dispatch('click-filter', { categoryids: [currentIndex], sequence: id === 'default' ? 1 : 0 });

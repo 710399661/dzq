@@ -2,6 +2,7 @@ import { action } from 'mobx';
 import IndexStore from './store';
 import { readCategories, readStickList, readThreadList, updatePosts, createThreadShare, readRecommends } from '@server';
 import typeofFn from '@common/utils/typeof';
+import threadReducer from '../thread/reducer';
 
 class IndexAction extends IndexStore {
   constructor(props) {
@@ -15,6 +16,39 @@ class IndexAction extends IndexStore {
   setFilter(data) {
     this.filter = data
   }
+
+/**
+ * 详情页点击标签、置顶跳转首页操作
+ * @param {array} categoryIds 分类Ids
+ * @returns
+ */
+  @action
+  async refreshHomeData({ categoryIds = [] } = {}) {
+    if (categoryIds?.length) {
+      this.setFilter({ categoryids: categoryIds })
+      this.screenData({ filter: { categoryids: categoryIds } })
+    } else {
+      const { categoryids = [], sequence = 0 } = this.filter
+      this.screenData({ filter: { categoryids }, sequence })
+    }
+  }
+
+  /**
+   * 详情页点击标签跳转首页操作
+   * @param {array} categoryIds 分类Ids
+   * @returns
+   */
+   @action
+   async deleteThreadsData({ id } = {}) {
+     if (id && this.threads) {
+        const { pageData = [] } = this.threads;
+        const newPageData = pageData.filter(item => item.threadId !== id)
+
+        if (this.threads?.pageData) {
+          this.threads.pageData = newPageData;
+        }
+     }
+   }
 
   /**
    * 触发筛选数据
@@ -52,6 +86,7 @@ class IndexAction extends IndexStore {
         this.setThreads({ ...result.data, pageData: newPageData });
       } else {
         // 首次加载
+        this.threads = null;
         this.setThreads(result.data);
       }
       return result.data;
@@ -82,6 +117,7 @@ class IndexAction extends IndexStore {
   async getRreadStickList(categoryIds = []) {
     const result = await readStickList({ params: { categoryIds } });
     if (result.code === 0 && result.data) {
+      this.sticks = null;
       this.setSticks(result.data);
       return this.sticks;
     }
@@ -166,6 +202,8 @@ class IndexAction extends IndexStore {
   @action
   updatePayThreadInfo(threadId, obj) {
     const targetThread = this.findAssignThread(threadId);
+    if (!targetThread || targetThread.length === 0) return;
+    
     const { index } = targetThread;
     if (this.threads?.pageData) {
       this.threads.pageData[index] = obj;
@@ -173,47 +211,55 @@ class IndexAction extends IndexStore {
   }
 
   /**
+   * 更新帖子所有内容，重新编辑
+   * @param {string} threadId
+   * @param {object} threadInfo
+   * @returns boolean
+   */
+  @action
+  updateAssignThreadAllData(threadId, threadInfo) {
+    if (!threadId) return false;
+    const targetThread = this.findAssignThread(typeofFn.isNumber(threadId) ? threadId : +threadId);
+    if (!targetThread) return false;
+    const { index, data } = targetThread;
+    this.threads.pageData[index] = threadInfo;
+    return true;
+  }
+
+  /**
    * 更新帖子列表指定帖子状态
    * @param {number} threadId 帖子id
    * @param {object}  obj 更新数据
-   * @param {boolean} obj.isLike 是否更新点赞
-   * @param {boolean} obj.isPost 是否更新评论数
-   * @param {boolean} obj.user 当前操作的用户
    * @returns
    */
   @action
   updateAssignThreadInfo(threadId, obj = {}) {
     const targetThread = this.findAssignThread(threadId);
     if (!targetThread || targetThread.length === 0) return;
-    
+
     const { index, data } = targetThread;
     const { updateType, updatedInfo, user } = obj;
 
-    if(!data && !data.likeReward && !data.likeReward.users) return;
+    // 更新整个帖子内容
+    if ( data && updateType === 'content' ) {
+      this.threads.pageData[index] = updatedInfo;
+    }
+
+    if(!data && !data?.likeReward && !data?.likeReward?.users) return;
 
     // 更新点赞
     if (updateType === 'like' && !typeofFn.isUndefined(updatedInfo.isLiked) &&
         !typeofFn.isNull(updatedInfo.isLiked) && user) {
-      const { isLiked, likeCount } = updatedInfo;
+      const { isLiked, likePayCount = 0 } = updatedInfo;
       const theUserId = user.userId || user.id;
       data.isLike = isLiked;
 
-      if (isLiked) {
-        const userAdded = { userId: theUserId, avatar: user.avatarUrl, username: user.username };
-
+      const userData = threadReducer.createUpdateLikeUsersData(user, 1);
         // 添加当前用户到按过赞的用户列表
-        data.likeReward.users = data.likeReward.users.length ?
-                                [userAdded, ...data.likeReward.users]:
-                                [userAdded];
-      } else {
-        // 从按过赞用户列表中删除当前用户
-        data.likeReward.users = data.likeReward.users.length ?
-                                [...data.likeReward.users].filter(item => {
-                                  return (item.userId !== theUserId)
-                                }) :
-                                data.likeReward.users;
-      }
-      data.likeReward.likePayCount = likeCount;
+      const newLikeUsers = threadReducer.setThreadDetailLikedUsers(data.likeReward, !!isLiked, userData);
+     
+      data.likeReward.users = newLikeUsers;
+      data.likeReward.likePayCount = likePayCount;
     }
 
     // 更新评论
@@ -237,7 +283,7 @@ class IndexAction extends IndexStore {
    */
   @action
   addThread(threadInfo) {
-    const { pageData } = this.threads;
+    const { pageData } = this.threads || {};
     if (pageData) {
       pageData.unshift(threadInfo);
       this.threads.pageData = this.threads.pageData.slice();
@@ -270,7 +316,7 @@ class IndexAction extends IndexStore {
    * @returns 选中的帖子详细信息
    */
    @action
-   async getRecommends({ categoryIds = [] } = {}) { 
+   async getRecommends({ categoryIds = [] } = {}) {
     this.updateRecommendsStatus('loading');
     try {
       const result = await readRecommends({ params: { categoryIds } })

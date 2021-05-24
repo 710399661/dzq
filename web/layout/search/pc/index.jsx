@@ -10,7 +10,10 @@ import ActiveUsersMore from './components/active-users-more';
 import Stepper from './components/stepper';
 import goToLoginPage from '@common/utils/go-to-login-page';
 import Copyright from '@components/copyright';
-import { Toast } from '@discuzq/design';
+import SidebarPanel from '@components/sidebar-panel';
+import { Toast, Spin } from '@discuzq/design';
+import TopicItem from '@components/topic-item'
+import Nodata from '@components/no-data'
 
 @inject('site')
 @inject('search')
@@ -25,6 +28,8 @@ class SearchPCPage extends React.Component {
       value: keyword,
       stepIndex: 0
     };
+    this.activeUsersRef = React.createRef();
+    this.hotTopicRef = React.createRef();
   }
 
   redirectToSearchResultPost = () => {
@@ -86,8 +91,10 @@ class SearchPCPage extends React.Component {
   itemClick = (index, idName) => {
     const stepIndex = this.state.stepIndex;
     if (stepIndex !== index) {
-      this.setState({stepIndex: index});
       this.scrollToAnchor(idName);
+      setTimeout(() => {
+        this.setState({stepIndex: index});
+      }, 1000); // 等待完成 scrollIntoView();
     }
   }
   scrollToAnchor = (anchorName) => {
@@ -107,33 +114,63 @@ class SearchPCPage extends React.Component {
       </div>
     )
   }
+  handleScroll = ({ scrollTop } = {}) => {
+    const activeUsersPos = this.activeUsersRef.current.offsetTop;
+    const hotTopicPos = this.hotTopicRef.current.offsetTop;
+
+    if(scrollTop < activeUsersPos) {
+      this.setState({stepIndex: 0}); // TODO: 暂时写死index，应该通过steps传回index
+    } else if(scrollTop < hotTopicPos && scrollTop >= activeUsersPos) {
+      this.setState({stepIndex: 1});
+    } else if(scrollTop >= hotTopicPos) {
+      this.setState({stepIndex: 2});
+    }
+  }
+
   // 中间 -- 潮流话题 活跃用户 热门内容
   renderContent = () => {
-    const { indexTopics, indexUsers, indexThreads } = this.props.search;
 
-    const { pageData: topicsPageData = [] } = indexTopics || {};
-    const { pageData: usersPageData = [] } = indexUsers || {};
-    const { pageData: threadsPageData = [] } = indexThreads || {};
+    const { indexTopics, indexUsers, indexThreads } = this.props.search;
+    const userId = this.props.user?.userInfo?.id
+
+    const { pageData: topicsPageData } = indexTopics || {};
+    const { pageData: usersPageData } = indexUsers || {};
+    const { pageData: threadsPageData } = indexThreads || {};
+
     // TODO 添加活跃用户和当前用户是同一人的判断
     return (
       <div className={styles.searchContent}>
-        <div className={styles.section} id="StrongSharpOutlined">
-          <SectionTitle
-            title="潮流话题"
-            icon={{ type: 1, name: 'StrongSharpOutlined' }}
+        <div id="StrongSharpOutlined">
+          <SidebarPanel 
+            title="潮流话题" 
+            type='normal'
+            isLoading={!topicsPageData}
+            noData={!topicsPageData?.length}
             onShowMore={this.redirectToSearchResultTopic}
-          />
-          <TrendingTopicMore data={topicsPageData} onItemClick={this.onTopicClick}/>
+            icon={{ type: 1, name: 'StrongSharpOutlined' }}
+          >
+            <div className={styles.topic}>
+              {topicsPageData?.map((item, index) => (
+                <TopicItem data={item} key={index} onClick={this.onTopicClick} />  
+              ))}
+            </div>
+          </SidebarPanel>
         </div>
-        <div className={styles.section} id="MemberOutlined">
-          <SectionTitle
-            title="活跃用户"
-            icon={{ type: 2, name: 'MemberOutlined' }}
+
+        <div id="MemberOutlined" ref={this.activeUsersRef}>
+          <SidebarPanel 
+            title="活跃用户" 
+            type='normal'
+            isLoading={!usersPageData}
+            noData={!usersPageData?.length}
             onShowMore={this.redirectToSearchResultUser}
-          />
-          <ActiveUsersMore data={usersPageData} onItemClick={this.onUserClick} onFollow={this.onFollow} />
+            icon={{ type: 2, name: 'MemberOutlined' }}
+          >
+            <ActiveUsersMore data={usersPageData} onItemClick={this.onUserClick} onFollow={this.onFollow} userId={userId} />
+          </SidebarPanel>
         </div>
-        <div id="HotOutlined">
+
+        <div id="HotOutlined" ref={this.hotTopicRef}>
           <div className={styles.postTitle}>
             <SectionTitle
               title="热门内容"
@@ -143,7 +180,7 @@ class SearchPCPage extends React.Component {
           </div>
           <div className={styles.postContent}>
             {
-              threadsPageData?.map((item, index) => <ThreadContent className={styles.threadContent} data={item} key={index} />)
+              threadsPageData?.length ? threadsPageData.map((item, index) => <ThreadContent className={styles.threadContent} data={item} key={index} />) : <LoadingView data={threadsPageData} />
             }
           </div>
         </div>
@@ -156,11 +193,25 @@ class SearchPCPage extends React.Component {
           allowRefresh={false}
           onSearch={this.onSearch}
           right={ this.renderRight }
+          onScroll={ this.handleScroll }
         >
           { this.renderContent() }
         </BaseLayout>
     );
   }
+}
+
+const LoadingView = ({data}) => {
+  if (data) {
+    return (
+      <Nodata className={styles.noData} />
+    )
+  }
+  return (
+    <div className={styles.loading}>
+      <Spin type="spinner" />
+    </div>
+  )
 }
 
 export default withRouter(SearchPCPage);
