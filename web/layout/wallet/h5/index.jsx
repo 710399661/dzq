@@ -13,8 +13,22 @@ import DatePickers from '@components/thread/date-picker';
 import { formatDate } from '@common/utils/format-date.js';
 import { INCOME_DETAIL_CONSTANTS, EXPAND_DETAIL_CONSTANTS, CASH_DETAIL_CONSTANTS } from '@common/constants/wallet';
 import List from '@components/list';
+import { typeFilter } from './adapter';
 
 import layout from './layout.module.scss';
+
+const DATE_PICKER_CONFIG = {
+  year: {
+    format: 'YYYY',
+    caption: 'Year',
+    step: 1,
+  },
+  month: {
+    format: 'MM',
+    caption: 'Mon',
+    step: 1,
+  },
+};
 
 @inject('wallet')
 @observer
@@ -26,13 +40,15 @@ class WalletH5Page extends React.Component {
       tabsType: 'income',
       visibleshow: false,
       consumptionTimeshow: false,
-      consumptionTime: '',
+      consumptionTime: new Date(),
+      page: 1,
+      totalPage: 1,
+      selectType: 'all', // 筛选类型
     };
   }
   async componentDidMount() {
-    const { getUserWalletInfo, getInconmeDetail } = this.props.wallet;
+    const { getUserWalletInfo } = this.props.wallet;
     await getUserWalletInfo();
-    await getInconmeDetail();
   }
   // 点击冻结金额
   onFrozenAmountClick() {
@@ -40,36 +56,87 @@ class WalletH5Page extends React.Component {
   }
 
   // 切换选项卡
-  onTabActive(val) {
-    this.setState({ tabsType: val });
-  }
+  onTabActive = (val) => {
+    this.setState({
+      tabsType: val,
+    });
+    this.initSelectType(() => {
+      this.initStateAndFetch();
+    });
+  };
+
+  initSelectType = (callback) => {
+    this.setState(
+      {
+        selectType: 'all',
+      },
+      callback,
+    );
+  };
+
+  initStateAndFetch = () => {
+    this.setState(
+      {
+        page: 1,
+        totalPage: 1,
+      },
+      () => {
+        switch (this.state.tabsType) {
+          case 'income':
+            this.fetchIncomeDetail();
+            break;
+          case 'pay':
+            this.fetchExpendDetail();
+            break;
+          case 'withdrawal':
+            this.fetchCashDetail();
+            break;
+        }
+      },
+    );
+  };
 
   // 点击提现
   toWithrawal = () => {
     this.props.router.push('/wallet/withdrawal');
   };
 
-  // 点击时间选择
-  onSelectStatus = (type) => {
-    if (type === 'select') {
-      console.log('选择时间');
-      this.setState({ consumptionTimeshow: true });
-    } else {
-      console.log('点击了全部状态');
-      this.setState({ visibleshow: true });
-    }
+  handleTimeSelectorClick = () => {
+    this.setState({ consumptionTimeshow: true });
+  };
+
+  handleTypeSelectorClick = () => {
+    this.setState({ visibleshow: true });
   };
 
   // 关闭全部状态的弹框
-  handleState = () => {
+  handleStateCancel = () => {
     this.setState({ visibleshow: false });
+  };
+
+  handleTypeChange = (id) => {
+    console.log(id);
+    this.setState(
+      {
+        selectType: id,
+      },
+      () => {
+        this.initStateAndFetch();
+      },
+    );
+  };
+
+  handleDataPickerCancel = () => {
+    this.setState({ consumptionTimeshow: !this.state.consumptionTimeshow });
   };
 
   // 点击确定后对时间选择的弹框的操作
   handleMoneyTime = (time) => {
     const gapTime = new Date(time).getTime() - new Date().getTime();
     if (gapTime < 0) {
-      this.setState({ consumptionTime: formatDate(time, 'yyyy年MM月') });
+      this.setState({ consumptionTime: time }, () => {
+        this.initStateAndFetch();
+      });
       this.setState({ consumptionTimeshow: false });
     } else {
       Toast.warning({ content: '时间要小于当前时间' });
@@ -91,7 +158,7 @@ class WalletH5Page extends React.Component {
         dataSource = CASH_DETAIL_CONSTANTS;
     }
 
-    return Object.values(dataSource).map(item => ({ title: item.text, id: item.id }));
+    return Object.values(dataSource).map(item => ({ title: item.text, id: item.code }));
   };
 
   renderSelectTitle = () => {
@@ -102,13 +169,74 @@ class WalletH5Page extends React.Component {
       case 'withdrawal':
         return '选择状态';
     }
-  }
+  };
+
+  fetchIncomeDetail = async () => {
+    try {
+      console.log(this.state.selectType);
+      const detailRes = await this.props.wallet.getInconmeDetail({
+        page: this.state.page,
+        type: this.state.selectType,
+        date: this.state.consumptionTime,
+      });
+      const pageState = {
+        totalPage: detailRes.totalPage,
+      };
+      if (this.state.page <= pageState.totalPage) {
+        Object.assign(pageState, {
+          page: this.state.page + 1,
+        });
+      }
+      this.setState(pageState);
+    } catch (e) {}
+  };
+
+  fetchExpendDetail = async () => {
+    const detailRes = await this.props.wallet.getExpendDetail({
+      page: this.state.page,
+      type: this.state.selectType,
+      date: this.state.consumptionTime,
+    });
+    const pageState = {
+      totalPage: detailRes.totalPage,
+    };
+    if (this.state.page <= pageState.totalPage) {
+      Object.assign(pageState, {
+        page: this.state.page + 1,
+      });
+    }
+    this.setState(pageState);
+  };
+
+  fetchCashDetail = async () => {
+    const detailRes = await this.props.wallet.getCashLog({
+      page: this.state.page,
+      type: this.state.selectType,
+      date: this.state.consumptionTime,
+    });
+    const pageState = {
+      totalPage: detailRes.totalPage,
+    };
+    if (this.state.page <= pageState.totalPage) {
+      Object.assign(pageState, {
+        page: this.state.page + 1,
+      });
+    }
+    this.setState(pageState);
+  };
+
+  listRenderDataFilter = (data) => {
+    const targetTypeData = typeFilter(data, this.state.selectType);
+    const targetDateData = typeFilter(targetTypeData, formatDate(this.state.consumptionTime, 'yyyy-MM'));
+    if (Object.keys(targetDateData).length === 0) return [];
+    return Object.values(targetDateData).reduce((fullData, pageData) => [...fullData, ...pageData]);
+  };
 
   render() {
     const tabList = [
       [
         'income',
-        <div className={layout.tagbox}>
+        <div className={layout.tagbox} key="income">
           <Icon
             name="TicklerOutlined"
             className={classNames(layout.tag, {
@@ -117,12 +245,11 @@ class WalletH5Page extends React.Component {
           />
           收入明细
         </div>,
-        null,
         { name: 'TicklerOutlined' },
       ],
       [
         'pay',
-        <div className={layout.tagbox}>
+        <div className={layout.tagbox} key="pay">
           <Icon
             name="WallOutlined"
             className={classNames(layout.tag, {
@@ -131,12 +258,11 @@ class WalletH5Page extends React.Component {
           />
           支出明细
         </div>,
-        null,
         { name: 'WallOutlined' },
       ],
       [
         'withdrawal',
-        <div className={layout.tagbox}>
+        <div className={layout.tagbox} key="withdrawal">
           <Icon
             name="TransferOutOutlined"
             className={classNames(layout.tag, {
@@ -145,98 +271,11 @@ class WalletH5Page extends React.Component {
           />
           提现记录
         </div>,
-        null,
         { name: 'TransferOutOutlined' },
       ],
     ];
 
-    // 伪造的数据incomeData、payData、withdrawalData
-    const incomeData = [
-      {
-        id: 1,
-        type: 0,
-        money: 106,
-        time: '2021-05-07 14:11:50',
-      },
-      {
-        id: 2,
-        type: 2,
-        money: 86,
-        time: '2021-05-01 14:11:50',
-      },
-      {
-        id: 3,
-        type: 4,
-        money: 1446,
-        time: '2021-04-07 14:11:50',
-      },
-      {
-        id: 4,
-        type: 4,
-        money: 1446,
-        time: '2021-04-07 14:11:50',
-      },
-      {
-        id: 5,
-        type: 5,
-        money: 1446,
-        time: '2021-04-07 14:11:50',
-      },
-      {
-        id: 6,
-        type: 5,
-        money: 1446,
-        time: '2021-04-07 14:11:50',
-      },
-    ];
-    const payData = [
-      {
-        id: 1,
-        type: 0,
-        money: 106,
-        time: '2021-05-07 14:11:50',
-        payStatus: false,
-      },
-      {
-        id: 2,
-        type: 2,
-        money: 86,
-        time: '2021-05-01 14:11:50',
-        payStatus: true,
-      },
-      {
-        id: 3,
-        type: 4,
-        money: 1446,
-        time: '2021-04-07 14:11:50',
-        payStatus: false,
-      },
-    ];
-    const withdrawalData = [
-      {
-        id: 1,
-        money: 106,
-        time: '2021-05-07 14:11:50',
-        withdrawalStatus: 1,
-        serialNumber: 123456789951,
-      },
-      {
-        id: 2,
-        money: 86,
-        time: '2021-05-01 14:11:50',
-        withdrawalStatus: 2,
-        serialNumber: 1234541515951,
-      },
-      {
-        id: 3,
-        money: 1446,
-        time: '2021-04-07 14:11:50',
-        withdrawalStatus: 3,
-        serialNumber: 123456654951,
-      },
-    ];
-
-    const { walletInfo, incomeDetail, expandDetail, freezeDetail, cashDetail } = this.props.wallet;
+    const { walletInfo, incomeDetail = {}, expandDetail, freezeDetail, cashDetail } = this.props.wallet;
     return (
       <div className={layout.container}>
         <div className={layout.scroll}>
@@ -248,58 +287,54 @@ class WalletH5Page extends React.Component {
             ></WalletInfo>
           </div>
           <div className={layout.choiceTime}>
-            <div className={layout.status} onClick={() => this.onSelectStatus('all')}>
+            <div className={layout.status} onClick={this.handleTypeSelectorClick}>
               <span className={layout.text}>{this.state.tabsType === 'withdrawal' ? '全部状态' : '全部类型'}</span>
               <Icon name="UnderOutlined" size="6" className={layout.icon}></Icon>
             </div>
-            <div className={layout.status} onClick={() => this.onSelectStatus('select')}>
-              <span className={layout.text}>{this.state.consumptionTime || formatDate(new Date(), 'yyyy年MM月')}</span>
+            <div className={layout.status} onClick={this.handleTimeSelectorClick}>
+              <span className={layout.text}>
+                {formatDate(this.state.consumptionTime, 'yyyy年MM月') || formatDate(new Date(), 'yyyy年MM月')}
+              </span>
               <Icon name="UnderOutlined" size="6" className={layout.icon}></Icon>
             </div>
           </div>
           <div className={layout.tabs}>
-            <Tabs
-              scrollable={true}
-              className={layout.tabList}
-              onActive={val => this.onTabActive(val)}
-            >
-              {tabList.map(([id, label, badge, icon]) => (
-                <Tabs.TabPanel
-                  key={id}
-                  id={id}
-                  label={label}
-                  name={icon.name}
-                >
-                  {
-                    this.state.tabsType === 'income'
-                      ? <List
-                        className={layout.list}
-                        onRefresh={() => {
-                          console.log('触底了');
-                        }}>
-                        {incomeData.map(value => <IncomeList key={value.id} incomeVal={value}></IncomeList>)}
-                        </List> : ''
-                  }
-                  {
-                    this.state.tabsType === 'pay'
-                      ? <List
+            <Tabs scrollable={true} className={layout.tabList} onActive={this.onTabActive}>
+              {tabList.map(([id, label, icon]) => (
+                <Tabs.TabPanel key={id} id={id} label={label} name={icon.name}>
+                  {this.state.tabsType === 'income' && (
+                    <List
                       className={layout.list}
-                      onRefresh={() => {
-                        console.log('触底了');
-                      }}>
-                      {payData.map(value => <PayList key={value.id} payVal={value}></PayList>)}
-                      </List> : ''
-                  }
-                  {
-                    this.state.tabsType === 'withdrawal'
-                      ? <List
+                      noMore={this.state.page > this.state.totalPage}
+                      onRefresh={this.fetchIncomeDetail}
+                    >
+                      {this.listRenderDataFilter(incomeDetail).map(value => (
+                        <IncomeList key={value.id} incomeVal={value} />
+                      ))}
+                    </List>
+                  )}
+                  {this.state.tabsType === 'pay' && (
+                    <List
                       className={layout.list}
-                      onRefresh={() => {
-                        console.log('触底了');
-                      }}>
-                      {withdrawalData.map(value => <WithdrawalList key={value.id} withdrawalVal={value}></WithdrawalList>)}
-                      </List> : ''
-                  }
+                      noMore={this.state.page > this.state.totalPage}
+                      onRefresh={this.fetchExpendDetail}
+                    >
+                      {this.listRenderDataFilter(expandDetail).map(value => (
+                        <PayList key={value.id} payVal={value} />
+                      ))}
+                    </List>
+                  )}
+                  {this.state.tabsType === 'withdrawal' && (
+                    <List
+                      className={layout.list}
+                      noMore={this.state.page > this.state.totalPage}
+                      onRefresh={this.fetchCashDetail}
+                    >
+                      {this.listRenderDataFilter(cashDetail).map(value => (
+                        <WithdrawalList key={value.id} withdrawalVal={value} />
+                      ))}
+                    </List>
+                  )}
                 </Tabs.TabPanel>
               ))}
             </Tabs>
@@ -311,36 +346,18 @@ class WalletH5Page extends React.Component {
           </Button>
         </div>
         <FilterView
+          value={this.state.selectType}
           data={this.renderSelectContent()}
           title={this.renderSelectTitle()}
           visible={this.state.visibleshow}
-          handleCancel={() => {
-            this.handleStateCancel();
-          }}
-          handleSubmit={(id) => {
-            console.log(id);
-          }}
+          handleCancel={this.handleStateCancel}
+          handleSubmit={this.handleTypeChange}
         />
         <DatePickers
           isOpen={this.state.consumptionTimeshow}
-          onCancels={() => {
-            this.setState({ consumptionTimeshow: !this.state.consumptionTimeshow });
-          }}
-          onSelects={(time) => {
-            this.handleMoneyTime(time);
-          }}
-          dateConfig={{
-            year: {
-              format: 'YYYY',
-              caption: 'Year',
-              step: 1,
-            },
-            month: {
-              format: 'MM',
-              caption: 'Mon',
-              step: 1,
-            },
-          }}
+          onCancels={this.handleDataPickerCancel}
+          onSelects={this.handleMoneyTime}
+          dateConfig={DATE_PICKER_CONFIG}
         />
       </div>
     );
