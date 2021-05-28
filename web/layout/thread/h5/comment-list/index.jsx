@@ -23,6 +23,8 @@ class RenderCommentList extends React.Component {
       showCommentInput: false, // 是否弹出评论框
       commentSort: true, // ture 评论从旧到新 false 评论从新到旧
       showDeletePopup: false, // 是否弹出删除弹框
+      showDeletePopup1: false, // 是否弹出删除弹框
+
       inputText: '请输入内容', // 默认回复框placeholder内容
     };
 
@@ -56,6 +58,8 @@ class RenderCommentList extends React.Component {
       }
     }
   };
+
+
 
   // 点击评论的赞
   async likeClick(data) {
@@ -135,6 +139,8 @@ class RenderCommentList extends React.Component {
     }
   }
 
+
+
   // 点击评论的删除
   async deleteClick(data) {
     this.commentData = data;
@@ -161,6 +167,23 @@ class RenderCommentList extends React.Component {
       content: msg,
     });
   }
+
+
+  //----------------------------
+  // 点击回复的删除
+  async replyDeleteClick(reply,comment) {
+    console.log("我点击了删除--1");
+    this.setState({
+      showDeletePopup1: true,
+    });
+  }
+
+  //删除回复评论
+  async replyDeleteComment() {
+
+  }
+
+  // ------------------------------------------------------
 
   // 点击评论的回复
   replyClick(comment) {
@@ -352,6 +375,7 @@ class RenderCommentList extends React.Component {
                 editClick={() => this.editClick(val)}
                 replyLikeClick={(reploy) => this.replyLikeClick(reploy, val)}
                 replyReplyClick={(reploy) => this.replyReplyClick(reploy, val)}
+                replyDeleteClick={(reploy) => this.replyDeleteClick(reploy, val)}
                 onCommentClick={() => this.onCommentClick(val)}
                 onAboptClick={() => this.onAboptClick(val)}
                 isShowOne={true}
@@ -379,6 +403,13 @@ class RenderCommentList extends React.Component {
           onClose={() => this.setState({ showDeletePopup: false })}
           onBtnClick={() => this.deleteComment()}
         ></DeletePopup>
+
+        {/*-------------------------------------------------------------*/}
+        <DeletePopup
+            visible={this.state.showDeletePopup1}
+            onClose={() => this.setState({ showDeletePopup1: false })}
+        />
+        {/*-------------------------------------------------------------*/}
 
         {/* 采纳弹层 */}
         {parseContent?.REWARD?.money && (
