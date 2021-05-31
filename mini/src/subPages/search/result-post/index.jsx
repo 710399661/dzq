@@ -1,17 +1,14 @@
 import React from 'react';
 import { inject, observer } from 'mobx-react';
 import IndexH5Page from '@layout/search/result-post';
-import Toast from '@discuzq/design/dist/components/toast/index';
 import Page from '@components/page';
 import { getCurrentInstance } from '@tarojs/taro';
-import goToLoginPage from '@common/utils/go-to-login-page';
-import Taro from '@tarojs/taro'
-@inject('site')
+import withShare from '@common/utils/withShare'
 @inject('search')
-@inject('user')
-@inject('index')
-@inject('topic')
 @observer
+@withShare({
+  needShareline: false
+})
 class Index extends React.Component {
 
   page = 1;
@@ -35,48 +32,6 @@ class Index extends React.Component {
 
     await search.getThreadList({ search: data, perPage: this.perPage, page: this.page });
     return;
-  }
-  componentWillMount() {
-    Taro.showShareMenu({
-      withShareTicket: true,
-      menus: ['shareAppMessage'],
-    });
-  }
-
-  onShareAppMessage = (res) => {
-    const { user, index } = this.props;
-    const thread = index.threads?.pageData || []
-    const threadId = parseInt(res.target?.dataset?.threadId)
-    let threadTitle = ''
-    for(let i of thread) {
-      if(i.threadId == threadId) {
-        threadTitle =  i.title
-        break
-      }
-    }
-    //是否必须登录
-    if (!user.isLogin()) {
-      Toast.info({ content: '请先登录!' });
-      goToLoginPage({ url: '/subPages/user/wx-authorization/index' });
-      const promise = Promise.reject()
-      return {
-        promise
-      }
-    } else {
-      {
-        this.props.index.updateThreadShare({ threadId }).then(result => {
-          if (result.code === 0) {
-            this.props.index.updateAssignThreadInfo(threadId, { updateType: 'share', updatedInfo: result.data, user: user.userInfo });
-            this.props.search.updateAssignThreadInfo(threadId, { updateType: 'share', updatedInfo: result.data, user: user.userInfo });
-            this.props.topic.updateAssignThreadInfo(threadId, { updateType: 'share', updatedInfo: result.data, user: user.userInfo });
-          }
-        });
-        return {
-          title: threadTitle,
-          path: `/subPages/thread/index?id=${threadId}`
-        }
-      }
-    }
   }
   render() {
     return (
