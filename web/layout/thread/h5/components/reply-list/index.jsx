@@ -29,7 +29,8 @@ export default class ReplyList extends React.Component {
   generatePermissions(data = {}) {
     return {
       canApprove: data.canApprove || false,
-      canDelete: data.canDelete || false,
+      canDelete: true,
+      // canDelete: data.canDelete || false,
       canEdit: data.canEdit || false,
       canHide: data.canLike || false,
       canLike: data.canLike || false,
@@ -45,8 +46,7 @@ export default class ReplyList extends React.Component {
   }
 
   render() {
-    const { canLike } = this.generatePermissions(this.props.data);
-
+    const { canLike, canDelete } = this.generatePermissions(this.props.data);
     return (
       <div className={styles.replyList}>
         <div className={styles.replyListAvatar} onClick={this.props.avatarClick('2')}>
@@ -103,10 +103,10 @@ export default class ReplyList extends React.Component {
               <div className={styles.replyReply}>
                 <span onClick={() => this.replyClick()}>回复</span>
               </div>
-
-              <div className={styles.replyDelete}>
+              {canDelete && <div className={styles.replyDelete}>
                 <span onClick={() => this.deleteClick()}>删除</span>
-              </div>
+              </div>}
+
             </div>
           </div>
         </div>

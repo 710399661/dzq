@@ -178,7 +178,6 @@ class CommentH5Page extends React.Component {
   // 删除评论
   async deleteComment() {
     if (!this.props?.comment?.commentDetail?.id) return;
-
     const { success, msg } = await this.props.comment.delete(this.props.comment.commentDetail.id, this.props.thread);
     this.setState({
       showDeletePopup: false,
@@ -199,10 +198,31 @@ class CommentH5Page extends React.Component {
 
   //------------------------------------------------------------------
   // 点击回复的删除
-  async replyDeleteClick(reply){
+  async replyDeleteClick(reply,comment) {
     console.log("我点击了删除--2");
+    this.replyData = reply;
+    console.log(this.replyData)
     this.setState({
       showDeletePopup: true,
+    });
+  }
+
+  //删除回复评论
+  async replyDeleteComment() {
+    if (!this.replyData.id) return;
+    console.log('thread,reply',this.props.thread)
+    const { success, msg } = await this.props.comment.delete(this.replyData.id, this.props.thread);
+    this.setState({
+      showDeletePopup: false,
+    });
+    if (success) {
+      Toast.success({
+        content: '删除成功',
+      });
+      return;
+    }
+    Toast.error({
+      content: msg,
     });
   }
   //------------------------------------------------------------------
@@ -379,9 +399,9 @@ class CommentH5Page extends React.Component {
               likeClick={() => this.likeClick(commentData)}
               replyClick={() => this.replyClick(commentData)}
               deleteClick={() => this.deleteClick(commentData)}
-              replyLikeClick={(reploy) => this.replyLikeClick(reploy, commentData)}
-              replyReplyClick={(reploy) => this.replyReplyClick(reploy, commentData)}
-              replyDeleteClick={(reploy) => this.replyDeleteClick(reploy, commentData)}
+              replyLikeClick={(reply) => this.replyLikeClick(reply, commentData)}
+              replyReplyClick={(reply) => this.replyReplyClick(reply, commentData)}
+              replyDeleteClick={(reply) => this.replyDeleteClick(reply, commentData)}
               onMoreClick={() => this.onMoreClick()}
               isHideEdit={true}
             ></CommentList>
@@ -412,7 +432,7 @@ class CommentH5Page extends React.Component {
           <DeletePopup
             visible={this.state.showDeletePopup}
             onClose={() => this.setState({ showDeletePopup: false })}
-            // onBtnClick={(type) => this.onBtnClick(type)}
+            onBtnClick={() => this.replyDeleteComment()}
           />
 
           {/* 举报弹层 */}

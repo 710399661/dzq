@@ -13,6 +13,7 @@ import classNames from 'classnames';
 @observer
 class CommentList extends React.Component {
   constructor(props) {
+    console.log(props)
     super(props);
     this.state = {
       isHideEdit: this.props.isHideEdit, // 隐藏评论编辑删除
@@ -212,7 +213,7 @@ class CommentList extends React.Component {
                           avatarClick={() => this.reployAvatarClick(val)}
                           likeClick={() => this.replyLikeClick(val)}
                           replyClick={() => this.replyReplyClick(val)}
-                          deleteClick={() => this.replyDeleteClick(this.needReply[0])}
+                          deleteClick={() => this.replyDeleteClick(val)}
                           toCommentDetail={() => this.toCommentDetail()}
                         ></ReplyList>
                       ))
