@@ -9,11 +9,9 @@ import HomeHeader from '@components/home-header';
 import Header from '@components/header';
 import { get } from '@common/utils/get';
 import Protocol from '../components/protocol';
-import { BANNED_USER, REVIEWING, REVIEW_REJECT, isExtFieldsOpen } from '@common/store/login/util';
+import { BANNED_USER, REVIEWING, REVIEW_REJECT } from '@common/store/login/util';
 import PcBodyWrap from '../components/pc-body-wrap';
 import { genMiniScheme } from '@common/server';
-import { MOBILE_LOGIN_STORE_ERRORS } from '@/common/store/login/mobile-login-store';
-
 
 @inject('site')
 @inject('user')
@@ -101,13 +99,6 @@ class WXLoginH5Page extends React.Component {
           this.props.h5QrCode.countDown = this.props.h5QrCode.countDown - 3;
         } else {
           clearInterval(this.timer);
-        }
-        const { site } = this.props;
-        // 跳转补充信息页
-        if (isExtFieldsOpen(site) && e.Code === MOBILE_LOGIN_STORE_ERRORS.NEED_COMPLETE_REQUIRED_INFO.Code) {
-          this.props.commonLogin.needToCompleteExtraInfo = true;
-          this.props.router.push('/user/supplementary');
-          return;
         }
         // 跳转状态页
         if (e.Code === BANNED_USER || e.Code === REVIEWING || e.Code === REVIEW_REJECT) {
