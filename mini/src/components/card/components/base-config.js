@@ -1,4 +1,4 @@
-export const getConfig = ({
+const getConfig = ({
   contentHeight,
   marglength,
   avatarUrl,
@@ -24,8 +24,8 @@ export const getConfig = ({
       {
         x: 40,
         y: 757 + contentHeight,
-        width: marglength,
-        height: 44,
+        width: marglength + 10,
+        height: 44 + 10,
         backgroundColor: '#F7F7F7',
         borderRadius: 6
       },
@@ -134,3 +134,5 @@ export const getConfig = ({
     ],
   }
 }
+
+export default getConfig

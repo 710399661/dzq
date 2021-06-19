@@ -3,7 +3,7 @@ import Taro from '@tarojs/taro'
 import { View, Image } from '@tarojs/components'
 import TaroCanvasDrawer from '../taro-plugin-canvas'; // npm 引入方式
 import styles from './index.module.scss'
-import { getConfig } from '../config';
+import getConfig from '../base-config';
 
 export default class Simple extends React.Component {
   constructor(props) {
