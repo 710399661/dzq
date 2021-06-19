@@ -33,7 +33,8 @@ export default class Page extends React.Component {
 
   constructor(props) {
     super(props);
-    const { noWithLogin, withLogin, user } = this.props;
+    const { noWithLogin, withLogin, user, site } = this.props;
+
     // 是否必须登录
     if (withLogin && !user.isLogin()) {
       Router.redirect({ url: WX_AUTH_URL });
@@ -105,6 +106,26 @@ export default class Page extends React.Component {
             Router.replace({ url: `${STATUS_URL}?statusCode=${user.userStatus}` });
             return false;
           }
+        }
+      }
+      
+      // TODO: 用户通过分享链接访问，经过多次拦截后跳回目标页
+      const initialPage = site.getInitialPage();
+      if (initialPage) {
+        const whiteList = [...MINI_SITE_JOIN_WHITE_LIST];
+        user.isLogin() && whiteList.push(...REVIEWING_USER_WHITE_LIST);
+        // 如果当前并非处于原始进入页，且当前的路径并非白名单或首页，则跳转目标页
+        if (!initialPage.includes(path)) {
+          if (!whiteList.includes(path) || '/pages/index/index' === path) {
+            console.log('Redirect to initital page, from', path, 'to', initialPage);
+            site.clearInitialPage();
+            Router.replace({
+              url: initialPage,
+            });
+            return false;
+          }
+        } else {
+          site.clearInitialPage();
         }
       }
     }
