@@ -3,7 +3,8 @@ import Taro from '@tarojs/taro'
 import { View, Image } from '@tarojs/components'
 import TaroCanvasDrawer from '../taro-plugin-canvas'; // npm 引入方式
 import styles from './index.module.scss'
-import { getConfig } from '../config';
+// import getConfig from '../base-config';
+import getConfig from '../custom-config';
 
 export default class Simple extends React.Component {
   constructor(props) {
@@ -19,36 +20,40 @@ export default class Simple extends React.Component {
   }
   static getDerivedStateFromProps(nextProps) {
     if (nextProps.obj.miniCode) {
-      const { obj, heightdefill } = nextProps
-      const { texts, blocks, images, width, height, backgroundColor } = getConfig({ ...obj, heightdefill, codeUrl: nextProps.obj.miniCode })
-      return {
-        canvasStatus: true,
-        config: {
-          width,
-          height,
-          backgroundColor,
-          texts: [
-            ...texts,
-            {
-              text: `${obj.content}`,
-              x: 40,
-              y: 161,
-              width: 620,
-              height: 520 - obj.contentHeight,
-              fontSize: 28,
-              lineHeight: 46,
-              textAlign: 'left',
-              zIndex: 10,
-              lineNum: 12,
-              color: '#333333',
-              baseLine: 'top'
-            },
-          ],
-          blocks,
-          images,
-        }
+      const {thread} = nextProps
+      const {miniCode} = nextProps.obj
+      return getConfig({thread, miniCode})
       }
-    }
+      // const { obj, heightdefill } = nextProps
+      // const { texts, blocks, images, width, height, backgroundColor } = getConfig({ ...obj, heightdefill, codeUrl: nextProps.obj.miniCode })
+    //   return {
+    //     canvasStatus: true,
+    //     config: {
+    //       width,
+    //       height,
+    //       backgroundColor,
+    //       texts: [
+    //         ...texts,
+    //         {
+    //           text: `${obj.content}`,
+    //           x: 40,
+    //           y: 161,
+    //           width: 620,
+    //           height: 520 - obj.contentHeight,
+    //           fontSize: 28,
+    //           lineHeight: 46,
+    //           textAlign: 'left',
+    //           zIndex: 10,
+    //           lineNum: 12,
+    //           color: '#333333',
+    //           baseLine: 'top'
+    //         },
+    //       ],
+    //       blocks,
+    //       images,
+    //     }
+    //   }
+    // }
     return null;
   }
 

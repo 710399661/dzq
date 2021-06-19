@@ -10,6 +10,7 @@ import Cardb from './components/card-image'; // 标题单图片文字海报 43
 import Card from './components/card'// 文字海报  46
 import { getByteLen, saveToAlbum } from './utils'
 import priceShare from '../../public/dzq-img/admin-logo-pc.png'
+import getConfig from './components/custom-config'
 
 const Index = ({
   thread,
@@ -20,14 +21,16 @@ const Index = ({
     setTitle(thread.title)
     handleUrl();
     handleContent();
+    getConfig({thread,miniCode}).then(values => {
+      console.log('value',values)
+      setConfig(values)})
   }, [])
   const [heightdefill, setHeightdefill] = useState(0)
+  const [config, setConfig] = useState({})
   const [shareImage, setShareImage] = useState('')
   const [url, setUrl] = useState('')
   const [title, setTitle] = useState('')
   const [data, setData] = useState('')
-
-
   // // 处理url
   const handleUrl = () => {
     let image = ''
@@ -120,7 +123,7 @@ const Index = ({
     // 标题文字图片海报
     if (url) {
       return (
-        <Cardb obj={obj} setShareImage={setShareImage} heightdefill={heightdefill}></Cardb>
+         <Cardb config={config}></Cardb>
       )
     }
 
@@ -139,7 +142,8 @@ const Index = ({
   }
   return (
     <View className={styles.container}>
-      {renderCard()}
+      {/* {renderCard()} */}
+      {config && <Cardb config={config} setShareImage={setShareImage}></Cardb>}
       <View className={`${styles.shareBtn}`}>
         <Button className={styles.btn} onClick={saveToAlbum(shareImage)}>保存到相册</Button>
       </View>
