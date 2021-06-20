@@ -72,7 +72,6 @@ export default class Simple extends React.Component {
     })
   }
   render() {
-    console.log(this.state.config,this.state.canvasStatus)
     return (
       <View className={styles.painter}>
         <View className={styles.canvanBox}>
