@@ -85,6 +85,8 @@ class PayPassword extends React.Component {
         duration: 2000,
       });
       setTimeout(() => {
+        // TODO: 回跳逻辑补充
+        this.props.payBox.visible = false;
         Taro.navigateTo({ url: '/subPages/user/bind-phone/index?from=paybox' });
       }, 1000);
       return;
@@ -194,7 +196,7 @@ class PayPassword extends React.Component {
             </>
 
             <View className={styles.forgetPasswordContainer} onClick={this.handleForgetPayPwd}>
-              {IS_MOBILE_SERVICE_OPEN && IS_USER_BIND_MOBILE && <Text>忘记支付密码?</Text>}
+              {IS_MOBILE_SERVICE_OPEN && <Text>忘记支付密码?</Text>}
             </View>
 
             {/* 关闭按钮 */}

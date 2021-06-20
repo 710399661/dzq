@@ -116,7 +116,7 @@ function VList({ hasNextPage, isNextPageLoading, list = [], sticks = [], loadNex
     };
 
     return (
-      <div key={key} style={newStyle} data-index={index} data-key={key}>
+      <div key={key} style={newStyle} data-index={index} data-key={key} data-height={variableHeightMap[index]}>
         {content}
         <div style={dividerStyle}></div>
       </div>

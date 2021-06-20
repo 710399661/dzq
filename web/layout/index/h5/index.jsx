@@ -1,5 +1,5 @@
 import React, { createRef, Fragment } from 'react';
-import { inject, observer } from 'mobx-react';
+import { inject, observer, Observer } from 'mobx-react';
 import { Icon, Tabs } from '@discuzq/design';
 import ThreadContent from '@components/thread';
 import HomeHeader from '@components/home-header';
@@ -10,7 +10,7 @@ import BaseLayout from '@components/base-layout';
 import initJSSdk from '@common/utils/initJSSdk.js';
 import { getSelectedCategoryIds } from '@common/utils/handleCategory';
 import wxAuthorization from '../../user/h5/wx-authorization';
-import VList from '@components/virtual-list/index-cache';
+import VList from '@components/virtual-list/example/index';
 
 @inject('site')
 @inject('user')
@@ -64,8 +64,6 @@ class IndexH5Page extends React.Component {
         link, // 分享链接，该链接域名或路径必须与当前页面对应的公众号JS安全域名一致
         imgUrl, // 分享图标
       });
-
-      console.log(111);
     });
   };
 
@@ -181,7 +179,7 @@ class IndexH5Page extends React.Component {
     const { threads = {}, sticks } = index;
     const { currentPage, totalPage, pageData } = threads || {};
     // 是否开启虚拟滚动
-    const enableVlist = false;
+    const enableVlist = true;
 
     return (
       <BaseLayout
@@ -235,8 +233,8 @@ class IndexH5Page extends React.Component {
               )}
             >
               <HomeHeader ref={this.headerRef} />
-              {this.renderTabs()}
-              {this.renderHeaderContent()}
+              <Observer>{() => this.renderTabs()}</Observer>
+              <Observer>{() => this.renderHeaderContent()}</Observer>
             </VList>
           </Fragment>
         )}
