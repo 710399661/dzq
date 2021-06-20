@@ -6,6 +6,9 @@ const getConfig = async ({
     thread,
     miniCode
 }) => {
+    if(!miniCode) {
+        return 
+    }
     let imgHeight = 0
     const images = []
     const { content = '', contentHeight = 0 } = handleContent(thread)
@@ -15,18 +18,20 @@ const getConfig = async ({
     if (thread.content?.indexes) {
         imgInfo = await handleImage(thread)
     }
-    imgInfo.forEach(item => {
-        const image = {
-            url: item.url,
-            width: 678,
-            height: item.height,
-            y: 140 + titleHeight + contentHeight + imgHeight + 32,
-            x: 16,
-            borderRadius: 12
-        }
-        imgHeight += item.height
-        images.push(image)
-    })
+    if(imgInfo) {
+        imgInfo.forEach((item) => {
+            const image = {
+                url: item.url,
+                width: 678,
+                height: item.height,
+                y: 140 + titleHeight + contentHeight + imgHeight + 32,
+                x: 16,
+                borderRadius: 12
+            }
+            imgHeight += item.height + 32
+            images.push(image)
+        })
+    }
     if (title) {
         titleHeight = 76
     }
@@ -67,14 +72,14 @@ const getConfig = async ({
             // 图片
             ...images,
             // 二维码登录
-            // {
-            //     url: miniCode,
-            //     x: 260,
-            //     y: 140 + titleHeight + contentHeight + imgHeight + 32 + 138,
-            //     height: 192,
-            //     width: 192,
-            //     zIndex: 10
-            // }
+            {
+                url: miniCode,
+                x: 260,
+                y: 140 + titleHeight + contentHeight + imgHeight + 32 + 138,
+                height: 192,
+                width: 192,
+                zIndex: 10
+            }
         ],
         texts: [
             // 介绍
@@ -95,7 +100,7 @@ const getConfig = async ({
                 text: thread.diffTime,
                 color: '#8590A6',
                 x: 108,
-                y: 74,
+                y: 76,
                 width: 600,
                 lineHeight: 34,
                 fontSize: 24,
@@ -125,6 +130,7 @@ const getConfig = async ({
                 width: 678,
                 fontSize: 32,
                 lineHeight: 52,
+                lineNum: 12,
                 textAlign: 'left',
                 zIndex: 10,
                 baseLine: 'top',

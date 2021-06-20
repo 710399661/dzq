@@ -3,8 +3,6 @@ import Taro from '@tarojs/taro'
 import { View, Image } from '@tarojs/components'
 import TaroCanvasDrawer from '../taro-plugin-canvas'; // npm 引入方式
 import styles from './index.module.scss'
-// import getConfig from '../base-config';
-import getConfig from '../custom-config';
 
 export default class Simple extends React.Component {
   constructor(props) {
@@ -16,54 +14,24 @@ export default class Simple extends React.Component {
       shareImage: null,
       // TaroCanvasDrawer 组件状态
       canvasStatus: null,
+      
     }
   }
-  static getDerivedStateFromProps(nextProps) {
-    if (nextProps.obj.miniCode) {
-      const {thread} = nextProps
-      const {miniCode} = nextProps.obj
-      return getConfig({thread, miniCode})
+  static getDerivedStateFromProps(props, state) {
+    if(props.config && props.config !== state.config) {
+      return {
+        canvasStatus: true,
+        config: props.config
       }
-      // const { obj, heightdefill } = nextProps
-      // const { texts, blocks, images, width, height, backgroundColor } = getConfig({ ...obj, heightdefill, codeUrl: nextProps.obj.miniCode })
-    //   return {
-    //     canvasStatus: true,
-    //     config: {
-    //       width,
-    //       height,
-    //       backgroundColor,
-    //       texts: [
-    //         ...texts,
-    //         {
-    //           text: `${obj.content}`,
-    //           x: 40,
-    //           y: 161,
-    //           width: 620,
-    //           height: 520 - obj.contentHeight,
-    //           fontSize: 28,
-    //           lineHeight: 46,
-    //           textAlign: 'left',
-    //           zIndex: 10,
-    //           lineNum: 12,
-    //           color: '#333333',
-    //           baseLine: 'top'
-    //         },
-    //       ],
-    //       blocks,
-    //       images,
-    //     }
-    //   }
-    // }
-    return null;
+    }
+    return null
   }
-
 
   componentDidMount() {
     Taro.showLoading({
       title: '绘制中...'
     })
   }
-
 
   // 绘制成功回调函数 （必须实现）=> 接收绘制结果、重置 TaroCanvasDrawer 状态
   onCreateSuccess = (result) => {
@@ -104,6 +72,7 @@ export default class Simple extends React.Component {
     })
   }
   render() {
+    console.log(this.state.config,this.state.canvasStatus)
     return (
       <View className={styles.painter}>
         <View className={styles.canvanBox}>
