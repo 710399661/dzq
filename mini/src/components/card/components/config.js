@@ -15,7 +15,7 @@ const getConfig = async ({
     let titleHeight = 0
     const title = thread.title || ''
     let imgInfo = []
-    if (thread.content?.indexes) {
+    if (thread.content?.indexes[101]) {
         imgInfo = await handleImage(thread)
     }
     if(imgInfo) {
@@ -43,7 +43,7 @@ const getConfig = async ({
      }
     return {
         width: 710,
-        height: 1082 + contentHeight,
+        height: 140 + titleHeight + contentHeight + imgHeight + 32 + 138 + 196,
         backgroundColor: '#fff',
         debug: false,
         blocks: [
