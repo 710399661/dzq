@@ -90,7 +90,7 @@ export function _drawSingleText(drawData, drawOptions) {
         let line = 1;
         for (let i = 0; i <= text.length - 1; i++) {
             fillText = fillText + text[i];
-            if(text[i] === '\n' && line <= lineNum && text[i - 1] !== '\n') {
+            if(text[i] === '\n' && line <= lineNum) {
                 textArr.push(fillText)
                 fillText = '';
                 line++;
@@ -98,7 +98,6 @@ export function _drawSingleText(drawData, drawOptions) {
         }
         textArr.push(fillText);
     }
-    console.log(textArr)
     textArr.forEach((item, index) => {
         ctx.fillText(item, toPx(x), toPx(y + (lineHeight || fontSize) * index));
     });
