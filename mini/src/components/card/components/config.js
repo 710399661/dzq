@@ -37,7 +37,7 @@ const getConfig = async ({
     if (title) {
         titleHeight = 76
     }
-
+    const {descImages, descTexts} = handledesc(thread)
     // 处理分组内容宽度
     const attachmentsType = thread.categoryName
     let attachlength = getByteLen(attachmentsType) * 12;
@@ -74,6 +74,7 @@ const getConfig = async ({
             },
             // 图片
             ...images,
+            ...descImages,
             // 二维码登录
             {
                 url: miniCode,
@@ -98,7 +99,7 @@ const getConfig = async ({
                 zIndex: 10,
                 baseLine: 'top'
             },
-
+            descTexts,
             // 标题
             {
                 text: title,
