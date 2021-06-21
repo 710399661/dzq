@@ -1,13 +1,15 @@
 import htmlparser2 from 'htmlparser2'
 import { getByteLen } from '../utils'
 import Taro from '@tarojs/taro'
+import eyeImg from '../../../public/dzq-img/eye.png'
+import position from '../../../public/dzq-img/position.png'
 
 const getConfig = async ({
     thread,
     miniCode
 }) => {
-    if(!miniCode) {
-        return 
+    if (!miniCode) {
+        return
     }
     let imgHeight = 0
     const images = []
@@ -18,7 +20,7 @@ const getConfig = async ({
     if (thread.content?.indexes[101]) {
         imgInfo = await handleImage(thread)
     }
-    if(imgInfo) {
+    if (imgInfo) {
         imgInfo.forEach((item) => {
             const image = {
                 url: item.url,
@@ -35,12 +37,13 @@ const getConfig = async ({
     if (title) {
         titleHeight = 76
     }
-     // 处理分组内容宽度
-     const attachmentsType = thread.categoryName
-     let attachlength = getByteLen(attachmentsType) * 12;
-     if(attachlength > 650) {
-         attachlength = 650
-     }
+
+    // 处理分组内容宽度
+    const attachmentsType = thread.categoryName
+    let attachlength = getByteLen(attachmentsType) * 12;
+    if (attachlength > 650) {
+        attachlength = 650
+    }
     return {
         width: 710,
         height: 140 + titleHeight + contentHeight + imgHeight + 32 + 138 + 196,
@@ -95,19 +98,7 @@ const getConfig = async ({
                 zIndex: 10,
                 baseLine: 'top'
             },
-            // 几分钟前
-            {
-                text: thread.diffTime,
-                color: '#8590A6',
-                x: 108,
-                y: 76,
-                width: 600,
-                lineHeight: 34,
-                fontSize: 24,
-                textAlign: 'left',
-                zIndex: 10,
-                baseLine: 'top'
-            },
+
             // 标题
             {
                 text: title,
@@ -117,7 +108,7 @@ const getConfig = async ({
                 width: 678,
                 fontSize: 32,
                 lineHeight: 34,
-                fontWeight:'bold',
+                fontWeight: 'bold',
                 textAlign: 'left',
                 zIndex: 10,
                 baseLine: 'top'
@@ -170,10 +161,6 @@ const handleContent = (thread) => {
             }
         }
     })
-    // 如果匿名情况，取消文字显示 
-    if (thread.displayTag?.isPrice) {
-        thread.content.text = ''
-    }
     parse.parseComplete(thread.content.text)
     content = content.join('')
     // 统计有几个换行
@@ -204,5 +191,89 @@ const handleImage = (thread) => {
     return Promise.all(promiseArray)
 }
 
+// 处理头像旁边的描述
+const handledesc = (thread) => {
+    // 处理位置宽度
+    let positionLength = getByteLen(thread.position?.address) * 12
+    if (positionLength > 200) {
+        positionLength = 200
+    }
+    // 处理发布时间宽度
+    let diffTimeLength = getByteLen(thread.diffTime) * 12
+    if (diffTimeLength > 120) {
+        diffTimeLength = 120
+    }
+    const descTexts = [
+        // 几分钟前
+        {
+            text: thread.diffTime,
+            color: '#8590A6',
+            x: 108,
+            y: 76,
+            width: 120,
+            lineHeight: 34,
+            fontSize: 24,
+            textAlign: 'left',
+            zIndex: 10,
+            baseLine: 'top'
+        },
+        // viewCount
+        {
+            text: thread.viewCount,
+            color: '#8590A6',
+            x: 108 + diffTimeLength + 52 + positionLength,
+            y: 76,
+            width: 120,
+            lineHeight: 34,
+            fontSize: 24,
+            textAlign: 'left',
+            zIndex: 10,
+            baseLine: 'top'
+        },
+    ]
+    const descImages = [
+        // eye
+        {
+            url: eyeImg,
+            x: 108 + diffTimeLength + positionLength + 20,
+            y: 78.3,
+            height: 19.3,
+            width: 28,
+            zIndex: 10,
+        },
+    ]
+    if (thread.position.address) {
+        descTexts.push(
+            // 位置
+            {
+                text: thread.position.address,
+                color: '#8590A6',
+                x: 108 + diffTimeLength + 26,
+                y: 76,
+                width: 120,
+                lineHeight: 34,
+                fontSize: 24,
+                textAlign: 'left',
+                zIndex: 10,
+                baseLine: 'top'
+            },
 
+        )
+        descImages.push(
+            // position
+            {
+                url: position,
+                x: 108 + diffTimeLength + 20,
+                y: 74,
+                height: 26,
+                width: 20,
+                zIndex: 10,
+            },
+        )
+    }
+    return {
+        descTexts,
+        descImages
+    }
+}
 export default getConfig
