@@ -31,7 +31,7 @@ import isWeiXin from '@common/utils/is-weixin';
 import RenderThreadContent from './content';
 import RenderCommentList from './comment-list';
 import classNames from 'classnames';
-
+import handleWeiXinShare from '@common/'
 @inject('site')
 @inject('user')
 @inject('thread')
