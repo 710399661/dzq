@@ -3,7 +3,8 @@ import React from 'react'
 import Taro, { getCurrentInstance, EventChannel } from '@tarojs/taro';
 import { inject, observer } from 'mobx-react';
 import { getMiniCode } from '@server'
- 
+import defaultLogo from '../../public/dzq-img/default-logo.png'
+
 @inject('index')
 @inject('user')
 @inject('site')
@@ -23,7 +24,7 @@ class Index extends React.Component {
             path: `/subPages/thread/index?id=${threadId}`
         }
         this.setState({
-            miniCode: await getMiniCode(data)
+            miniCode: await getMiniCode(data) || defaultLogo
         })
     }
     render () {
