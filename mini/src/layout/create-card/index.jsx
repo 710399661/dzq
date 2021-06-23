@@ -23,9 +23,12 @@ class Index extends React.Component {
         const data = {
             path: `/subPages/thread/index?id=${threadId}`
         }
-        this.setState({
-            miniCode: await getMiniCode(data) || defaultLogo
-        })
+        try {
+            const res = await  getMiniCode(data)
+            this.setState({miniCode: res})
+        } catch {
+            this.setState({miniCode: defaultLogo})
+        }   
     }
     render () {
         const {userInfo} = this.props.user
