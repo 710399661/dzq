@@ -239,7 +239,7 @@ function Home(props, ref) {
                 }}
                 deferredMeasurementCache={cache}
                 height={height}
-                overscanRowCount={10}
+                overscanRowCount={5}
                 onRowsRendered={(...props) => {
                   onRowsRendered(...props)
                 }}

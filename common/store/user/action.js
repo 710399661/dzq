@@ -536,7 +536,7 @@ class UserAction extends SiteStore {
     });
 
     if (updateUserInfoRes.code === 0) {
-      this.userInfo.signature = get(updateUserInfoRes, 'data.signature');
+      this.userInfo.signature = this.editSignature;
       return updateUserInfoRes.data;
     }
 
