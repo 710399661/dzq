@@ -40,9 +40,11 @@ class UserCenterFriends extends React.Component {
     await this.props.followHandler({
       id,
     });
-    this.setState({
-      isFollowedLoading: false,
-    });
+    setTimeout(() => {
+      this.setState({
+        isFollowedLoading: false,
+      });
+    }, 1000);
   }, 200);
 
   unFollowUser = throttle(async ({ e, id }) => {
@@ -54,9 +56,11 @@ class UserCenterFriends extends React.Component {
     await this.props.unFollowHandler({
       id,
     });
-    this.setState({
-      isUnFollowedLoading: false,
-    });
+    setTimeout(() => {
+      this.setState({
+        isUnFollowedLoading: false,
+      });
+    }, 1000);
   }, 200);
 
   // 渲染操作区域
@@ -71,9 +75,9 @@ class UserCenterFriends extends React.Component {
             disabled={isFollowedLoading}
             type={'primary'}
             className={styles.friendActionFollow}
-            onClick={async (e) => {
+            onClick={(e) => {
               e.stopPropagation();
-              await this.followUser({ e, id: this.props.id });
+              this.followUser({ e, id: this.props.id });
             }}
           >
             {/* <span>+</span> */}
@@ -91,9 +95,9 @@ class UserCenterFriends extends React.Component {
             disabled={isUnFollowedLoading}
             type={'primary'}
             className={styles.friendActionFriend}
-            onClick={async (e) => {
+            onClick={(e) => {
               e.stopPropagation();
-              await this.unFollowUser({ e, id: this.props.id });
+              this.unFollowUser({ e, id: this.props.id });
             }}
           >
             {isUnFollowedLoading ? (
@@ -110,9 +114,9 @@ class UserCenterFriends extends React.Component {
             disabled={isUnFollowedLoading}
             type={'primary'}
             className={styles.friendActionFollowed}
-            onClick={async (e) => {
+            onClick={(e) => {
               e.stopPropagation();
-              await this.unFollowUser({ e, id: this.props.id });
+              this.unFollowUser({ e, id: this.props.id });
             }}
           >
             {isUnFollowedLoading ? (
