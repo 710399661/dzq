@@ -36,7 +36,7 @@ const openConfirm = function () {
   });
 }
 
-const savaImg = (shareImage) => {
+const saveImg = (shareImage) => {
   Taro.saveImageToPhotosAlbum({
     filePath: shareImage,
     success: (res) => {
@@ -61,7 +61,7 @@ const savaImg = (shareImage) => {
 export const saveToAlbum = (shareImage) => () => {
   Taro.getSetting().then(mes => {
     if (mes.authSetting['scope.writePhotosAlbum']) {
-      savaImg(shareImage)
+      saveImg(shareImage)
     } else {
       Taro.authorize({
         scope: 'scope.writePhotosAlbum',
@@ -69,7 +69,7 @@ export const saveToAlbum = (shareImage) => () => {
           openConfirm()
         },
         success: () => {
-          savaImg(shareImage)
+          saveImg(shareImage)
         }
       })
     }

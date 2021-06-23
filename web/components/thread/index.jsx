@@ -138,7 +138,6 @@ class Index extends React.Component {
           this.props.index.updatePayThreadInfo(thread?.threadId, data)
           this.props.search.updatePayThreadInfo(thread?.threadId, data)
           this.props.topic.updatePayThreadInfo(thread?.threadId, data)
-          this.props.user.updatePayThreadInfo(thread?.threadId, data)
 
           const { recomputeRowHeights = noop } = this.props;
           recomputeRowHeights();
