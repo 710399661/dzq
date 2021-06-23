@@ -109,9 +109,8 @@
         }
 
         .dzq-richText--mini {
-          overflow: hidden;
-          word-break: break-all;
           line-height: 20px;
+          @include lamp-clamp(3);
 
           .dzq-a {
             display: inline;
@@ -182,11 +181,6 @@
           display: inline;
         }
 
-        :global {
-          .dzq-richText--mini {
-            @include lamp-clamp(3);
-          }
-        }
       }
     }
   }
