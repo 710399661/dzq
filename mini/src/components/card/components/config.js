@@ -3,6 +3,9 @@ import { getByteLen } from '../utils'
 import Taro from '@tarojs/taro'
 import eyeImg from '../../../public/dzq-img/eye.png'
 import position from '../../../public/dzq-img/position.png'
+import defaultAvatar from '../../../public/dzq-img/default-avatar.png'
+import anonymous from '../../../public/dzq-img/anonymous.png'
+import priceShare from '../../../public/dzq-img/admin-logo-pc.png'
 
 const getConfig = async ({
     thread,
@@ -14,10 +17,16 @@ const getConfig = async ({
     let imgHeight = 0
     const images = []
     const { content = '', contentHeight = 0 } = handleContent(thread)
-    let titleHeight = 0
-    const title = thread.title || ''
+    const { title = '', titleHeight = 0} = handleTitle(thread)
+    const { labelBlocks = [], labelTexts = []} = handleLabel(thread)
     let imgInfo = []
-    if (thread.content?.indexes[101]) {
+    let avatar = thread.user.avatar || defaultAvatar
+    // 处理匿名情况
+    if(thread.isAnonymous) {
+        avatar = anonymous
+    }
+    // 处理图片，返回一组图片url集合
+    if (thread.displayTag.isPrice || thread.content?.indexes[101]) {
         imgInfo = await handleImage(thread)
     }
     if (imgInfo) {
@@ -30,12 +39,11 @@ const getConfig = async ({
                 x: 16,
                 borderRadius: 12
             }
-            imgHeight += item.height + 32
-            images.push(image)
+            if(imgHeight <= 1900) {
+                imgHeight += item.height + 32
+                images.push(image)
+            }
         })
-    }
-    if (title) {
-        titleHeight = 76
     }
     const {descImages, descTexts} = handledesc(thread)
     // 处理分组内容宽度
@@ -44,6 +52,8 @@ const getConfig = async ({
     if (attachlength > 650) {
         attachlength = 650
     }
+    // 获取内容的最大行数
+    const contentLineNum = handleContentLineNum(imgHeight, titleHeight)
     return {
         width: 710,
         height: 140 + titleHeight + contentHeight + imgHeight + 32 + 138 + 196,
@@ -59,11 +69,12 @@ const getConfig = async ({
                 backgroundColor: '#F0F1F3',
                 borderRadius: 10,
             },
+            ...labelBlocks
         ],
         images: [
             // 头像
             {
-                url: thread.user.avatar,
+                url: avatar,
                 x: 16,
                 y: 32,
                 width: 76,
@@ -86,6 +97,7 @@ const getConfig = async ({
             }
         ],
         texts: [
+            ...labelTexts,
             // 介绍
             {
                 text: thread.user.nickname,
@@ -99,7 +111,7 @@ const getConfig = async ({
                 zIndex: 10,
                 baseLine: 'top'
             },
-            descTexts,
+            ...descTexts,
             // 标题
             {
                 text: title,
@@ -122,7 +134,7 @@ const getConfig = async ({
                 width: 678,
                 fontSize: 32,
                 lineHeight: 52,
-                lineNum: 12,
+                lineNum: contentLineNum,
                 textAlign: 'left',
                 zIndex: 10,
                 baseLine: 'top',
@@ -162,6 +174,10 @@ const handleContent = (thread) => {
             }
         }
     })
+    // 处理匿名时的文本
+    if(thread.displayTag.isPrice) {
+        thread.content.text = ''
+    }
     parse.parseComplete(thread.content.text)
     content = content.join('')
     // 统计有几个换行
@@ -175,7 +191,13 @@ const handleContent = (thread) => {
 
 // 处理图片，返回一组图片url和高度的集合
 const handleImage = (thread) => {
-    const imgArray = thread.content?.indexes[101]?.body
+    let imgArray = []
+    // 处理匿名时的图片
+    if(thread.displayTag.isPrice) {
+        imgArray = [{url: priceShare}]
+    } else {
+        imgArray = thread.content?.indexes[101]?.body
+    }
     const promiseArray = []
     imgArray.forEach(item => {
         const promise = new Promise((res) => {
@@ -191,13 +213,34 @@ const handleImage = (thread) => {
     });
     return Promise.all(promiseArray)
 }
-
+// 处理头像的高度 
+const handleTitle = (thread) => {
+    if(thread.displayTag.isPrice) {
+        return {
+            title: '',
+            titleHeight: 76
+        }
+    }
+    if(thread.title) {
+        return {
+            title: thread.title,
+            titleHeight: 76
+        }
+    }
+    return {
+        title: '',
+        titleHeight: 0,
+    }
+}
 // 处理头像旁边的描述
 const handledesc = (thread) => {
     // 处理位置宽度
     let positionLength = getByteLen(thread.position?.address) * 12
+    if (positionLength !== 0) {
+        positionLength = positionLength + 60
+    }
     if (positionLength > 200) {
-        positionLength = 200
+        positionLength = 260
     }
     // 处理发布时间宽度
     let diffTimeLength = getByteLen(thread.diffTime) * 12
@@ -215,14 +258,14 @@ const handledesc = (thread) => {
             lineHeight: 34,
             fontSize: 24,
             textAlign: 'left',
-            zIndex: 10,
+            zIndex: 20,
             baseLine: 'top'
         },
         // viewCount
         {
-            text: thread.viewCount,
+            text: `${thread.viewCount}`,
             color: '#8590A6',
-            x: 108 + diffTimeLength + 52 + positionLength,
+            x: 108 + diffTimeLength + positionLength + 52,
             y: 76,
             width: 120,
             lineHeight: 34,
@@ -236,7 +279,7 @@ const handledesc = (thread) => {
         // eye
         {
             url: eyeImg,
-            x: 108 + diffTimeLength + positionLength + 20,
+            x: 108 + diffTimeLength + positionLength + 16,
             y: 78.3,
             height: 19.3,
             width: 28,
@@ -249,16 +292,15 @@ const handledesc = (thread) => {
             {
                 text: thread.position.address,
                 color: '#8590A6',
-                x: 108 + diffTimeLength + 26,
+                x: 108 + diffTimeLength + 52,
                 y: 76,
-                width: 120,
+                width: 200,
                 lineHeight: 34,
                 fontSize: 24,
                 textAlign: 'left',
                 zIndex: 10,
                 baseLine: 'top'
             },
-
         )
         descImages.push(
             // position
@@ -276,5 +318,45 @@ const handledesc = (thread) => {
         descTexts,
         descImages
     }
+}
+// 处理标签
+const handleLabel = (thread) => {
+    if(thread.displayTag.isEssence) {
+        return {
+            labelBlocks: [
+                {
+                    x: 614,
+                    y: 16,
+                    width: 80,
+                    height: 42,
+                    borderRadius: 10,
+                    borderColor: '#F66524',
+                    borderWidth: 2
+                }
+            ],
+            labelTexts: [
+                {   
+                    text: '精华',
+                    color: '#F66524',
+                    lineHeight: 30,
+                    fontSize: 24,
+                    x: 630,
+                    y: 26,
+                    textAlign: 'left',
+                    zIndex: 10,
+                    baseLine: 'top'
+                }
+            ] 
+        }
+    }
+}
+// 处理高度超过1900
+const handleContentLineNum = (imgHeight, titleHeight) => {
+    const contentMaxHeight = 1900 - imgHeight - titleHeight - 506 
+    return contentMaxHeight / 32
+}
+
+const handleOverHeight = () => {
+
 }
 export default getConfig
