@@ -26,7 +26,6 @@ const Index = ({ imgs = [], tipData = {}, wholeNum = 1, showMore= false, showCou
   };
 
   const renderUsers = useMemo(() => {
-    console.log(imgs);
     const map = {};
     return imgs.reduce((result, item) => {
       if (!map[item.userId]) {
