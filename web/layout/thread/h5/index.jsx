@@ -5,6 +5,7 @@ import Router from '@discuzq/sdk/dist/router';
 
 import layout from './layout.module.scss';
 import footer from './footer.module.scss';
+import htmlparser2 from 'htmlparser2';
 
 import NoMore from './components/no-more';
 import LoadingTips from '@components/thread-detail-pc/loading-tips';
@@ -31,7 +32,7 @@ import isWeiXin from '@common/utils/is-weixin';
 import RenderThreadContent from './content';
 import RenderCommentList from './comment-list';
 import classNames from 'classnames';
-import handleWeiXinShare from '@common/'
+import handleWeiXinShare from '@common/utils/h5share';
 @inject('site')
 @inject('user')
 @inject('thread')
@@ -114,7 +115,37 @@ class ThreadH5Page extends React.Component {
 
     this.setState({ loadWeiXin: isWeiXin() });
   }
-
+  // 处理分享数据
+  handleShareData(thread) {
+    // 获取content
+    let content = [];
+    const { Parser } = htmlparser2;
+    const parse = new Parser({
+      ontext(text) {
+        content.push(text);
+      },
+      onclosetag(tagname) {
+        // 处理换行
+        if (tagname === 'br') {
+          content.push('\n');
+        }
+      },
+    });
+    if (thread.displayTag?.isPrice) {
+      thread.content.text = '';
+    }
+    parse.parseComplete(thread.content.text);
+    content = content.join('');
+    const { nickname } = thread.user;
+    // 处理标题
+    let { title } = thread;
+    if (!title) {
+      title = content;
+    }
+    if (!title) {
+      
+    }
+  }
   componentDidUpdate() {
     // 当内容加载完成后，获取评论区所在的位置
     if (this.props.thread.isReady) {
@@ -405,7 +436,7 @@ class ThreadH5Page extends React.Component {
 
     if (imageList?.length) {
       params.attachments = imageList
-        .filter((item) => item.status === 'success' && item.response)
+        .filter(item => item.status === 'success' && item.response)
         .map((item) => {
           const { id } = item.response;
           return {
@@ -609,13 +640,13 @@ class ThreadH5Page extends React.Component {
   replyAvatarClick(reply, comment, floor) {
     if (floor === 2) {
       const { userId } = reply;
-      if(!userId) return;
-      this.props.router.push(`/user/${userId}`)
+      if (!userId) return;
+      this.props.router.push(`/user/${userId}`);
     }
     if (floor === 3) {
       const { commentUserId } = reply;
-      if(!commentUserId) return;
-      this.props.router.push(`/user/${commentUserId}`)
+      if (!commentUserId) return;
+      this.props.router.push(`/user/${commentUserId}`);
     }
   }
 
@@ -680,7 +711,7 @@ class ThreadH5Page extends React.Component {
               store={threadStore}
               fun={fun}
               onLikeClick={() => this.onLikeClick()}
-              onOperClick={(type) => this.onOperClick(type)}
+              onOperClick={type => this.onOperClick(type)}
               onCollectionClick={() => this.onCollectionClick()}
               onShareClick={() => this.onShareClick()}
               onReportClick={() => this.onReportClick()}
@@ -701,9 +732,9 @@ class ThreadH5Page extends React.Component {
                 <Fragment>
                   <RenderCommentList
                     router={this.props.router}
-                    sort={(flag) => this.onSortChange(flag)}
-                    onEditClick={(comment) => this.onEditClick(comment)}
-                    replyAvatarClick={(comment, reply, floor) =>this.replyAvatarClick(comment, reply, floor)}
+                    sort={flag => this.onSortChange(flag)}
+                    onEditClick={comment => this.onEditClick(comment)}
+                    replyAvatarClick={(comment, reply, floor) => this.replyAvatarClick(comment, reply, floor)}
                   ></RenderCommentList>
                   {this.state.isCommentLoading && <LoadingTips></LoadingTips>}
                   {isNoMore && <NoMore className={layout.noMore} empty={totalCount === 0}></NoMore>}
@@ -772,14 +803,14 @@ class ThreadH5Page extends React.Component {
               visible={this.state.showMorePopup}
               onClose={() => this.setState({ showMorePopup: false })}
               onSubmit={() => this.setState({ showMorePopup: false })}
-              onOperClick={(type) => this.onOperClick(type)}
+              onOperClick={type => this.onOperClick(type)}
             ></MorePopup>
 
             {/* 删除弹层 */}
             <DeletePopup
               visible={this.state.showDeletePopup}
               onClose={() => this.setState({ showDeletePopup: false })}
-              onBtnClick={(type) => this.onBtnClick(type)}
+              onBtnClick={type => this.onBtnClick(type)}
             ></DeletePopup>
             {/* 举报弹层 */}
 
@@ -789,14 +820,14 @@ class ThreadH5Page extends React.Component {
               inputText={this.inputText}
               visible={this.state.showReportPopup}
               onCancel={() => this.setState({ showReportPopup: false })}
-              onOkClick={(data) => this.onReportOk(data)}
+              onOkClick={data => this.onReportOk(data)}
             ></ReportPopup>
 
             {/* 打赏弹窗 */}
             <RewardPopup
               visible={this.state.showRewardPopup}
               onCancel={() => this.setState({ showRewardPopup: false })}
-              onOkClick={(value) => this.onRewardSubmit(value)}
+              onOkClick={value => this.onRewardSubmit(value)}
             ></RewardPopup>
 
             {/* 微信浏览器内分享弹窗 */}

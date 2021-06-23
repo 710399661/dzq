@@ -11,7 +11,7 @@ import { getSelectedCategoryIds } from '@common/utils/handleCategory';
 import wxAuthorization from '../../user/h5/wx-authorization';
 import VList from '@components/virtual-list/example/index';
 import classnames from 'classnames';
-import handleWeiXinShare from '../../../../common/utils/h5share';
+import handleWeiXinShare from '@common/utils/h5share';
 @inject('site')
 @inject('user')
 @inject('index')
