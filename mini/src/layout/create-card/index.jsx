@@ -2,7 +2,8 @@ import Card from '@components/card'
 import React from 'react'
 import Taro, { getCurrentInstance, EventChannel } from '@tarojs/taro';
 import { inject, observer } from 'mobx-react';
-
+import { getMiniCode } from '@server'
+ 
 @inject('index')
 @inject('user')
 @inject('site')
@@ -12,19 +13,23 @@ class Index extends React.Component {
         super(props)
         Taro.eventCenter.once('message:detail', (data) => this.thread = data)
         Taro.eventCenter.trigger('page:init')
+        this.state = {
+            miniCode : null
+        }
     }
     async componentDidMount(){
         const {threadId} = this.thread
         const data = {
             path: `/subPages/thread/index?id=${threadId}`
         }
-        await this.props.site.getMiniCode(data)
+        this.setState({
+            miniCode: await getMiniCode(data)
+        })
     }
     render () {
         const {userInfo} = this.props.user
-        const {miniCode} = this.props.site
         return (
-            <Card thread={this.thread} userInfo={userInfo} miniCode={miniCode}>
+            <Card thread={this.thread} userInfo={userInfo} miniCode={this.state.miniCode}>
 
             </Card>
         )
