@@ -349,6 +349,10 @@ const handleLabel = (thread) => {
             ] 
         }
     }
+    return {
+        labelBlocks: [],
+        labelTexts: []
+    }
 }
 // 处理高度超过1900
 const handleContentLineNum = (imgHeight, titleHeight) => {
