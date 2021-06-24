@@ -222,7 +222,7 @@ class IndexH5Page extends React.Component {
         onScrollToUpper={this.handleScrollToUpper}
         curr='home'
         pageName='home'
-        preload={3000}
+        preload={1600}
         requestError={threadError.isError}
         errorText={threadError.errorText}
         onClickTabBar={this.handleClickTabBar}
