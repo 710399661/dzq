@@ -31,7 +31,7 @@ const getConfig = async ({
         avatar = anonymous
     }
     // 处理图片，返回一组图片url集合
-    if (thread.displayTag.isPrice || thread.content?.indexes[101]) {
+    if (thread.displayTag.isPrice || thread.content?.indexes[101]?.body) {
         imgInfo = await handleImage(thread)
     }
     if (imgInfo) {
@@ -357,13 +357,18 @@ const handleLabel = (thread) => {
     }
 }
 const handleTextLineNum = (thread, titleHeight) =>  {
-    if(thread.content?.indexes[101]) {
-        return 10
+    try {
+        if(thread.content?.indexes[101]) {
+            return 10
+        }
+        return parseInt((1900 - titleHeight - 506) / 59)
     }
-    return parseInt((1900 - titleHeight - 506) / 59)
+    catch {
+        return parseInt((1900 - titleHeight - 506) / 59)
+    }
 }
 
 const handleOverHeight = () => {
-
+    
 }
 export default getConfig
