@@ -7,6 +7,7 @@ import Toast from '@discuzq/design/dist/components/toast';
 import clearLoginStatus from '@common/utils/clear-login-status';
 import Router from '@discuzq/sdk/dist/router';
 import {readForum, readUser, readPermissions} from '@server';
+import Taro from '@tarojs/taro';
 import {
   JUMP_TO_404,
   INVALID_TOKEN,
@@ -20,7 +21,8 @@ import {
   SITE_CLOSED,
   JUMP_TO_PAY_SITE,
   JUMP_TO_SUPPLEMENTARY,
-  SITE_NO_INSTALL
+  SITE_NO_INSTALL,
+  MINI_SITE_JOIN_WHITE_LIST
 } from '@common/constants/site';
 
 const PARTNER_INVITE_URL = '/subPages/forum/partner-invite/index';
@@ -31,6 +33,8 @@ const CLOSE_URL = '/subPage/close/index';
 @observer
 class Index extends React.Component {
 
+    $instance = Taro.getCurrentInstance()
+    
     componentDidUpdate() {
 
     }
@@ -51,6 +55,7 @@ class Index extends React.Component {
           });
           return false;
         case INVALID_TOKEN:// 没有权限,只能针对forum接口做此判断
+          break;
         case TOKEN_FAIL:// token无效
           clearLoginStatus();
           this.initSiteData(); // 重新获取数据
@@ -144,9 +149,36 @@ class Index extends React.Component {
 
       const isGoToHome = await this.isPass();
       if (isGoToHome ) {
-        Router.redirect({
-          url: '/pages/home/index'
-        });
+        // 带有指定的路径，将不去首页。
+        const {router} = this.$instance;
+        const { path } = router;
+        // 如果扫码进来，参数path需要兼容，当前的路由会变为参数的path地址
+        if (path.indexOf('pages/index/index') === -1) {
+          const {path: targetPath, params} = router;
+          Router.redirect({
+            url: targetPath,
+            params,
+            fail: () => {
+              Router.redirect({
+                url: '/pages/home/index'
+              });
+            }
+          });
+        }
+        else if (router.params && router.params.path) {
+          Router.redirect({
+            url: decodeURIComponent(router.params.path),
+            fail: () => {
+              Router.redirect({
+                url: '/pages/home/index'
+              });
+            }
+          });
+        } else {
+          Router.redirect({
+            url: '/pages/home/index'
+          });
+        }
       } else {
         Router.redirect({
           url: '/subPages/500/index'
@@ -157,8 +189,9 @@ class Index extends React.Component {
   // 检查是否满足渲染条件
   isPass() {
     const { site, user } = this.props;
-    
+    const { path } = Taro.getCurrentInstance().router;
     const siteMode = site?.webConfig?.setSite?.siteMode;
+    
     if (site?.webConfig) {
       // 关闭站点
       if (site.closeSiteConfig) {
@@ -169,9 +202,11 @@ class Index extends React.Component {
       // 付费模式处理
       if (siteMode === 'pay') {
         // 未付费用户访问非白名单页面，强制跳转付费页
-        if (!user.isLogin() || !user.paid) {
-          Router.redirect({ url: PARTNER_INVITE_URL });
-          return false;
+        if (!MINI_SITE_JOIN_WHITE_LIST.includes(path)) {
+          if (!user.isLogin() || !user.paid) {
+            Router.redirect({ url: PARTNER_INVITE_URL });
+            return false;
+          }
         }
       }
     } else {

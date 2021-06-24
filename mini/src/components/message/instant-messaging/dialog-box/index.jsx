@@ -3,6 +3,7 @@ import { View, Image } from '@tarojs/components';
 import Avatar from '@discuzq/design/dist/components/avatar/index';
 import Toast from '@discuzq/design/dist/components/toast/index';
 import { diffDate } from '@common/utils/diff-date';
+import { getMessageImageSize } from '@common/utils/get-message-image-size';
 import { inject, observer } from 'mobx-react';
 import Taro from '@tarojs/taro';
 import styles from './index.module.scss';
@@ -10,7 +11,7 @@ import styles from './index.module.scss';
 const DialogBox = (props) => {
   // const { shownMessages, dialogBoxRef } = props;
 
-  const { message, user, dialogId, showEmoji, keyboardHeight, inputBottom } = props;
+  const { message, user, dialogId, showEmoji, keyboardHeight, inputBottom, hideEmoji } = props;
   const { readDialogMsgList, dialogMsgList, dialogMsgListLength, updateDialog } = message;
 
 
@@ -45,11 +46,10 @@ const DialogBox = (props) => {
         // let clientWidth = rect.width;
         // let ratio = 750 / clientWidth;
         // let height = clientHeight * ratio;
-        console.log(clientHeight);
 
         const padding = (keyboardHeight && !showEmoji) ? inputBottom : 0
 
-        setPaddingBottom(clientHeight + padding);
+        setPaddingBottom(clientHeight);
         setTimeout(scrollEnd, 300);
       }).exec();
     }, 0);
@@ -80,16 +80,30 @@ const DialogBox = (props) => {
       // 把消息状态更新为已读
       updateDialog(dialogId);
     }, 100);
-    return dialogMsgList.list.map(item => ({
-      timestamp: item.createdAt,
-      userAvatar: item.user.avatar,
-      displayTimePanel: true,
-      textType: 'string',
-      text: item.messageTextHtml,
-      ownedBy: user.id === item.userId ? 'myself' : 'itself',
-      imageUrl: item.imageUrl,
-      userId: item.userId,
-    })).reverse();
+
+    return dialogMsgList.list.map(item => {
+      let [width, height] = [200, 0]; // 兼容没有返回图片尺寸的旧图片
+      if (item.imageUrl) {
+        const size = item.imageUrl.match(/\?width=(\d+)&height=(\d+)$/);
+        if (size) {
+          [width, height] = getMessageImageSize(size[1], size[2]); // 计算图片显示尺寸
+        }
+      }
+
+      return {
+        timestamp: item.createdAt,
+        userAvatar: item.user.avatar,
+        displayTimePanel: true,
+        textType: 'string',
+        text: item.messageTextHtml,
+        ownedBy: user.id === item.userId ? 'myself' : 'itself',
+        imageUrl: item.imageUrl,
+        width: width,
+        height: height,
+        userId: item.userId,
+        nickname: item.user.username,
+      }
+    }).reverse();
   }, [dialogMsgListLength]);
 
   const [previewImageUrls, setPreviewImageUrls] = useState([]);
@@ -99,6 +113,9 @@ const DialogBox = (props) => {
 
   return (
     <View
+      onClick={() => {
+        hideEmoji();
+      }}
       className={styles.dialogBox}
       style={{
         paddingBottom: `${paddingBottom}px`,
@@ -106,20 +123,25 @@ const DialogBox = (props) => {
       }}
       ref={dialogBoxRef}>
       <View className={styles.box__inner}>
-        {messagesHistory.map(({ timestamp, displayTimePanel, text, ownedBy, userAvatar, imageUrl, userId }, idx) => (
+        {messagesHistory.map(({ timestamp, displayTimePanel, text, ownedBy, userAvatar, imageUrl, userId, nickname, width, height }, idx) => (
           <React.Fragment key={idx}>
             {displayTimePanel && <View className={styles.msgTime}>{diffDate(timestamp)}</View>}
             <View className={(ownedBy === 'myself' ? `${styles.myself}` : `${styles.itself}`) + ` ${styles.persona}`}>
               <View className={styles.profileIcon} onClick={() => {
                 userId && Taro.navigateTo({ url: `/subPages/user/index?id=${userId}` });
               }}>
-                <Avatar image={userAvatar || '/favicon.ico'} circle={true} />
+                {userAvatar
+                  ? <Avatar image={userAvatar} circle={true} />
+                  : <Avatar text={nickname && nickname.toUpperCase()[0]} circle={true} style={{
+                    backgroundColor: "#8590a6",
+                  }} />
+                }
               </View>
               {imageUrl ? (
                 <Image
                   className={styles.msgImage}
-                  mode='widthFix'
-                  style='width: 200px;'
+                  mode={height ? "aspectFill" : "widthFix"}
+                  style={{ width: `${width}px`, height: height ? `${height}px` : "auto" }}
                   src={imageUrl}
                   onClick={() => {
                     Taro.previewImage({

@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { View } from '@tarojs/components';
+import { View, Textarea } from '@tarojs/components';
 import Button from '@discuzq/design/dist/components/button/index';
 import Icon from '@discuzq/design/dist/components/icon/index';
 import Input from '@discuzq/design/dist/components/input/index';
@@ -156,12 +156,20 @@ const InteractionBox = (props) => {
         'type': 1
       },
       success(res) {
+        Taro.hideLoading();
         if (res.statusCode === 200) {
-          const data = JSON.parse(res.data).Data;
-          submit({ imageUrl: data.url });
+          const ret = JSON.parse(res.data);
+          const { Data: data, Code, Message: msg } = ret;
+          if (Code === 0) {
+            submit({
+              imageUrl: data.url,
+              attachmentId: data.id,
+            });
+          } else {
+            Toast.error({ content: msg || '图片发送失败' });
+          }
         } else {
-          Taro.hideLoading();
-          Toast.error({ content: ret.msg });
+          Toast.error({ content: '网络发生错误' });
         }
       },
       fail(res) {
@@ -187,12 +195,14 @@ const InteractionBox = (props) => {
       id='operation-box'
       className={styles.interactionBox}
       style={{
-        bottom: (keyboardHeight && !showEmoji) ? `${inputBottom}px` : 0,
+        // bottom: (keyboardHeight && !showEmoji) ? `${inputBottom}px` : 0,
         // paddingBottom: keyboardHeight ? 0 : '',
        }}>
       <View className={styles.operationBox}>
         <View className={styles.inputWrapper}>
           <Input
+            placeholderClass={styles.placeholderClass}
+            cursorSpacing={16}
             focus={focus}
             cursor={cursorPosition}
             value={typingValue}

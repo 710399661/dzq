@@ -11,6 +11,12 @@
   overflow-x: hidden;
 }
 
+
+.autoHeight {
+  min-height: 100vh;;
+  height: auto !important;
+}
+
 .body{
   width: 100%;
   min-width: rem(800);
@@ -160,7 +166,12 @@
     flex: -1;
     flex-shrink: 0;
     &.home-right {
-      top: rem(-136);
+      top: rem(-125);
+    }
+    @include media('xl-pc') {
+      &.home-right {
+        top: rem(-135);
+      }
     }
   }
 }
@@ -169,9 +180,26 @@
 .container {
   :global {
     .detail {
+      @include heightMedia(780px, 700px) {
+        .right-recommend-item:nth-last-child(-n + 2) {
+          display: none;
+        }
+      }
+
+      @include heightMedia(700px, 620px) {
+        .right-recommend-item:nth-last-child(-n + 3) {
+          display: none;
+        }
+      }
+
+      @include heightMedia(620px, 540px) {
+        .right-recommend-item:nth-last-child(-n + 4) {
+          display: none;
+        }
+      }
 
       // 如果小于默认高度不吸顶
-      @include heightMedia() {
+      @include heightMedia(540px) {
         .baselayout-right {
           position: static;
         }
@@ -179,9 +207,23 @@
     }
 
     .home {
-
+      @include heightMedia(660px, 580px) {
+        .right-recommend-item:nth-last-child(-n + 2) {
+          display: none;
+        }
+      }
+      @include heightMedia(580px, 500px) {
+        .right-recommend-item:nth-last-child(-n + 3) {
+          display: none;
+        }
+      }
+      @include heightMedia(500px, 420px) {
+        .right-recommend-item:nth-last-child(-n + 4) {
+          display: none;
+        }
+      }
       // 如果小于默认高度不吸顶
-      @include heightMedia($home-height-pc) {
+      @include heightMedia(415px) {
         .baselayout-right {
           position: static;
         }
@@ -234,7 +276,10 @@
       }
     }
     .mymessage-page {
-      @include heightMedia(590px) {
+      // 这里暂时这样处理。等消息系列页面一起调整
+      min-height: 940px;
+      @include heightMedia(940px) {
+        padding-top: 70px;
         .baselayout-right {
           position: static;
         }
@@ -276,17 +321,17 @@
       }
     }
     .mydraft {
-      @include heightMedia(955px, 900px) {
+      @include heightMedia(1000px, 945px) {
         .user-center-friends-item:nth-last-child(-n + 2) {
           display: none;
         }
       }
-      @include heightMedia(900px, 845px) {
+      @include heightMedia(945px, 890px) {
         .user-center-friends-item:nth-last-child(-n + 3) {
           display: none;
         }
       }
-      @include heightMedia(900px) {
+      @include heightMedia(890px) {
         .user-center-friends-mini {
           display: flex !important;
         }

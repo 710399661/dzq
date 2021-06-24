@@ -21,32 +21,32 @@ class Index extends React.Component {
 
   page = 1;
   prePage = 10;
-  static async getInitialProps(ctx, { user, site }) {
-    const categories = await readCategories({}, ctx);
-    const sticks = await readStickList({}, ctx);
+  // static async getInitialProps(ctx, { user, site }) {
+  //   const categories = await readCategories({}, ctx);
+  //   const sticks = await readStickList({}, ctx);
 
-    const threads = await readThreadList({ params: { filter: {
-      sort: 1,
-      attention: 0,
-      essence: 0
-    }, sequence: 0, perPage: 10, page: 1 } }, ctx);
+  //   const threads = await readThreadList({ params: { filter: {
+  //     sort: 1,
+  //     attention: 0,
+  //     essence: 0
+  //   }, sequence: 0, perPage: 10, page: 1 } }, ctx);
 
-    return {
-      serverIndex: {
-        categories: categories && categories.code === 0 ? categories.data : null,
-        sticks: sticks && sticks.code === 0 ? sticks.data : null,
-        threads: threads && threads.code === 0 ? threads.data : null,
-      },
-    };
-  }
+  //   return {
+  //     serverIndex: {
+  //       categories: categories && categories.code === 0 ? categories.data : null,
+  //       sticks: sticks && sticks.code === 0 ? sticks.data : null,
+  //       threads: threads && threads.code === 0 ? threads.data : null,
+  //     },
+  //   };
+  // }
 
   constructor(props) {
     super(props);
     const { serverIndex, index } = this.props;
     // 初始化数据到store中
-    serverIndex && serverIndex.categories && index.setCategories(serverIndex.categories);
-    serverIndex && serverIndex.sticks && index.setSticks(serverIndex.sticks);
-    serverIndex && serverIndex.threads && index.setThreads(serverIndex.threads);
+    // serverIndex && serverIndex.categories && index.setCategories(serverIndex.categories);
+    // serverIndex && serverIndex.sticks && index.setSticks(serverIndex.sticks);
+    // serverIndex && serverIndex.threads && index.setThreads(serverIndex.threads);
   }
 
   componentDidMount() {
@@ -92,9 +92,9 @@ class Index extends React.Component {
 
     if (type === 'click-filter') { // 点击tab
       this.page = 1;
-      await index.screenData({ filter: { categoryids: categoryIds, types: newTypes, essence, attention, sort }, sequence, page: this.page, });
-  
       this.props.baselayout.setJumpingToTop();
+
+      await index.screenData({ filter: { categoryids: categoryIds, types: newTypes, essence, attention, sort }, sequence, page: this.page, });
     } else if (type === 'moreData') {
       this.page += 1;
       return await index.getReadThreadList({

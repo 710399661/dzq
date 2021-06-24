@@ -1,190 +1,229 @@
-import React, { Component } from 'react';
+import React, { useRef, forwardRef, useState, useEffect } from 'react';
 import './index.scss';
 import Item from './item';
 import BottomView from '../BottomView';
-import styles from '../index.module.scss';
-import { getSticksHeight } from '../utils';
+
+import { getImmutableTypeHeight, getSticksHeight } from '../utils';
 
 import { List, CellMeasurer, CellMeasurerCache, AutoSizer, InfiniteLoader } from 'react-virtualized';
 import { inject, observer } from 'mobx-react';
 
-@observer
-@inject('index')
-@inject('vlist')
-export default class Home extends Component {
-  constructor(props) {
-    super(props);
-    this._cache = new CellMeasurerCache({
-      fixedWidth: true,
-      minHeight: 150,
-      show: false,
-    });
+const immutableHeightMap = {}; // 不可变的高度
 
-    const { threads = {}, sticks } = this.props.index;
-    const { pageData = [] } = threads || {};
-    this.state = {
-      list: [{ type: 'header' }, [...pageData], { type: 'footer' }],
-      wait: 0,
-    };
-
-    this.rowRenderer = this.rowRenderer.bind(this);
-    this.onScroll = this.onScroll.bind(this);
-    this._isRowLoaded = this._isRowLoaded.bind(this);
-    this._loadMoreRows = this._loadMoreRows.bind(this);
-    this._getRowHeight = this._getRowHeight.bind(this);
-    this._clearAllCache = this._clearAllCache.bind(this);
-
-    this.listRef = null;
-  }
-
-  loadData = false;
-
-  componentDidMount() {
-    setTimeout(() => {
-      if (this.listRef) {
-        this.listRef.scrollToPosition(this.props.vlist.home || 0);
-      }
-    }, 1000);
-  }
-
-  // 获取每一行元素的高度
-  _getRowHeight({ index }) {
-    const data = this.state.list[index];
-
+let preScrollTop = 0;
+let scrollTimer;
+// 增强cache实例
+function extendCache(instance) {
+  instance.getDefaultHeight = ({ index, data }) => {
     if (!data) {
       return 0;
     }
 
-    if (!data.type && !data.threadId) {
+    // 获取不可变的元素高度
+    const immutableHeight = getImmutableTypeHeight(data);
+    immutableHeightMap[index] = immutableHeight;
+
+    const variableHeight = 0;
+
+    const rowHeight = immutableHeight + variableHeight + 10;
+
+    return rowHeight;
+  };
+
+  instance.rowHeight = ({ index, data }) => {
+    const key = instance._keyMapper(index, 0);
+    const height =
+      instance._rowHeightCache[key] !== undefined
+        ? instance._rowHeightCache[key]
+        : instance.getDefaultHeight({ index, data });
+
+    return height;
+  };
+}
+
+function Home(props, ref) {
+  let cache = props.vlist.cache;
+
+  if (!cache) {
+    cache = new CellMeasurerCache({
+      fixedWidth: true,
+      show: false,
+    });
+
+    extendCache(cache);
+    props.vlist.setCache(cache);
+  }
+
+  const [list, setList] = useState([{ type: 'header' }, ...(props.list || []), { type: 'footer' }]);
+  let listRef = useRef(null);
+  let loadData = false;
+  const rowCount = list.length;
+
+  const [flag, setFlag] = useState(true);
+
+  // 监听list列表
+  useEffect(() => {
+    setList([{ type: 'header' }, ...(props.list || []), { type: 'footer' }]);
+  }, [props.list]);
+
+  // 监听置顶列表
+  useEffect(() => {
+    recomputeRowHeights(0);
+  }, [props.sticks]);
+
+  useEffect(() => {
+    if (listRef) {
+      listRef.scrollToPosition(props.vlist.home || 0);
+    }
+  }, [listRef?.Grid?.getTotalRowsHeight()]);
+
+  // 重新计算指定的行高
+  const recomputeRowHeights = (index) => {
+    listRef?.recomputeRowHeights(index);
+  };
+
+  // 获取每一行元素的高度
+  const getRowHeight = ({ index }) => {
+    const data = list[index];
+
+    if (!data) {
       return 0;
     }
 
     // 头部
     if (data.type === 'header') {
-      return 165 + 56 + 16 + getSticksHeight(this.props.sticks);
+      return 165 + 54 + 10 + getSticksHeight(props.sticks);
     }
 
     // 底部
     if (data.type === 'footer') {
-      return 160;
+      return 60;
     }
-    return this._cache.rowHeight({ index });
-  }
+    return cache.rowHeight({ index, data });
+  };
 
-  renderListItem(type, data, measure, { index, key, parent, style }) {
+  const renderListItem = (type, data, measure, { index, key, parent, style }) => {
     switch (type) {
       case 'header':
-        return this.props.children;
+        return props.children;
       case 'footer':
-        return <BottomView noMore={this.props.noMore} isError={this.props.requestError}></BottomView>;
+        return <BottomView noMore={props.noMore} isError={props.requestError} errorText={props.errorText}></BottomView>;
       default:
-        return <Item data={data} measure={measure} />;
+        return <Item data={data} measure={measure} recomputeRowHeights={() => recomputeRowHeights(index)} />;
     }
-  }
+  };
 
-  rowRenderer({ index, key, parent, style }) {
-    const data = this.state.list[index];
+  const rowRenderer = ({ index, key, parent, style }) => {
+    const data = list[index];
 
     if (!data) {
       return '';
     }
 
-    if (!data.type && !data.threadId) {
-      return '';
-    }
-
     return (
-      <CellMeasurer cache={this._cache} columnIndex={0} key={key} rowIndex={index} parent={parent}>
+      <CellMeasurer cache={cache} columnIndex={0} key={key} rowIndex={index} parent={parent}>
         {({ measure, registerChild }) => (
-          <div ref={registerChild} key={key} style={style} data-index={index} data-key={key} data-id={data.threadId}>
-            {this.renderListItem(data.type, data, measure, { index, key, parent, style })}
-            {/* <div style={dividerStyle}></div> */}
+          <div
+            ref={registerChild}
+            key={key}
+            style={style}
+            data-index={index}
+            data-key={key}
+            data-id={data.threadId}
+            data-height={immutableHeightMap[index]}
+          >
+            {renderListItem(data.type, data, flag ? measure : () => {}, {
+              index,
+              key,
+              parent,
+              style,
+            })}
           </div>
-
-          //   <div style={style}>
-          //     {this.renderListItem(data.type, data, measure, { index, key, parent, style })}
-          //   </div>
         )}
       </CellMeasurer>
     );
-  }
+  };
 
-  onScroll({ clientHeight, scrollHeight, scrollTop }) {
-    this.props.vlist.setPosition(scrollTop);
-    this.props.onScroll({ scrollTop, clientHeight, scrollHeight });
-  }
+  // 滚动事件
+  const onScroll = ({ scrollTop, clientHeight, scrollHeight }) => {
+    // scrollToPosition = scrollTop;
+    setFlag(!(scrollTop < preScrollTop));
+    preScrollTop = scrollTop;
 
-  _isRowLoaded({ index }) {
-    if (!this.loadData && this.state.list.length - index <= 5) {
-      this.loadData = true;
-      return false;
-    } else {
-      return true;
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => {
+      setFlag(true);
+    }, 100);
+    props.onScroll && props.onScroll({ scrollTop, clientHeight, scrollHeight });
+    if (scrollTop !== 0) {
+      props.vlist.setPosition(scrollTop);
     }
-  }
 
-  _loadMoreRows({ startIndex, stopIndex }) {
-    let promiseResolver;
+    // if (scrollTop + (clientHeight * 4) >= scrollHeight && !loadData) {
+    if ( scrollHeight / 4 <= scrollTop && !loadData) {
+      loadData = true;
+      props.loadNextPage().finally(() => {
+        loadData = false;
+      });
+    }
+  };
 
-    const { threads = {} } = this.props.index;
-    const { currentPage, totalPage, pageData = [] } = threads || {};
+  const isRowLoaded = ({ index }) => !!list[index];
 
-    this.props.loadNextPage().then((res) => {
-      const newList = [...this.state.list.slice(0, this.state.list.length - 2), ...pageData];
-      newList.push({ type: 'footer' });
-      this.setState(
-        {
-          list: newList,
-        },
-        () => {
-          this.loadData = false;
-          promiseResolver();
-        },
-      );
-    });
+  const loadMoreRows = () => {
+    return Promise.resolve();
+  };
 
-    return new Promise((res) => {
-      promiseResolver = res;
-    });
-  }
+  const clearAllCache = () => {
+    cache.clearAll();
+  };
 
-  _clearAllCache() {
-    this._cache.clearAll();
-  }
+  // 自定义扫描数据范围
+  const overscanIndicesGetter = ({ cellCount, scrollDirection, overscanCellsCount, startIndex, stopIndex }) => {
+    // 往回滚动
+    if (scrollDirection === -1) {
+      return {
+        overscanStartIndex: Math.max(0, startIndex - overscanCellsCount),
+        overscanStopIndex: Math.min(cellCount - 1, stopIndex + overscanCellsCount),
+      };
+    }
 
-  render() {
-    return (
-      <div className="page">
-        <InfiniteLoader
-          isRowLoaded={this._isRowLoaded}
-          loadMoreRows={this._loadMoreRows}
-          rowCount={this.state.list.length}
-        >
-          {({ onRowsRendered, registerChild }) => {
-            return (
-              <AutoSizer className="list">
-                {({ height, width }) => (
-                  <List
-                    ref={(ref) => {
-                      this.listRef = ref;
-                      registerChild(ref);
-                    }}
-                    onScroll={this.onScroll}
-                    deferredMeasurementCache={this._cache}
-                    height={height}
-                    overscanRowCount={5}
-                    onRowsRendered={onRowsRendered}
-                    rowCount={this.state.list.length}
-                    rowHeight={this._getRowHeight}
-                    rowRenderer={this.rowRenderer}
-                    width={width}
-                  />
-                )}
-              </AutoSizer>
-            );
-          }}
-        </InfiniteLoader>
-      </div>
-    );
-  }
+    return {
+      overscanStartIndex: Math.max(0, startIndex - overscanCellsCount),
+      overscanStopIndex: Math.min(cellCount - 1, stopIndex),
+    };
+  };
+
+  return (
+    <div className="page">
+      <InfiniteLoader isRowLoaded={isRowLoaded} loadMoreRows={loadMoreRows} rowCount={rowCount}>
+        {({ onRowsRendered, registerChild }) => (
+          <AutoSizer className="list">
+            {({ height, width }) => (
+              <List
+                ref={(ref) => {
+                  listRef = ref;
+                  registerChild(ref);
+                }}
+                onScroll={onScroll}
+                deferredMeasurementCache={cache}
+                height={height}
+                overscanRowCount={20}
+                onRowsRendered={(...props) => {
+                  onRowsRendered(...props);
+                }}
+                rowCount={rowCount}
+                rowHeight={getRowHeight}
+                rowRenderer={rowRenderer}
+                width={width}
+                // overscanIndicesGetter={overscanIndicesGetter}
+              />
+            )}
+          </AutoSizer>
+        )}
+      </InfiniteLoader>
+    </div>
+  );
 }
+
+export default observer(inject('vlist')(forwardRef(Home)));

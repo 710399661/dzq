@@ -89,12 +89,12 @@ class index extends Component {
   handlePayBoxWithTriggerIncident = async () => {
     const { id } = this.props?.user;
     try {
+      Taro.navigateBack({ delta: 1 });
       await this.props.user.updateUserInfo(id);
-      this.props.payBox.visible = true;
-      this.props.payBox.password = null;
       await this.props.payBox.getWalletInfo(id);
       this.props.user.userInfo.canWalletPay = true;
-      Taro.navigateBack({ delta: 1 });
+      this.props.payBox.visible = true;
+      this.props.payBox.password = null;
       this.initState();
     } catch (error) {
       Toast.error({
@@ -193,13 +193,13 @@ class index extends Component {
           <View className={styles.labelValue}>
             <Input
               className={styles.input}
-              miniType="number"
               maxLength={6}
               value={this.props.payBox?.oldPayPwd}
               mode="password"
               placeholder="请输入旧密码"
               onChange={this.handleChangeOldPwd}
               trim
+              type="number"
             />
           </View>
           {this.props.site?.isSmsOpen && (
