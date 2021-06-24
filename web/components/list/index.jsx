@@ -36,6 +36,7 @@ const List = forwardRef(({
   errorText='加载失败',
   platform="",
   showLoadingInCenter = true,
+  screensForBottom = 3,
   site
 }, ref) => {
   const listWrapper = useRef(null);
@@ -65,7 +66,7 @@ const List = forwardRef(({
   //   if (listWrapper.current && showLoadingInCenter && site?.platform === 'h5') {
   //     const { clientHeight } = listWrapper.current;
   //     const { scrollHeight } = listWrapper.current;
-      
+
   //     setIsLoadingInCenter(scrollHeight <= clientHeight)
   //   }
   // }, [listWrapper.current, children])
@@ -107,8 +108,15 @@ const List = forwardRef(({
   };
 
   const onBackTop = () => {
-    listWrapper.current.scrollTop = 0;
-    currentScrollTop.current = 0;
+    if (currentScrollTop.current > 0) {
+      const top = currentScrollTop.current -  currentScrollTop.current / 5;
+      window.requestAnimationFrame(onBackTop)
+      listWrapper.current.scrollTop = top;
+      currentScrollTop.current = top;
+    } else {
+      listWrapper.current.scrollTop = 0;
+      currentScrollTop.current = 0;
+    }
   };
 
   const jumpToScrollTop = (scrollTop) => {
@@ -117,7 +125,6 @@ const List = forwardRef(({
       currentScrollTop.current = scrollTop;
     }
   };
-
   const onTouchMove = throttle(({ isFirst = false }) => {
     if (!listWrapper || !listWrapper.current) {
       onScroll();
@@ -139,7 +146,7 @@ const List = forwardRef(({
     if (!isFirst) {
       allowHandleRefresh = (scrollTop !== 0);
     }
-    if ((scrollHeight - preload <= clientHeight + scrollTop) && !isLoading && allowHandleRefresh) {
+    if (((scrollTop + (clientHeight*screensForBottom)) >= scrollHeight) && !isLoading && allowHandleRefresh) {
       setIsLoading(true);
       if (typeof(onRefresh) === 'function') {
         const promise = onRefresh();
