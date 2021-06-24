@@ -16,11 +16,16 @@ const getConfig = async ({
     }
     let imgHeight = 0
     const images = []
-    const { content = '', contentHeight = 0 } = handleContent(thread)
+    let { content = '', contentHeight = 0 } = handleContent(thread)
     const { title = '', titleHeight = 0} = handleTitle(thread)
     const { labelBlocks = [], labelTexts = []} = handleLabel(thread)
     let imgInfo = []
     let avatar = thread.user.avatar || defaultAvatar
+     // 获取内容的最大行数
+     const maxTextLineNum = handleTextLineNum(thread, titleHeight)
+     if(contentHeight > maxTextLineNum * 52) {
+         contentHeight = maxTextLineNum * 52
+     }
     // 处理匿名情况
     if(thread.isAnonymous) {
         avatar = anonymous
@@ -39,7 +44,7 @@ const getConfig = async ({
                 x: 16,
                 borderRadius: 12
             }
-            if(imgHeight <= 1900) {
+            if(imgHeight <= 1400 - titleHeight - contentHeight) {
                 imgHeight += item.height + 32
                 images.push(image)
             }
@@ -52,8 +57,7 @@ const getConfig = async ({
     if (attachlength > 650) {
         attachlength = 650
     }
-    // 获取内容的最大行数
-    const contentLineNum = handleContentLineNum(imgHeight, titleHeight)
+   
     return {
         width: 710,
         height: 140 + titleHeight + contentHeight + imgHeight + 32 + 138 + 196,
@@ -65,7 +69,7 @@ const getConfig = async ({
                 x: 16,
                 y: 140 + titleHeight + contentHeight + imgHeight + 32 + 48,
                 width: attachlength + 16,
-                height: 50,
+                height: 40,
                 backgroundColor: '#F0F1F3',
                 borderRadius: 10,
             },
@@ -118,7 +122,7 @@ const getConfig = async ({
                 x: 16,
                 y: 140,
                 color: '#0b0b37',
-                width: 678,
+                width: 672,
                 fontSize: 32,
                 lineHeight: 34,
                 fontWeight: 'bold',
@@ -131,10 +135,10 @@ const getConfig = async ({
                 text: content,
                 x: 16,
                 y: 140 + titleHeight,
-                width: 678,
+                width: 672,
                 fontSize: 32,
                 lineHeight: 52,
-                lineNum: contentLineNum,
+                lineNum: maxTextLineNum,
                 textAlign: 'left',
                 zIndex: 10,
                 baseLine: 'top',
@@ -183,11 +187,9 @@ const handleContent = (thread) => {
     // 统计有几个换行
     const n = content.length - content.replace(/[\r\n]/g, '').length;
     // 计算文本高度,计算有多少文字乘以文字宽度最后除以一行的宽度,再乘以一行的高度42
-    const contentHeight = (Math.ceil((getByteLen(content) * 14) / 678) + n) * 52
-
+    const contentHeight = (Math.ceil((getByteLen(content) * 14) / 672) + n) * 52
     return { content, contentHeight }
 }
-
 
 // 处理图片，返回一组图片url和高度的集合
 const handleImage = (thread) => {
@@ -354,10 +356,11 @@ const handleLabel = (thread) => {
         labelTexts: []
     }
 }
-// 处理高度超过1900
-const handleContentLineNum = (imgHeight, titleHeight) => {
-    const contentMaxHeight = 1900 - imgHeight - titleHeight - 506 
-    return contentMaxHeight / 32
+const handleTextLineNum = (thread, titleHeight) =>  {
+    if(thread.content?.indexes[101]) {
+        return 10
+    }
+    return parseInt((1900 - titleHeight - 506) / 59)
 }
 
 const handleOverHeight = () => {
