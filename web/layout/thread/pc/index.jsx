@@ -157,7 +157,7 @@ class ThreadPCPage extends React.Component {
       id,
       page: this.page,
       perPage: this.perPage,
-      sort: this.commentDataSort ? 'createdAt' : '-createdAt',
+      sort: this.commentDataSort ? '-createdAt' : 'createdAt',
     };
 
     const { success, msg } = await this.props.thread.loadCommentList(params);
