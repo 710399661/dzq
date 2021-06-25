@@ -98,8 +98,7 @@ class PartnerInviteH5Page extends React.Component {
 
   logout = () => {
     clearLoginStatus();
-    this.props.user.removeUserInfo();
-    goToLoginPage({ url: '/user/login' });
+    window.location.replace('/user/login');
   }
 
   // 右侧 - 潮流话题 粉丝 版权信息
@@ -236,7 +235,7 @@ class PartnerInviteH5Page extends React.Component {
     // 内容数
     const countThreads = get(webConfig, 'other.countThreads', '');
     // @todo
-    const isShowLogout = false; // platform === 'h5' && user.isLogin() && !(browser.env('weixin') && this.props.site.isOffiaccountOpen); // h5下非微信浏览器访问时，若用户已登陆，展示退出按钮
+    const isShowLogout = platform === 'h5' && user.isLogin() && !(browser.env('weixin') && this.props.site.isOffiaccountOpen); // h5下非微信浏览器访问时，若用户已登陆，展示退出按钮
 
     return (
       <PartnerInviteWrap renderRight={this.renderRight} contentHeader={this.contentHeader}>
