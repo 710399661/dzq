@@ -14,7 +14,6 @@ export default class Simple extends React.Component {
       shareImage: null,
       // TaroCanvasDrawer 组件状态
       canvasStatus: null,
-      
     }
   }
   static getDerivedStateFromProps(props, state) {
@@ -75,15 +74,13 @@ export default class Simple extends React.Component {
     return (
       <View className={styles.painter}>
         <View className={styles.canvanBox}>
-          <View className={styles.cent}>
-            <Image
+        <Image
               className={styles.centImage}
               src={this.state.shareImage}
               mode='widthFix'
               lazy-load
               onClick={this.preView}
             />
-          </View>
           {
             this.state.canvasStatus &&
             (
