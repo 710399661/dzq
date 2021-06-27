@@ -102,6 +102,9 @@ class IndexPCPage extends React.Component {
   // 上拉加载更多
   onPullingUp = () => {
     const { dispatch = () => {} } = this.props;
+
+    if(!this.props.index?.threads?.pageData?.length) return; // 火狐浏览器会记录当前浏览位置。防止刷新页面触发载入第二页数据
+
     return dispatch('moreData');
   };
 
@@ -189,9 +192,9 @@ class IndexPCPage extends React.Component {
   // 右侧 -- 二维码 推荐内容
   renderRight = (data) => (
     <div className={styles.indexRight}>
-      <QcCode />
+      <Recommend />
       <div className={styles.indexRightCon}>
-        <Recommend />
+        <QcCode />
       </div>
       <Copyright />
     </div>
@@ -229,9 +232,9 @@ class IndexPCPage extends React.Component {
         <div className={styles.themeBox}>
           <div className={styles.themeItem}>
             {pageData?.map((item, index) => (
-              <ThreadContent 
+              <ThreadContent
                 key={`${item.threadId}-${new Date().getTime()}-${index}`}
-                className={styles.threadContent} 
+                className={styles.threadContent}
                 data={item}
               />
             ))}
@@ -265,7 +268,7 @@ class IndexPCPage extends React.Component {
             onContentHeightChange={measure}
             onImageReady={measure}
             onVideoReady={measure}
-            key={index}
+            key={`${item.threadId}-${item.updatedAt}`}
             data={item}
             className={styles.listItem}
             recomputeRowHeights={measure}
@@ -373,7 +376,6 @@ class IndexPCPage extends React.Component {
 
     return (
       <BaseLayout
-        screensForBottom={4}
         onSearch={this.onSearch}
         onRefresh={this.onPullingUp}
         noMore={currentPage >= totalPage}

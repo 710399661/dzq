@@ -13,11 +13,12 @@
 
 
 .autoHeight {
-  min-height: 100vh;;
+  min-height: 100vh;
+  ;
   height: auto !important;
 }
 
-.body{
+.body {
   width: 100%;
   min-width: rem(800);
   padding-top: rem($padding-5n);
@@ -30,111 +31,135 @@
   background: $body-bg-color;
   overflow-y: auto;
   border-radius: rem(5);
+
   // scrollbar-width: none; /* Firefox */
   // scrollbar-color: transparent transparent; /* Firefox */
   // ::-webkit-scrollbar {
   //   display: none; /* Chrome Safari */
   // }
   // 不需要限制最大宽度。这个会影响鼠标的滚动区域，所以改成padding
-  &.col-1{
+  &.col-1 {
     .wrapper {
       padding: 0 calc((100vw - 1100px) / 2);
     }
   }
-  &.col-2{
+
+  &.col-2 {
     .wrapper {
       padding: 0 calc((100vw - 1100px) / 2);
     }
   }
-  &.col-3{
+
+  &.col-3 {
     .wrapper {
       padding: 0 calc((100vw - 1420px) / 2);
     }
   }
+
   @include media('xl-pc') {
     padding-top: rem($padding-5n);
-    &.col-1{
+
+    &.col-1 {
       .center {
         width: rem(1100);
       }
     }
-    &.col-2{
+
+    &.col-2 {
       .center {
         width: rem(731);
       }
+
       .right {
         margin-left: rem(10);
         width: rem(300);
       }
     }
-    &.col-3{
+
+    &.col-3 {
       .center {
         width: rem(750);
       }
+
       .left {
         margin-right: rem(20);
         width: rem(300);
       }
+
       .right {
         margin-left: rem(20);
         width: rem(330);
       }
     }
   }
+
   @include media('l-pc') {
     padding-top: rem($padding-5n);
-    &.col-1{
+
+    &.col-1 {
       .center {
         width: 100%;
       }
     }
-    &.col-2{
+
+    &.col-2 {
       .center {
         width: 66%;
       }
+
       .right {
         margin-left: 0.9%;
         width: 30%;
       }
     }
-    &.col-3{
+
+    &.col-3 {
       .center {
         width: 52%;
       }
+
       .left {
         margin-right: 1.4%;
         width: 20%;
       }
+
       .right {
         margin-left: 1.4%;
         width: 22%;
       }
     }
   }
-  @include media('s-pc'){
+
+  @include media('s-pc') {
     padding-top: rem($padding-4n);
-    &.col-1{
+
+    &.col-1 {
       .center {
         width: 100%;
       }
     }
-    &.col-2{
+
+    &.col-2 {
       .center {
         width: 66.5%;
       }
+
       .right {
         margin-left: 1%;
         width: 28%;
       }
     }
-    &.col-3{
+
+    &.col-3 {
       .center {
         width: 44%;
       }
+
       .left {
         margin-right: 1%;
         width: 24%;
       }
+
       .right {
         margin-left: 0.9%;
         width: 27%;
@@ -165,14 +190,16 @@
     // max-width: rem(330);
     flex: -1;
     flex-shrink: 0;
+
     &.home-right {
-      top: rem(-125);
+      top: 0;
     }
-    @include media('xl-pc') {
-      &.home-right {
-        top: rem(-135);
-      }
-    }
+
+    // @include media('xl-pc') {
+    //   &.home-right {
+    //     top: rem(-135);
+    //   }
+    // }
   }
 }
 
@@ -207,23 +234,26 @@
     }
 
     .home {
-      @include heightMedia(660px, 580px) {
+      @include heightMedia(800px, 720px) {
         .right-recommend-item:nth-last-child(-n + 2) {
           display: none;
         }
       }
-      @include heightMedia(580px, 500px) {
+
+      @include heightMedia(720px, 640px) {
         .right-recommend-item:nth-last-child(-n + 3) {
           display: none;
         }
       }
-      @include heightMedia(500px, 420px) {
+
+      @include heightMedia(640px, 560px) {
         .right-recommend-item:nth-last-child(-n + 4) {
           display: none;
         }
       }
+
       // 如果小于默认高度不吸顶
-      @include heightMedia(415px) {
+      @include heightMedia(560px) {
         .baselayout-right {
           position: static;
         }
@@ -236,31 +266,61 @@
     .mycollect,
     .search-result-post,
     .search-result-user {
+      .pop-topic div:nth-child(1),
+      .pop-topic div:nth-child(n+1),
+      .pop-topic div:nth-child(n+2) {
+        display: flex;
+      }
       @include heightMedia(650px, 595px) {
         .pop-topic div:nth-last-child(1) {
           display: none;
         }
+
+        .pop-topic div:nth-last-child(-n + 2) {
+          border-bottom: none;
+        }
       }
+
       @include heightMedia(595px, 545px) {
         .pop-topic div:nth-last-child(-n + 2) {
           display: none;
         }
+
+        .pop-topic div:nth-last-child(-n + 3) {
+          border-bottom: none;
+        }
       }
+
       @include heightMedia(545px, 495px) {
         .pop-topic div:nth-last-child(-n + 3) {
           display: none;
         }
+
+        .pop-topic div:nth-last-child(-n + 4) {
+          border-bottom: none;
+        }
       }
+
       @include heightMedia(495px, 445px) {
         .pop-topic div:nth-last-child(-n + 4) {
           display: none;
         }
+
+        .pop-topic div:nth-last-child(-n + 5) {
+          border-bottom: none;
+        }
       }
+
       @include heightMedia(445px, 395px) {
         .pop-topic div:nth-last-child(-n + 5) {
           display: none;
         }
+
+        .pop-topic div:nth-last-child(-n + 6) {
+          border-bottom: none;
+        }
       }
+
       @include heightMedia(395px) {
         .baselayout-right {
           position: static;
@@ -275,16 +335,19 @@
         }
       }
     }
+
     .mymessage-page {
-      // 这里暂时这样处理。等消息系列页面一起调整
-      min-height: 940px;
       @include heightMedia(940px) {
+        // 这里暂时这样处理。等消息系列页面一起调整
+        min-height: 940px;
         padding-top: 70px;
+
         .baselayout-right {
           position: static;
         }
       }
     }
+
     .mywallet-page {
       @include heightMedia(620px) {
         .baselayout-right {
@@ -292,6 +355,7 @@
         }
       }
     }
+
     .topic-detail-activeuser,
     .search-result-topic {
       @include heightMedia(655px, 600px) {
@@ -299,6 +363,7 @@
           display: none;
         }
       }
+
       @include heightMedia(600px, 545px) {
         .active-users-item:nth-last-child(-n + 2) {
           display: none;
@@ -311,6 +376,7 @@
         }
       }
     }
+
     .topic-detail-page,
     .search-result-topic,
     .search-page {
@@ -320,29 +386,50 @@
         }
       }
     }
+
     .mydraft {
       @include heightMedia(1000px, 945px) {
         .user-center-friends-item:nth-last-child(-n + 2) {
           display: none;
         }
+
+        .user-center-friends-item:nth-child(n + 2),
+        .user-center-friends-item:nth-child(1) {
+          display: block;
+        }
       }
+
       @include heightMedia(945px, 890px) {
         .user-center-friends-item:nth-last-child(-n + 3) {
           display: none;
         }
+
+        .user-center-friends-item:nth-child(n + 2),
+        .user-center-friends-item:nth-child(1) {
+          display: block;
+        }
       }
+
       @include heightMedia(890px) {
         .user-center-friends-mini {
           display: flex !important;
         }
 
         .user-center-friends-item {
-          display: none;
+          display: none !important;
         }
+      }
+      .pop-topic div:nth-child(1),
+      .pop-topic div:nth-child(n+1),
+      .pop-topic div:nth-child(n+2) {
+        display: flex;
       }
       @include heightMedia(830px, 775px) {
         .pop-topic div:nth-last-child(1) {
           display: none;
+        }
+        .pop-topic div:nth-last-child(-n + 2) {
+          border-bottom: none;
         }
       }
 
@@ -350,11 +437,19 @@
         .pop-topic div:nth-last-child(-n + 2) {
           display: none;
         }
+
+        .pop-topic div:nth-last-child(-n + 3) {
+          border-bottom: none;
+        }
       }
 
       @include heightMedia(725px, 670px) {
         .pop-topic div:nth-last-child(-n + 3) {
           display: none;
+        }
+
+        .pop-topic div:nth-last-child(-n + 4) {
+          border-bottom: none;
         }
       }
 
@@ -362,11 +457,19 @@
         .pop-topic div:nth-last-child(-n + 4) {
           display: none;
         }
+
+        .pop-topic div:nth-last-child(-n + 5) {
+          border-bottom: none;
+        }
       }
 
       @include heightMedia(615px, 560px) {
         .pop-topic div:nth-last-child(-n + 5) {
           display: none;
+        }
+
+        .pop-topic div:nth-last-child(-n + 6) {
+          border-bottom: none;
         }
       }
 
