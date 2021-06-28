@@ -19,7 +19,8 @@ const getConfig = async ({
     const images = []
     let { content = '', contentHeight = 0 } = handleContent(thread)
     const { title = '', titleHeight = 0} = handleTitle(thread)
-    const { labelBlocks = [], labelTexts = []} = handleLabel(thread)
+    // const { labelBlocks = [], labelTexts = []} = handleLabel(thread)
+    const tags = handleTags(thread);
     let imgInfo = []
     let avatar = thread.user.avatar || defaultAvatar
     let overMaxHeight = false
@@ -78,7 +79,8 @@ const getConfig = async ({
                 backgroundColor: '#F0F1F3',
                 borderRadius: 10,
             },
-            ...labelBlocks
+            // 标签
+            ...tags
         ],
         images: [
             // 头像
@@ -108,7 +110,7 @@ const getConfig = async ({
             }
         ],
         texts: [
-            ...labelTexts,
+            // ...labelTexts,
             // 介绍
             {
                 text: thread.user.nickname,
@@ -391,6 +393,119 @@ const handleLabel = (thread) => {
         labelTexts: []
     }
 }
+
+const handleTags = (threads) => {
+  const displayTag = threads.displayTag;
+  if(typeof displayTag !== 'object' || !Object.values(displayTag).length) {
+    return configObj;
+  }
+
+  // 增加标签
+  let tagsSize = 0;
+  let tagKeys = [];
+
+  // 以下顺序要跟帖子中的顺序保持一致
+  if(displayTag['isEssence']) {
+    tagKeys.push('isEssence');
+    tagsSize += 1;
+  }
+
+  if(displayTag['isReward']) {
+    tagKeys.push('isReward');
+    tagsSize += 1;
+  }
+
+  if(displayTag['isRedPack']) {
+    tagKeys.push('isRedPack');
+    tagsSize += 1;
+  }
+
+  if(displayTag['isPrice']) {
+    tagKeys.push('isPrice');
+    tagsSize += 1;
+  }
+
+  const totalWidth = 710;
+  const rightPadding = 15;
+  const endPosition = totalWidth - rightPadding;
+  const itemWidthLong = 78;
+  const itemWidthShort = 39;
+  const itemsGap = 12;
+
+  let pos = [
+    endPosition - 4 * (itemWidthLong + itemsGap),
+    endPosition - 3 * (itemWidthLong + itemsGap),
+    endPosition - 2 * (itemWidthLong + itemsGap),
+    endPosition - 1 * (itemWidthLong + itemsGap)]; // 从左到右标签的起始位置
+  if(tagsSize > 2) {
+    pos = [
+      endPosition - 4 * (itemWidthShort + itemsGap),
+      endPosition - 3 * (itemWidthShort + itemsGap),
+      endPosition - 2 * (itemWidthShort + itemsGap),
+      endPosition - 1 * (itemWidthShort + itemsGap)]; // 只有一个字的情况
+  }
+
+  let tags = [];
+  for(let i = 0; i < tagsSize; i++) {
+    const blockWidth = tagsSize > 2 ? 40 : 80;
+    const tagBlock = { // 帖子标签的边框
+      x: 580,
+      y: 32,
+      width: blockWidth,
+      height: 40,
+      backgroundColor: "",
+      opacity: 0.6,
+      borderRadius: 16,
+      zIndex: 10,
+      text: {
+        text: '',
+        color: '#ff0000',
+        width: 100,
+        height: 36,
+        lineHeight: 24,
+        fontSize: 20,
+        lineNum: 1,
+        baseLine: 'middle',
+        textAlign: 'center',
+        zIndex: 11,
+      },
+    };
+
+    if(tagKeys[i] === "isEssence") {
+      tagBlock.backgroundColor = 'rgba(246, 101, 36, 0.4)';
+      tagBlock.borderColor = "#f66524";
+      tagBlock.text.color = "#f66524";
+      tagBlock.text.text = tagsSize > 2 ? '精' : '精华';
+    }
+
+    if(tagKeys[i] === "isReward") {
+      tagBlock.backgroundColor = 'rgba(255, 195, 0, 0.4)';
+      tagBlock.borderColor = "#ffc300";
+      tagBlock.text.color = "#ffc300";
+      tagBlock.text.text = tagsSize > 2 ? '悬' : '悬赏';
+    }
+
+    if(tagKeys[i] === "isRedPack") {
+      tagBlock.backgroundColor = 'rgba(224, 36, 51, 0.4)';
+      tagBlock.borderColor = "#e02433";
+      tagBlock.text.color = "#e02433";
+      tagBlock.text.text = tagsSize > 2 ? '红' : '红包';
+    }
+
+    if(tagKeys[i] === "isPrice") {
+      tagBlock.backgroundColor = 'rgba(58, 193, 95, 0.4)';
+      tagBlock.borderColor = "#3ac15f";
+      tagBlock.text.color = "#3ac15f";
+      tagBlock.text.text = tagsSize > 2 ? '付' : '付费';
+    }
+
+    const idx = i + (4 - tagsSize >= 0 ? 4 - tagsSize : 0)
+    tagBlock.x = pos[idx < 4 ? idx : 3]; // 默认总共四个标签
+    tags.push(tagBlock);
+  }
+  return tags;
+}
+
 const handleTextLineNum = (thread, titleHeight) =>  {
     try {
         if(thread.content?.indexes[101]) {
