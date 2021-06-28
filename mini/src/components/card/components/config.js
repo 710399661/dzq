@@ -5,6 +5,7 @@ export const getConfig = ({
   codeUrl,
   username,
   group,
+  displayTag = {},
   threadUser,
   imgUrl,
   heightdefill,
@@ -14,8 +15,9 @@ export const getConfig = ({
   } else {
     contentHeight = -contentHeight
   }
-  return {
-    width: 700,
+  const totalWidth = 700;
+  const configObj = {
+    width: totalWidth,
     height: 1082 + contentHeight,
     backgroundColor: '#fff',
     debug: false,
@@ -133,4 +135,96 @@ export const getConfig = ({
       }
     ],
   }
+
+  if(typeof displayTag !== 'object' || !Object.values(displayTag).length) {
+    return configObj;
+  }
+
+  // 增加标签
+  let tagsSize = 0;
+  let tagKeys = [];
+
+  if(displayTag['isEssence']) {
+    tagKeys.push('isEssence');
+    tagsSize += 1;
+  }
+
+  if(displayTag['isReward']) {
+    tagKeys.push('isReward');
+    tagsSize += 1;
+  }
+
+  if(displayTag['isRedPack']) {
+    tagKeys.push('isRedPack');
+    tagsSize += 1;
+  }
+
+  if(displayTag['isPrice']) {
+    tagKeys.push('isPrice');
+    tagsSize += 1;
+  }
+
+  let pos = [310, 400, 490, 580]; // 从左到右标签的起始位置
+  if(tagsSize > 2) {
+    pos = [470, 520, 570, 620];
+  }
+
+  for(let i = 0; i < tagsSize; i++) {
+    const blkWidth = tagsSize > 2 ? 40 : 80;
+    const tagBlock = { // 帖子标签的边框
+      x: 580,
+      y: 32,
+      width: blkWidth,
+      height: 40,
+      backgroundColor: "",
+      opacity: 0.6,
+      borderRadius: 16,
+      zIndex: 10,
+      text: {
+        text: '',
+        color: '#ff0000',
+        width: 100,
+        height: 36,
+        lineHeight: 24,
+        fontSize: 20,
+        lineNum: 1,
+        baseLine: 'middle',
+        textAlign: 'center',
+        zIndex: 11,
+      },
+    };
+
+    if(tagKeys[i] === "isEssence") {
+      tagBlock.backgroundColor = 'rgba(246, 101, 36, 0.4)';
+      tagBlock.borderColor = "#f66524";
+      tagBlock.text.color = "#f66524";
+      tagBlock.text.text = tagsSize > 2 ? '精' : '精华';
+    }
+
+    if(tagKeys[i] === "isReward") {
+      tagBlock.backgroundColor = 'rgba(255, 195, 0, 0.4)';
+      tagBlock.borderColor = "#ffc300";
+      tagBlock.text.color = "#ffc300";
+      tagBlock.text.text = tagsSize > 2 ? '悬' : '悬赏';
+    }
+
+    if(tagKeys[i] === "isRedPack") {
+      tagBlock.backgroundColor = 'rgba(224, 36, 51, 0.4)';
+      tagBlock.borderColor = "#e02433";
+      tagBlock.text.color = "#e02433";
+      tagBlock.text.text = tagsSize > 2 ? '红' : '红包';
+    }
+
+    if(tagKeys[i] === "isPrice") {
+      tagBlock.backgroundColor = 'rgba(58, 193, 95, 0.4)';
+      tagBlock.borderColor = "#3ac15f";
+      tagBlock.text.color = "#3ac15f";
+      tagBlock.text.text = tagsSize > 2 ? '付' : '付费';
+    }
+
+    tagBlock.x = pos[i + (4 - tagsSize)]; // 默认总共四个标签
+    configObj.blocks.push(tagBlock);
+  }
+
+  return configObj;
 }
