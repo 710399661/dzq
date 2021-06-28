@@ -102,6 +102,7 @@ const Index = ({
     username: userInfo.username,
     threadUser: thread.user.nickname,
     group: thread.categoryName,
+    displayTag: thread.displayTag,
     title,
     imgUrl: url,
     imgtop,
