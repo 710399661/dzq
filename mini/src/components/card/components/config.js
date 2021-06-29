@@ -259,8 +259,8 @@ const handleImage = (thread) => {
                     const num = img.height * ((posterWidth - posterPadding * 2) / img.width);
                     res({ height: num, url: item.url })
                 },
-                fail() {
-
+                fail(error) {
+                  console.error(`error`, error)
                 }
             });
         })
