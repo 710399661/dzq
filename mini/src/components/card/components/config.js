@@ -8,6 +8,14 @@ import anonymous from '../../../public/dzq-img/anonymous.png'
 import priceShare from '../../../public/dzq-img/admin-logo-pc.png'
 import lookMore from '../../../public/dzq-img/look-more.png'
 
+const posterWidth = 710;
+const posterPadding = 16;
+const nameAndTagsY = 32;
+const descriptionY = 76;
+const avatarWidth = 76;
+const positionIconWidth = 20;
+const eyeIconWidth = 28;
+
 const getConfig = async ({
     thread,
     miniCode
@@ -19,7 +27,6 @@ const getConfig = async ({
     const images = []
     let { content = '', contentHeight = 0 } = handleContent(thread)
     const { title = '', titleHeight = 0} = handleTitle(thread)
-    // const { labelBlocks = [], labelTexts = []} = handleLabel(thread)
     const tags = handleTags(thread);
     let imgInfo = []
     let avatar = thread.user.avatar || defaultAvatar
@@ -38,13 +45,15 @@ const getConfig = async ({
         imgInfo = await handleImage(thread)
     }
     if (imgInfo) {
-        imgInfo.forEach((item) => {
+        for(let i = 0; i < imgInfo.length; i++) {
+            const item = imgInfo[i];
+            if(item.url.match(/.gif|.webp/ig)) continue;
             const image = {
                 url: item.url,
-                width: 678,
+                width: posterWidth - posterPadding * 2,
                 height: item.height,
                 y: 140 + titleHeight + contentHeight + imgHeight + 32,
-                x: 16,
+                x: posterPadding,
                 borderRadius: 12
             }
             if(imgHeight + item.height <= 3300 - titleHeight - contentHeight) {
@@ -53,7 +62,7 @@ const getConfig = async ({
             } else {
                 overMaxHeight = true
             }
-        })
+        }
     }
     const {descImages, descTexts} = handledesc(thread)
     // 处理分组内容宽度
@@ -65,14 +74,14 @@ const getConfig = async ({
     // 显示查看更多
     const { overHeightImage, overHeightText, overHeight } = handleOverHeight(overMaxHeight, titleHeight, contentHeight, imgHeight) 
     return {
-        width: 710,
+        width: posterWidth,
         height: 140 + titleHeight + contentHeight + imgHeight + 90 + 192 + 20 + 48 + 48 + 74,
         backgroundColor: '#fff',
         debug: false,
         blocks: [
             // 分组
             {
-                x: 16,
+                x: posterPadding,
                 y: 140 + titleHeight + contentHeight + imgHeight + overHeight + 48,
                 width: attachlength + 16 + 6,
                 height: 50,
@@ -86,9 +95,9 @@ const getConfig = async ({
             // 头像
             {
                 url: avatar,
-                x: 16,
-                y: 32,
-                width: 76,
+                x: posterPadding,
+                y: nameAndTagsY,
+                width: avatarWidth,
                 height: 76,
                 borderRadius: 76,
                 borderColor: '#000',
@@ -129,7 +138,7 @@ const getConfig = async ({
             // 标题
             {
                 text: title,
-                x: 16,
+                x: posterPadding,
                 y: 140,
                 color: '#0b0b37',
                 width: 672,
@@ -143,7 +152,7 @@ const getConfig = async ({
             // 内容 
             {
                 text: content,
-                x: 16,
+                x: posterPadding,
                 y: 140 + titleHeight,
                 width: 672,
                 fontSize: 32,
@@ -238,18 +247,23 @@ const handleImage = (thread) => {
         imgArray = thread.content?.indexes[101]?.body
     }
     const promiseArray = []
-    imgArray.forEach(item => {
+    for(let i = 0; i < imgArray.length; i++) {
+        const item = imgArray[i];
+        if(item.url.match(/.gif|.webp|.png/ig)) continue;
         const promise = new Promise((res) => {
             Taro.getImageInfo({
                 src: item.url,
                 success(img) {
-                    const num = img.height * (678 / img.width);
+                    const num = img.height * ((posterWidth - posterPadding * 2) / img.width);
                     res({ height: num, url: item.url })
                 },
+                fail() {
+
+                }
             });
         })
         promiseArray.push(promise)
-    });
+    }
     return Promise.all(promiseArray)
 }
 // 处理头像的高度 
@@ -274,38 +288,38 @@ const handleTitle = (thread) => {
 // 处理头像旁边的描述
 const handledesc = (thread) => {
     // 处理位置宽度
-    let positionLength = getByteLen(thread.position?.address) * 12
+    let positionLength = getByteLen(thread.position?.location) * 12
     if (positionLength !== 0) {
-        positionLength = positionLength + 60
+        positionLength = positionLength + 46
     }
     if (positionLength > 200) {
-        positionLength = 260
+        positionLength = 200
     }
     // 处理发布时间宽度
     let diffTimeLength = getByteLen(thread.diffTime) * 12
     if (diffTimeLength > 120) {
-        diffTimeLength = 120
+        diffTimeLength = 120;
     }
     const descTexts = [
-        // 几分钟前
+        // 时间，比如：40分钟前
         {
-            text: thread.diffTime,
+            text: thread.diffTime.substr(0, 10),
             color: '#8590A6',
             x: 108,
-            y: 76,
-            width: 100,
+            y: descriptionY,
+            width: diffTimeLength,
             lineHeight: 34,
             fontSize: 24,
             textAlign: 'left',
             zIndex: 20,
             baseLine: 'top'
         },
-        // viewCount
+        // 观看数量
         {
             text: `${thread.viewCount}`,
             color: '#8590A6',
-            x: 108 + diffTimeLength + positionLength + 52,
-            y: 76,
+            x: avatarWidth + diffTimeLength + positionLength + positionIconWidth + eyeIconWidth + 58,
+            y: descriptionY,
             width: 100,
             lineHeight: 34,
             fontSize: 24,
@@ -318,22 +332,22 @@ const handledesc = (thread) => {
         // eye
         {
             url: eyeImg,
-            x: 108 + diffTimeLength + positionLength + 16,
-            y: 82.3,
+            x: avatarWidth + diffTimeLength + positionLength + positionIconWidth + 52,
+            y: descriptionY,
             height: 19.3,
-            width: 28,
+            width: eyeIconWidth,
             zIndex: 10,
         },
     ]
-    if (thread.position.address) {
+    if (thread.position.location) {
         descTexts.push(
             // 位置
             {
-                text: thread.position.address,
+                text: thread.position.location,
                 color: '#8590A6',
-                x: 108 + diffTimeLength + 52,
+                x: avatarWidth + diffTimeLength + positionIconWidth + 46,
                 y: 76,
-                width: 160,
+                width: positionLength,
                 lineHeight: 34,
                 fontSize: 24,
                 textAlign: 'left',
@@ -345,10 +359,10 @@ const handledesc = (thread) => {
             // position
             {
                 url: position,
-                x: 108 + diffTimeLength + 20,
-                y: 78,
+                x: avatarWidth + diffTimeLength + 40,
+                y: descriptionY - 4,
                 height: 26,
-                width: 20,
+                width: positionIconWidth,
                 zIndex: 10,
             },
         )
@@ -359,41 +373,6 @@ const handledesc = (thread) => {
     }
 }
 // 处理标签
-const handleLabel = (thread) => {
-    if(thread.displayTag.isEssence) {
-        return {
-            labelBlocks: [
-                {
-                    x: 614,
-                    y: 16,
-                    width: 80,
-                    height: 42,
-                    borderRadius: 10,
-                    borderColor: '#F66524',
-                    borderWidth: 2
-                }
-            ],
-            labelTexts: [
-                {   
-                    text: '精华',
-                    color: '#F66524',
-                    lineHeight: 30,
-                    fontSize: 24,
-                    x: 630,
-                    y: 26,
-                    textAlign: 'left',
-                    zIndex: 10,
-                    baseLine: 'top'
-                }
-            ] 
-        }
-    }
-    return {
-        labelBlocks: [],
-        labelTexts: []
-    }
-}
-
 const handleTags = (threads) => {
   const displayTag = threads.displayTag;
   if(typeof displayTag !== 'object' || !Object.values(displayTag).length) {
@@ -425,9 +404,8 @@ const handleTags = (threads) => {
     tagsSize += 1;
   }
 
-  const totalWidth = 710;
-  const rightPadding = 15;
-  const endPosition = totalWidth - rightPadding;
+  const rightPadding = posterPadding;
+  const endPosition = posterWidth - rightPadding;
   const itemWidthLong = 78;
   const itemWidthShort = 39;
   const itemsGap = 12;
@@ -450,7 +428,7 @@ const handleTags = (threads) => {
     const blockWidth = tagsSize > 2 ? 40 : 80;
     const tagBlock = { // 帖子标签的边框
       x: 580,
-      y: 32,
+      y: nameAndTagsY - 8,
       width: blockWidth,
       height: 40,
       backgroundColor: "",
