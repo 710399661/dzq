@@ -53,7 +53,7 @@ const getConfig = async ({
                 url: item.url,
                 width: posterWidth - posterPadding * 2,
                 height: item.height,
-                y: 140 + titleHeight + contentHeight + imgHeight + 32,
+                y: 80 + titleHeight + contentHeight + imgHeight + 32,
                 x: posterPadding,
                 borderRadius: 12
             }
