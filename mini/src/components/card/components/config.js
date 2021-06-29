@@ -1,6 +1,7 @@
 import htmlparser2 from 'htmlparser2'
 import { getByteLen } from '../utils'
 import Taro from '@tarojs/taro'
+import replaceStringInRegex from '@common/utils/replace-string-in-regex';
 import eyeImg from '../../../public/dzq-img/eye.png'
 import position from '../../../public/dzq-img/position.png'
 import defaultAvatar from '../../../public/dzq-img/default-avatar.png'
@@ -228,7 +229,8 @@ const handleContent = (thread) => {
     if(thread.displayTag.isPrice) {
         thread.content.text = ''
     }
-    parse.parseComplete(thread.content.text)
+    let contentText = replaceStringInRegex(thread.content.text, "code", '');
+    parse.parseComplete(contentText)
     content = content.join('')
     // 统计有几个换行
     const n = content.length - content.replace(/[\r\n]/g, '').length;
@@ -249,7 +251,7 @@ const handleImage = (thread) => {
     const promiseArray = []
     for(let i = 0; i < imgArray.length; i++) {
         const item = imgArray[i];
-        if(item.url.match(/.gif|.webp|.png/ig)) continue;
+        if(item.url.match(/.gif|.webp/ig)) continue;
         const promise = new Promise((res) => {
             Taro.getImageInfo({
                 src: item.url,
