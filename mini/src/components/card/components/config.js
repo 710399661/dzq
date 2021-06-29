@@ -11,11 +11,14 @@ import lookMore from '../../../public/dzq-img/look-more.png'
 
 const posterWidth = 710;
 const posterPadding = 16;
+const contentWidth = posterWidth - posterPadding * 2;
 const nameAndTagsY = 32;
 const descriptionY = 76;
 const avatarWidth = 76;
 const positionIconWidth = 20;
 const eyeIconWidth = 28;
+const titleHeight = 140;
+const baseLineHeight = 52;
 
 const getConfig = async ({
     thread,
@@ -27,16 +30,18 @@ const getConfig = async ({
     let imgHeight = 0
     const images = []
     let { content = '', contentHeight = 0 } = handleContent(thread)
-    const { title = '', titleHeight = 0} = handleTitle(thread)
+    const { title = '', avatarHeight = 0} = handleTitle(thread)
     const tags = handleTags(thread);
     let imgInfo = []
     let avatar = thread.user.avatar || defaultAvatar
     let overMaxHeight = false
      // 获取内容的最大行数
-     const maxTextLineNum = handleTextLineNum(thread, titleHeight)
-     if(contentHeight > maxTextLineNum * 52) {
-         contentHeight = maxTextLineNum * 52
+     const maxTextLineNum = handleTextLineNum(thread, avatarHeight);
+     if(contentHeight > maxTextLineNum * baseLineHeight) {
+         contentHeight = maxTextLineNum * baseLineHeight;
      }
+     contentHeight -= baseLineHeight; // TODO: 计算精度有待提高
+     contentHeight = contentHeight >= 0 ? contentHeight : 0;
     // 处理匿名情况
     if(thread.isAnonymous) {
         avatar = anonymous
@@ -51,13 +56,13 @@ const getConfig = async ({
             if(item.url.match(/.gif|.webp/ig)) continue;
             const image = {
                 url: item.url,
-                width: posterWidth - posterPadding * 2,
+                width: contentWidth,
                 height: item.height,
-                y: 80 + titleHeight + contentHeight + imgHeight + 32,
+                y: 140 + avatarHeight + contentHeight + imgHeight + 32,
                 x: posterPadding,
                 borderRadius: 12
             }
-            if(imgHeight + item.height <= 3300 - titleHeight - contentHeight) {
+            if(imgHeight + item.height <= 3300 - avatarHeight - contentHeight) {
                 imgHeight += item.height + 32
                 images.push(image)
             } else {
@@ -73,17 +78,17 @@ const getConfig = async ({
         attachlength = 650
     }
     // 显示查看更多
-    const { overHeightImage, overHeightText, overHeight } = handleOverHeight(overMaxHeight, titleHeight, contentHeight, imgHeight) 
+    const { overHeightImage, overHeightText, overHeight } = handleOverHeight(overMaxHeight, avatarHeight, contentHeight, imgHeight) 
     return {
         width: posterWidth,
-        height: 140 + titleHeight + contentHeight + imgHeight + 90 + 192 + 20 + 48 + 48 + 74,
+        height: titleHeight + avatarHeight + contentHeight + imgHeight + 50 + 192 + 20 + 48 + 48 + 74,
         backgroundColor: '#fff',
         debug: false,
         blocks: [
             // 分组
             {
                 x: posterPadding,
-                y: 140 + titleHeight + contentHeight + imgHeight + overHeight + 48,
+                y: titleHeight + avatarHeight + contentHeight + imgHeight + overHeight + 48,
                 width: attachlength + 16 + 6,
                 height: 50,
                 backgroundColor: '#F0F1F3',
@@ -113,7 +118,7 @@ const getConfig = async ({
             {
                 url: miniCode,
                 x: 260,
-                y: 140 + titleHeight + contentHeight + imgHeight + overHeight + 48 + 90,
+                y: titleHeight + avatarHeight + contentHeight + imgHeight + overHeight + 48 + 50,
                 height: 192,
                 width: 192,
                 zIndex: 10
@@ -140,9 +145,9 @@ const getConfig = async ({
             {
                 text: title,
                 x: posterPadding,
-                y: 140,
+                y: titleHeight,
                 color: '#0b0b37',
-                width: 672,
+                width: contentWidth,
                 fontSize: 32,
                 lineHeight: 44,
                 fontWeight: 'bold',
@@ -154,10 +159,10 @@ const getConfig = async ({
             {
                 text: content,
                 x: posterPadding,
-                y: 140 + titleHeight,
-                width: 672,
+                y: titleHeight + avatarHeight,
+                width: contentWidth,
                 fontSize: 32,
-                lineHeight: 52,
+                lineHeight: baseLineHeight,
                 lineNum: maxTextLineNum,
                 textAlign: 'left',
                 zIndex: 10,
@@ -169,7 +174,7 @@ const getConfig = async ({
                 text: attachmentsType,
                 color: '#4F5A70',
                 x: 24,
-                y: 140 + titleHeight + contentHeight + imgHeight + overHeight + 56,
+                y: titleHeight + avatarHeight + contentHeight + imgHeight + overHeight + 62,
                 width: 650,
                 fontSize: 24,
                 lineHeight: 44,
@@ -183,9 +188,9 @@ const getConfig = async ({
                 text: '长按识别小程序码查看详情',
                 color: '#0B0B37',
                 x: 202,
-                y: 140 + titleHeight + contentHeight + imgHeight + 48 + 90 + 192 + 20,
+                y: titleHeight + avatarHeight + contentHeight + imgHeight + 48 + 50 + 192 + 20,
                 fontSize: 28,
-                lineHeight: 52,
+                lineHeight: baseLineHeight,
                 zIndex: 20,
                 lineNum: 1,
                 textAlign: 'left',
@@ -196,8 +201,8 @@ const getConfig = async ({
                 text: '来自Discuz！Q',
                 color: '#8590A6',
                 x: 278,
-                y: 140 + titleHeight + contentHeight + imgHeight + 48 + 90 + 192 + 20 + 48,
-                lineHeight: 52,
+                y: titleHeight + avatarHeight + contentHeight + imgHeight + 48 + 50 + 192 + 20 + 48,
+                lineHeight: baseLineHeight,
                 fontSize: 24,
                 zIndex: 20,
                 lineNum: 1,
@@ -234,8 +239,8 @@ const handleContent = (thread) => {
     content = content.join('')
     // 统计有几个换行
     const n = content.length - content.replace(/[\r\n]/g, '').length;
-    // 计算文本高度,计算有多少文字乘以文字宽度最后除以一行的宽度,再乘以一行的高度42
-    const contentHeight = (Math.ceil((getByteLen(content) * 14) / 672) + n) * 52
+    // 计算文本高度,计算有多少文字乘以文字宽度最后除以一行的宽度,再乘以一行的高度52
+    const contentHeight = (Math.ceil((getByteLen(content) * 14) / contentWidth) + n) * baseLineHeight;
     return { content, contentHeight }
 }
 
@@ -273,18 +278,18 @@ const handleTitle = (thread) => {
     if(thread.displayTag.isPrice) {
         return {
             title: '',
-            titleHeight: 76
+            avatarHeight: 76
         }
     }
     if(thread.title) {
         return {
             title: thread.title,
-            titleHeight: 76
+            avatarHeight: 76
         }
     }
     return {
         title: '',
-        titleHeight: 0,
+        avatarHeight: 0,
     }
 }
 // 处理头像旁边的描述
@@ -486,19 +491,19 @@ const handleTags = (threads) => {
   return tags;
 }
 
-const handleTextLineNum = (thread, titleHeight) =>  {
+const handleTextLineNum = (thread, avatarHeight) =>  {
     try {
         if(thread.content?.indexes[101]) {
             return 10
         }
-        return parseInt((1900 - titleHeight - 506) / 59)
+        return parseInt((1900 - avatarHeight - 506) / 59)
     }
     catch {
-        return parseInt((1900 - titleHeight - 506) / 59)
+        return parseInt((1900 - avatarHeight - 506) / 59)
     }
 }
 
-const handleOverHeight = (overMaxHeight, imgHeight, contentHeight, titleHeight) => {
+const handleOverHeight = (overMaxHeight, imgHeight, contentHeight, avatarHeight) => {
     if(overMaxHeight) {
         return {
             overHeightText: [
@@ -506,7 +511,7 @@ const handleOverHeight = (overMaxHeight, imgHeight, contentHeight, titleHeight) 
                     text: '扫码查看全部内容',
                     color: '#2469F6',
                     x: 226,
-                    y: 140 + titleHeight + contentHeight + imgHeight + 48,
+                    y: titleHeight + avatarHeight + contentHeight + imgHeight + 48,
                     fontSize: 28,
                     lineHeight: 46,
                     textAlign: 'left',
@@ -520,7 +525,7 @@ const handleOverHeight = (overMaxHeight, imgHeight, contentHeight, titleHeight) 
                     height: 12,
                     width: 20,
                     x: 466,
-                    y: 140 + titleHeight + contentHeight + imgHeight + 62,
+                    y: titleHeight + avatarHeight + contentHeight + imgHeight + 62,
                     zIndex: 10,
                 }
             ],
