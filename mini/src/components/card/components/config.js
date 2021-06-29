@@ -9,9 +9,10 @@ import anonymous from '../../../public/dzq-img/anonymous.png'
 import priceShare from '../../../public/dzq-img/admin-logo-pc.png'
 import lookMore from '../../../public/dzq-img/look-more.png'
 
-const posterWidth = 710;
+const posterFrameWidth = 8;
+const posterWidth = 710 - posterFrameWidth * 2;
 const posterPadding = 16;
-const contentWidth = posterWidth - posterPadding * 2;
+const contentWidth = posterWidth - posterPadding * 2 - posterFrameWidth * 2;
 const nameAndTagsY = 32;
 const descriptionY = 76;
 const avatarWidth = 76;
@@ -19,6 +20,7 @@ const positionIconWidth = 20;
 const eyeIconWidth = 28;
 const titleHeight = 140;
 const baseLineHeight = 52;
+const maxContentHeight = 1900;
 
 const getConfig = async ({
     thread,
@@ -40,7 +42,8 @@ const getConfig = async ({
      if(contentHeight > maxTextLineNum * baseLineHeight) {
          contentHeight = maxTextLineNum * baseLineHeight;
      }
-     contentHeight -= baseLineHeight; // TODO: 计算精度有待提高
+     if(contentHeight > maxContentHeight) overMaxHeight = true;
+     if(contentHeight <= baseLineHeight * 2) contentHeight -= baseLineHeight; // TODO: 计算精度有待提高
      contentHeight = contentHeight >= 0 ? contentHeight : 0;
     // 处理匿名情况
     if(thread.isAnonymous) {
@@ -81,7 +84,7 @@ const getConfig = async ({
     const { overHeightImage, overHeightText, overHeight } = handleOverHeight(overMaxHeight, avatarHeight, contentHeight, imgHeight) 
     return {
         width: posterWidth,
-        height: titleHeight + avatarHeight + contentHeight + imgHeight + 50 + 192 + 20 + 48 + 48 + 74,
+        height: titleHeight + avatarHeight + contentHeight + imgHeight + 50 + 192 + 52 + 48 + 48 + 74,
         backgroundColor: '#fff',
         debug: false,
         blocks: [
@@ -118,7 +121,7 @@ const getConfig = async ({
             {
                 url: miniCode,
                 x: 260,
-                y: titleHeight + avatarHeight + contentHeight + imgHeight + overHeight + 48 + 50,
+                y: titleHeight + avatarHeight + contentHeight + imgHeight + overHeight + 48 + 50 + baseLineHeight,
                 height: 192,
                 width: 192,
                 zIndex: 10
@@ -130,7 +133,7 @@ const getConfig = async ({
             {
                 text: thread.user.nickname,
                 color: '#0B0B37',
-                x: 108,
+                x: 112,
                 y: 32,
                 width: 600,
                 lineHeight: 40,
@@ -173,8 +176,8 @@ const getConfig = async ({
             {
                 text: attachmentsType,
                 color: '#4F5A70',
-                x: 24,
-                y: titleHeight + avatarHeight + contentHeight + imgHeight + overHeight + 62,
+                x: 25,
+                y: titleHeight + avatarHeight + contentHeight + imgHeight + overHeight + 59,
                 width: 650,
                 fontSize: 24,
                 lineHeight: 44,
@@ -187,8 +190,8 @@ const getConfig = async ({
             {
                 text: '长按识别小程序码查看详情',
                 color: '#0B0B37',
-                x: 202,
-                y: titleHeight + avatarHeight + contentHeight + imgHeight + 48 + 50 + 192 + 20,
+                x: 188,
+                y: titleHeight + avatarHeight + contentHeight + imgHeight + 48 + 50 + 192 + 40 + baseLineHeight,
                 fontSize: 28,
                 lineHeight: baseLineHeight,
                 zIndex: 20,
@@ -200,8 +203,8 @@ const getConfig = async ({
             {
                 text: '来自Discuz！Q',
                 color: '#8590A6',
-                x: 278,
-                y: titleHeight + avatarHeight + contentHeight + imgHeight + 48 + 50 + 192 + 20 + 48,
+                x: 276,
+                y: titleHeight + avatarHeight + contentHeight + imgHeight + 48 + 50 + 192 + 40 + 48 + baseLineHeight,
                 lineHeight: baseLineHeight,
                 fontSize: 24,
                 zIndex: 20,
@@ -312,7 +315,7 @@ const handledesc = (thread) => {
         {
             text: thread.diffTime.substr(0, 10),
             color: '#8590A6',
-            x: 108,
+            x: 112,
             y: descriptionY,
             width: diffTimeLength,
             lineHeight: 34,
@@ -325,7 +328,7 @@ const handledesc = (thread) => {
         {
             text: `${thread.viewCount}`,
             color: '#8590A6',
-            x: avatarWidth + diffTimeLength + positionLength + positionIconWidth + eyeIconWidth + 58,
+            x: avatarWidth + diffTimeLength + positionLength + positionIconWidth + eyeIconWidth + 76,
             y: descriptionY,
             width: 100,
             lineHeight: 34,
@@ -339,9 +342,9 @@ const handledesc = (thread) => {
         // eye
         {
             url: eyeImg,
-            x: avatarWidth + diffTimeLength + positionLength + positionIconWidth + 52,
-            y: descriptionY,
-            height: 19.3,
+            x: avatarWidth + diffTimeLength + positionLength + positionIconWidth + 70,
+            y: descriptionY + 6,
+            height: 20,
             width: eyeIconWidth,
             zIndex: 10,
         },
@@ -352,8 +355,8 @@ const handledesc = (thread) => {
             {
                 text: thread.position.location,
                 color: '#8590A6',
-                x: avatarWidth + diffTimeLength + positionIconWidth + 46,
-                y: 76,
+                x: avatarWidth + diffTimeLength + positionIconWidth + 52,
+                y: descriptionY,
                 width: positionLength,
                 lineHeight: 34,
                 fontSize: 24,
@@ -366,8 +369,8 @@ const handledesc = (thread) => {
             // position
             {
                 url: position,
-                x: avatarWidth + diffTimeLength + 40,
-                y: descriptionY - 4,
+                x: avatarWidth + diffTimeLength + 48,
+                y: descriptionY,
                 height: 26,
                 width: positionIconWidth,
                 zIndex: 10,
@@ -412,7 +415,7 @@ const handleTags = (threads) => {
   }
 
   const rightPadding = posterPadding;
-  const endPosition = posterWidth - rightPadding;
+  const endPosition = posterWidth - rightPadding - posterFrameWidth;
   const itemWidthLong = 78;
   const itemWidthShort = 39;
   const itemsGap = 12;
@@ -496,10 +499,10 @@ const handleTextLineNum = (thread, avatarHeight) =>  {
         if(thread.content?.indexes[101]) {
             return 10
         }
-        return parseInt((1900 - avatarHeight - 506) / 59)
+        return parseInt((maxContentHeight - avatarHeight - 506) / 59)
     }
     catch {
-        return parseInt((1900 - avatarHeight - 506) / 59)
+        return parseInt((maxContentHeight - avatarHeight - 506) / 59)
     }
 }
 
@@ -511,7 +514,7 @@ const handleOverHeight = (overMaxHeight, imgHeight, contentHeight, avatarHeight)
                     text: '扫码查看全部内容',
                     color: '#2469F6',
                     x: 226,
-                    y: titleHeight + avatarHeight + contentHeight + imgHeight + 48,
+                    y: titleHeight + avatarHeight + maxContentHeight + imgHeight + 48,
                     fontSize: 28,
                     lineHeight: 46,
                     textAlign: 'left',
@@ -525,7 +528,7 @@ const handleOverHeight = (overMaxHeight, imgHeight, contentHeight, avatarHeight)
                     height: 12,
                     width: 20,
                     x: 466,
-                    y: titleHeight + avatarHeight + contentHeight + imgHeight + 62,
+                    y: titleHeight + avatarHeight + maxContentHeight + imgHeight + 62,
                     zIndex: 10,
                 }
             ],
