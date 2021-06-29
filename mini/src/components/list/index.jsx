@@ -109,7 +109,7 @@ const List = forwardRef(({
   return (
     <ScrollView
       scrollY
-      className={`${styles.container} ${className} ${showLoadingInCenter ? styles.wrapperH5Center : ''}`}
+      className={`${styles.container} ${className} ${showLoadingInCenter && !noMore ? styles.wrapperH5Center : ''}`}
       style={{ height }}
       onScrollToLower={hasOnScrollToLower ? onTouchMove : null}
       lowerThreshold={preload}
