@@ -58,7 +58,7 @@ const getConfig = async ({
                 url: item.url,
                 width: contentWidth,
                 height: item.height,
-                y: 140 + avatarHeight + contentHeight + imgHeight + 32,
+                y: (thread.displayTag.isPrice ? 80 : titleHeight) + avatarHeight + contentHeight + imgHeight + 32,
                 x: posterPadding,
                 borderRadius: 12
             }
