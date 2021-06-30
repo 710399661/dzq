@@ -13,6 +13,7 @@ const posterPadding = 16;
 const contentWidth = posterWidth - posterPadding * 2 - posterFrameWidth * 2;
 const baseLineHeight = 52;
 const maxContentHeight = 1900;
+const imagesGap = 32;
 
 export const getContentConfig = async ({ thread, baseHeight }) => {
   const userInfoHeight = baseHeight;
@@ -52,11 +53,11 @@ export const getContentConfig = async ({ thread, baseHeight }) => {
         url: item.url,
         width: contentWidth,
         height: item.height,
-        y: (thread.displayTag.isPrice ? 80 : userInfoHeight) + titleHeight + contentHeight + renderedImgHeight + 32,
+        y: (thread.displayTag.isPrice ? 80 : userInfoHeight) + titleHeight + contentHeight + renderedImgHeight + imagesGap,
         x: posterPadding,
         borderRadius: 12,
       };
-      renderedImgHeight += item.height + 32;
+      renderedImgHeight += item.height + imagesGap;
       images.push(image);
     }
   }
@@ -204,10 +205,16 @@ const handleImage = (thread, contentHeight, titleHeight, userInfoHeight) => {
   }
   const promiseArray = [];
   const availableImageSpace = maxContentHeight - contentHeight - titleHeight - userInfoHeight;
-  let sumOfImagesHeight = 0;
+
+  let sumOfFilesHeight = 0; // 根据帖子中的图片高度计算渲染多少个图，用于减少访问数量
+  let sumOfImagesHeight = 0; // 根据原图高度和宽度的比例计算的新高度，用于判断是否显示图片
   for (let i = 0; i < imgArray.length; i++) {
     const item = imgArray[i];
     if (item.url.match(/.gif|.webp/gi)) continue;
+
+    sumOfFilesHeight += (item?.fileHeight || 0) + imagesGap;
+    if (sumOfFilesHeight > availableImageSpace) continue; // 超过最大长度的图片不需要处理
+
     const promise = new Promise((res) => {
       Taro.getImageInfo({
         src: item.url,
@@ -267,6 +274,7 @@ const handleOverHeight = (userInfoHeight, imagesHeight, contentTextHeight, title
   const { originalImageHeight, renderedImgHeight } = imagesHeight;
   if (userInfoHeight + originalImageHeight + originalTextHeight + titleHeight > maxContentHeight) {
     return {
+      // 扫码查看全部内容
       overHeightImage: [
         {
             url: lookMore,
