@@ -5,7 +5,7 @@ import styles from './index.module.scss';
 import BaseLayout from '@components/base-layout';
 import ThreadContent from '@components/thread';
 import Copyright from '@components/copyright';
-import PopTopic from '@components/pop-topic';
+import PopTopic from '@components/search/pop-topic';
 import UserCenterFansPc from '@components/user-center/fans-pc';
 import SidebarPanel from '@components/sidebar-panel';
 

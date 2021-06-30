@@ -6,7 +6,8 @@ import ThreadContent from '@components/thread';
 import layout from './index.module.scss';
 import NoData from '@components/no-data';
 import SectionTitle from '@components/section-title';
-import PopularContents from '../../../../search/h5/components/popular-contents';
+// import styles from "../../../../search/h5/components/popular-contents/index.module.scss";
+// import PopularContents from '../../../../search/h5/components/popular-contents';
 
 @inject('site')
 @inject('index')
@@ -57,7 +58,16 @@ class PartnerInviteHot extends React.Component {
           <SectionTitle isShowMore={false} icon={{ type: 3, name: 'HotOutlined' }} title="热门内容预览" onShowMore={this.redirectToSearchResultPost} />
           {
             !isLoading && threadsPageData?.length
-              ? <PopularContents data={threadsPageData} unifyOnClick={unifyOnClick} />
+              ? <div className={layout.list}>
+                  {
+                    threadsPageData.map((item, index) => (
+                        <div key={index}>
+                          <ThreadContent showBottomStyle={false} className={layout.bottom} data={item} key={index} />
+                          <div className={layout.hr}></div>
+                        </div>
+                    ))
+                  }
+                </div>
               : <></>
           }
           {

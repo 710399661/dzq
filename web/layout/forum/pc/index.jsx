@@ -6,7 +6,7 @@ import '@discuzq/design/dist/styles/index.scss';
 import layout from './index.module.scss';
 import BaseLayout from '@components/user-center-base-laout-pc';
 import Copyright from '@components/copyright';
-import TrendingTopic from '@layout/search/pc/components/trending-topics';
+// import TrendingTopic from '@layout/search/pc/components/trending-topics';
 import SidebarPanel from '@components/sidebar-panel';
 import Time from '@discuzq/sdk/dist/time';
 import { numberFormat } from '@common/utils/number-format';

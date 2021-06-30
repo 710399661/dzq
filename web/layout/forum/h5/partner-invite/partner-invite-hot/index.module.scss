@@ -4,7 +4,17 @@
   background-color: $white;
   padding: rem($padding-4n);
   padding-top: 0;
-
+  .list {
+    width: 100%;
+    .bottom {
+      padding: 0;
+    }
+    .hr {
+      height: rem(10);
+      background-color: $text-bg-color2;
+      margin: 0 rem(-16);
+    }
+  }
   &.popularContents{
     padding-bottom: 0;
   }

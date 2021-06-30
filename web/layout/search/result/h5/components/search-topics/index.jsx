@@ -1,6 +1,7 @@
 import React from 'react';
 
-import TopicItem from '@components/topic-item';
+// import TopicItem from '@components/topic-item';
+import TopicItem from '@components/search/topic-item';
 
 import styles from './index.module.scss';
 

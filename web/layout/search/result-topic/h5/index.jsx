@@ -3,7 +3,8 @@ import { inject, observer } from 'mobx-react';
 import { withRouter } from 'next/router';
 import SearchInput from '@components/search-input';
 import BaseLayout from '@components/base-layout';
-import TopicItem from '@components/topic-item'
+// import TopicItem from '@components/topic-item'
+import TopicItem from '@components/search/topic-item';
 import styles from './index.module.scss';
 
 @inject('search')

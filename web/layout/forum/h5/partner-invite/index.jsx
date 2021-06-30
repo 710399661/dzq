@@ -6,7 +6,7 @@ import HomeHeader from '@components/home-header';
 import List from '@components/list';
 import { Button, Toast, Avatar, Spin, Icon } from '@discuzq/design';
 import { get } from '@common/utils/get';
-import PopularContents from '../../../search/h5/components/popular-contents';
+// import PopularContents from '../../../search/h5/components/popular-contents';
 import SiteInfo from './site-info';
 import { readUser } from '@server';
 import PayBox from '@components/payBox';

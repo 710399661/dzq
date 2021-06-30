@@ -1,12 +1,14 @@
 import React from 'react';
 import { inject, observer } from 'mobx-react';
 import BaseLayout from '@components/base-layout';
-import TrendingTopicMore from '../../../search/pc/components/trending-topic-more';
-import ActiveUsers from '@components/active-users'
+// import TrendingTopicMore from '../../../search/pc/components/trending-topic-more';
+// import ActiveUsers from '@components/active-users';
+import ActiveUsers from '@components/search/active-users';
 import { withRouter } from 'next/router';
 import Copyright from '@components/copyright';
 import SidebarPanel from '@components/sidebar-panel';
-import TopicItem from '@components/topic-item'
+// import TopicItem from '@components/topic-item'
+import TopicItem from '@components/search/topic-item'
 import styles from './index.module.scss';
 
 

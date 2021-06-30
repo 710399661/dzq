@@ -1,7 +1,7 @@
 import React from 'react';
 import { inject, observer } from 'mobx-react';
 import BaseLayout from '@components/base-layout';
-import Tideway from '@components/pop-topic';
+import Tideway from '@components/search/pop-topic';
 import ThreadCenterView from '@components/thread/ThreadCenterView';
 import NoData from '@components/no-data';
 import Copyright from '@components/copyright';

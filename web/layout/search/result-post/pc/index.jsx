@@ -5,7 +5,7 @@ import SidebarPanel from '@components/sidebar-panel';
 import ThreadContent from '@components/thread';
 import { withRouter } from 'next/router';
 import styles from './index.module.scss';
-import PopTopic from '@components/pop-topic';
+import PopTopic from '@components/search/pop-topic';
 import Copyright from '@components/copyright';
 
 @inject('site')

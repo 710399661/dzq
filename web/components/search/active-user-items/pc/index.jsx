@@ -16,17 +16,20 @@ const ActiveUsers = ({ direction = 'right', data, onItemClick }) => {
 
   return (
     <div className={styles.list}>
-      {data?.map((item, index) => (
-        <div key={index} className={styles.item} onClick={() => click(item)}>
-          <div className={styles.avatar}>
-            <Avatar direction={direction} image={item.avatar} name={item.nickname} isShowUserInfo userId={item.userId} />
-          </div>
-          <div className={styles.content}>
-            <div className={styles.name}>{item.nickname || ''}</div>
-            <div className={styles.groupName}>{item.groupName || ''}</div>
-          </div>
-        </div>
-      ))}
+      {data?.map((item, index) => {
+        if (index < 6) return (
+            <div key={index} className={`${styles.item} active-users-item`} onClick={() => click(item)}>
+              <div className={styles.avatar}>
+                <Avatar direction={direction} image={item.avatar} name={item.nickname} isShowUserInfo userId={item.userId} />
+              </div>
+              <div className={styles.content}>
+                <div className={styles.name}>{item.nickname || ''}</div>
+                <div className={styles.groupName}>{item.groupName || ''}</div>
+              </div>
+            </div>
+        );
+        return null;
+      })}
     </div>
   );
 };

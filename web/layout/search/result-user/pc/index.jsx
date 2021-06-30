@@ -2,10 +2,11 @@ import React from 'react';
 import { inject, observer } from 'mobx-react';
 import { withRouter } from 'next/router';
 import BaseLayout from '@components/base-layout';
-import ActiveUsersMore from '../../../search/pc/components/active-users-more';
+// import ActiveUsersMore from '../../../search/pc/components/active-users-more';
+import ActiveUsersMore from '@components/search/active-user-more-items';
 import Copyright from '@components/copyright';
 import SidebarPanel from '@components/sidebar-panel';
-import PopTopic from '@components/pop-topic';
+import PopTopic from '@components/search/pop-topic';
 
 @inject('site')
 @inject('user')

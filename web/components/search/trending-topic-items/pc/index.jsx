@@ -7,14 +7,14 @@ import styles from './index.module.scss';
  * @prop {string[]} data 话题数据
  * @prop {function} onItemClick 话题点击事件
  */
-const TrendingTopics = ({ data, onItemClick }) => {
+const TrendingTopics = ({ data, onItemClick, className = '' }) => {
 
   const click = (data) => {
     typeof onItemClick === 'function' && onItemClick(data);
   };
 
   return (
-    <div className={styles.list}>
+    <div className={`${styles.list} ${className}`}>
     {data?.map((item, index, arr) => (
       <div key={index} className={`${styles.item} ${arr.length - index < 3 ? styles.footerItem : ''}`} onClick={() => click(item)}>
         <span className={`${styles.index} ${styles[`itemIndex${index + 1}`]}`}>{index + 1}</span>

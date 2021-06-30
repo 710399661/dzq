@@ -3,8 +3,9 @@ import { inject, observer } from 'mobx-react';
 import { withRouter } from 'next/router';
 import BaseLayout from '@components/base-layout';
 import SearchInput from '@components/search-input';
-import TopicHeader from './components/topic-header'
-import TopicItem from '@components/topic-item'
+import TopicHeader from './components/topic-header';
+// import TopicItem from '@components/topic-item'
+import TopicItem from '@components/search/topic-item';
 import styles from './index.module.scss';
 
 
@@ -54,7 +55,7 @@ class TopicH5Page extends React.Component {
         <div className={styles.wrapper}>
           {
             pageData?.map((item, index) => (
-              <TopicItem data={item} key={index} onClick={() => this.redirectTopicDetails(item.topicId)}/>  
+              <TopicItem data={item} key={index} onClick={() => this.redirectTopicDetails(item.topicId)}/>
             ))
           }
         </div>

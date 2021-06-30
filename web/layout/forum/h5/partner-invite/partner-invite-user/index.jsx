@@ -5,8 +5,10 @@ import SectionTitle from '@components/section-title';
 import NoData from '@components/no-data';
 import { simpleRequest } from '@common/utils/simple-request';
 import { Spin, Toast } from '@discuzq/design';
-import ActiveUsers from '../../../../search/h5/components/active-users';
-import ActiveUsersMore from '../../../../search/pc/components/active-users-more';
+// import ActiveUsers from '../../../../search/h5/components/active-users';
+import ActiveUsers from '@components/search/active-user-items';
+// import ActiveUsersMore from '../../../../search/pc/components/active-users-more';
+import ActiveUsersMore from '@components/search/active-user-more-items';
 import layout from './index.module.scss';
 
 @inject('site')

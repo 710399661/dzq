@@ -5,7 +5,7 @@ import styles from './index.module.scss';
 import SectionTitle from '@components/section-title';
 import BaseLayout from '@components/base-layout';
 import List from '@components/list';
-import Users from '@layout/search/h5/components/active-users';
+// import Users from '@layout/search/h5/components/active-users';
 import Copyright from '@components/copyright';
 import ShieldList from './components/shield-list';
 import UserCenterFansPc from '@components/user-center/fans-pc';
