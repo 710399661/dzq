@@ -14,7 +14,7 @@ const contentWidth = posterWidth - posterPadding * 2 - posterFrameWidth * 2;
 const baseLineHeight = 52;
 const maxContentHeight = 1900;
 
-const getContentConfig = async (thread, baseHeight, info) => {
+export const getContentConfig = async ({ thread, baseHeight }) => {
   const userInfoHeight = baseHeight;
   let imgHeight = 0;
   const images = [];
@@ -292,5 +292,3 @@ const handleOverHeight = (userInfoHeight, imgHeight, contentHeight, titleHeight)
     overHeight: 0,
   };
 };
-
-export default getContentConfig;

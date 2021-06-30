@@ -1,9 +1,10 @@
-import htmlparser2 from 'htmlparser2'
-import { getByteLen } from '../utils'
-import Taro from '@tarojs/taro'
 
-import getHeaderConfig from './header'
-import getFooterConfig from './footer'
+import { getHeaderConfig } from './header'
+import { getFooterConfig } from './footer'
+import { getContentConfig } from './content'
+
+const posterFrameWidth = 8;
+const posterWidth = 710 - posterFrameWidth * 2;
 
 const getConfig = async ({
     thread,
@@ -13,24 +14,42 @@ const getConfig = async ({
         return
     }
 
-    const { height: headerHeight, config: headerConfig } = getHeaderConfig(baseHeight, info)
-    const { height: footerHeight, config: footerConfig } = getFooterConfig(baseHeight, info)
+    const { height: headerHeight, config: headerConfig } = getHeaderConfig({ thread })
+    const { height: contentHeight, config: contentConfig } = await getContentConfig({ baseHeight: headerHeight, thread })
+    const { height: footerHeight, config: footerConfig } = getFooterConfig({ baseHeight: contentHeight, thread })
 
-
-    return {
+    const baseConfig = {
         width: posterWidth,
-        height: headerHeight + footerHeight,
+        height: headerHeight + contentHeight + footerHeight,
         backgroundColor: '#fff',
         debug: false,
-        blocks: [
-           
-        ],
-        images: [
-            // 图片
-            ...headerConfig.images
-        ],
-        texts: [
-            
-        ],
+        blocks: [],
+        images: [],
+        texts: [],
     }
+debugger
+    const config = mergeObj(baseConfig, headerConfig, contentConfig, footerConfig)
+
+    return config
 }
+
+const mergeObj = () => {
+    var numArgs = arguments.length; 
+    if (!numArgs) {
+        return {}
+    }
+    debugger
+    const base = arguments[0]
+    arguments.forEach((item, index) => {
+        if (index !== 0) {
+            const values = Object.values(item)
+            values.forEach(value => {
+                base[value] = [...base[value], ...item[value]]
+            })
+        }
+    })
+
+    return base
+}
+
+export default getConfig

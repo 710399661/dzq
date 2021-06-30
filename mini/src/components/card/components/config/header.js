@@ -1,15 +1,47 @@
+import { getByteLen } from '../../utils'
+import eyeImg from '../../../../public/dzq-img/eye.png'
+import position from '../../../../public/dzq-img/position.png'
+import defaultAvatar from '../../../../public/dzq-img/default-avatar.png'
+import anonymous from '../../../../public/dzq-img/anonymous.png'
 
+const posterFrameWidth = 8;
+const posterWidth = 710 - posterFrameWidth * 2;
 const descriptionY = 76;
 const positionIconWidth = 20;
 const eyeIconWidth = 28;
 const nameAndTagsY = 32;
+// 容器边距
+const posterPadding = 16;
+// 头像宽度
 const avatarWidth = 76;
 
-const headerConfig = (info) => {
+const userInfoHeight = 140;
 
+
+export const getHeaderConfig = ({ thread }) => {
+    const blocks = handleTags(thread)
+    const avatarImage = handleAvatarImage(thread)
+    const {descTexts, descImages} = handleDesc(thread)
+
+    return {
+        height: userInfoHeight,
+        config: {
+            texts: descTexts,
+            blocks,
+            images: [avatarImage, ...descImages],
+        }
+    }
 }
 
-const handleImage = (avatar) => {
+// 处理头像
+const handleAvatarImage = (thread) => {
+    let avatar = thread.user.avatar || defaultAvatar
+
+    // 处理匿名情况
+    if(thread.isAnonymous) {
+        avatar = anonymous
+    }
+
     return {
         url: avatar,
         x: posterPadding,
@@ -21,8 +53,9 @@ const handleImage = (avatar) => {
         zIndex: 10,
     }
 }
+
 // 处理头像旁边的描述
-const handledesc = (thread) => {
+const handleDesc = (thread) => {
     // 处理位置宽度
     let positionLength = getByteLen(thread.position?.location) * 12
     if (positionLength !== 0) {
@@ -108,6 +141,7 @@ const handledesc = (thread) => {
         descImages
     }
 }
+
 // 处理标签
 const handleTags = (threads) => {
   const displayTag = threads.displayTag;

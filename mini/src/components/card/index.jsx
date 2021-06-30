@@ -3,7 +3,7 @@ import { View, Button } from '@tarojs/components'
 import styles from './index.module.scss'
 import Card from './components/card';
 import { saveToAlbum } from './utils'
-import getConfig from './components/config';
+import getConfig from './components/config/index';
 
 const Index = ({
   thread,
