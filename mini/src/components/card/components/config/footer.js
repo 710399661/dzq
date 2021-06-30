@@ -34,5 +34,21 @@ const handleDes = () => {
         lineNum: 1,
         textAlign: 'left',
         baseLine: 'top',
-    },
+    }
+}
+
+// 站点描述
+const siteDes = () => {
+    return {
+        text: '来自Discuz！Q',
+        color: '#8590A6',
+        x: 276,
+        y: userInfoHeight + titleHeight + contentHeight + imgHeight + baseLineHeight + overHeight + 48 + 50 + 192 + 40 + 48,
+        lineHeight: baseLineHeight,
+        fontSize: 24,
+        zIndex: 20,
+        lineNum: 1,
+        textAlign: 'left',
+        baseLine: 'top',
+    }
 }

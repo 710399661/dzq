@@ -13,11 +13,6 @@ const posterFrameWidth = 8;
 const posterWidth = 710 - posterFrameWidth * 2;
 const posterPadding = 16;
 const contentWidth = posterWidth - posterPadding * 2 - posterFrameWidth * 2;
-const descriptionY = 76;
-const positionIconWidth = 20;
-const eyeIconWidth = 28;
-const nameAndTagsY = 32;
-const avatarWidth = 76;
 const userInfoHeight = 140;
 const baseLineHeight = 52;
 const maxContentHeight = 1900;
@@ -49,7 +44,7 @@ const getConfig = async ({
     }
     // 处理图片，返回一组图片url集合
     if (thread.displayTag.isPrice || thread.content?.indexes[101]?.body) {
-        imgInfo = await handleImage(thread)
+        imgInfo = await handleImage(thread, contentHeight, titleHeight)
     }
     if (imgInfo) {
         for(let i = 0; i < imgInfo.length; i++) {
@@ -63,10 +58,8 @@ const getConfig = async ({
                 x: posterPadding,
                 borderRadius: 12
             }
-            // if(imgHeight + item.height <= 3300 - titleHeight - contentHeight) {
-                imgHeight += item.height + 32
-                images.push(image)
-            // }
+            imgHeight += item.height + 32
+            images.push(image)
         }
     }
     const {descImages, descTexts} = handledesc(thread)
@@ -78,9 +71,9 @@ const getConfig = async ({
     }
     // 显示查看更多
     const { overHeightImage, overHeightText, overHeight } = handleOverHeight(userInfoHeight, imgHeight, contentHeight, titleHeight) 
-    return {
+    const returnObj = {
         width: posterWidth,
-        height: userInfoHeight + titleHeight + contentHeight + imgHeight + 50 + 192 + 52 + 48 + 48 + 74,
+        height: userInfoHeight + titleHeight + contentHeight + imgHeight + overHeight + 50 + 192 + 52 + 48 + 48 + 74,
         backgroundColor: '#fff',
         debug: false,
         blocks: [
@@ -104,7 +97,6 @@ const getConfig = async ({
             ...overHeightImage,
         ],
         texts: [
-            // ...labelTexts,
             // 介绍
             {
                 text: thread.user.nickname,
@@ -161,55 +153,12 @@ const getConfig = async ({
                 lineNum: 1,
                 textAlign: 'left',
                 baseLine: 'top',
-            },
-            // 站点描述
-            {
-                text: '来自Discuz！Q',
-                color: '#8590A6',
-                x: 276,
-                y: userInfoHeight + titleHeight + contentHeight + imgHeight + 48 + 50 + 192 + 40 + 48 + baseLineHeight,
-                lineHeight: baseLineHeight,
-                fontSize: 24,
-                zIndex: 20,
-                lineNum: 1,
-                textAlign: 'left',
-                baseLine: 'top',
-            }
+            },  
         ],
     }
+    return returnObj;
 }
 
-// 处理帖子title的高度 
-const handleTitle = (thread) => {
-    if(thread.displayTag.isPrice) {
-        return {
-            title: '',
-            titleHeight: 76
-        }
-    }
-    if(thread.title) {
-        return {
-            title: thread.title,
-            titleHeight: 76
-        }
-    }
-    return {
-        title: '',
-        titleHeight: 0,
-    }
-}
-
-const handleTextLineNum = (thread, titleHeight) =>  {
-    try {
-        if(thread.content?.indexes[101]) {
-            return 10
-        }
-        return parseInt((maxContentHeight - titleHeight - 506) / 59)
-    }
-    catch {
-        return parseInt((maxContentHeight - titleHeight - 506) / 59)
-    }
-}
 
 // 处理文字
 const handleContent = (thread) => {
@@ -242,7 +191,7 @@ const handleContent = (thread) => {
 }
 
 // 处理图片，返回一组图片url和高度的集合
-const handleImage = (thread) => {
+const handleImage = (thread, contentHeight, titleHeight) => {
     let imgArray = []
     // 处理匿名时的图片
     if(thread.displayTag.isPrice) {
@@ -251,6 +200,7 @@ const handleImage = (thread) => {
         imgArray = thread.content?.indexes[101]?.body
     }
     const promiseArray = [];
+    const availableImageSpace = maxContentHeight - contentHeight - titleHeight - userInfoHeight;
     let sumOfImagesHeight = 0;
     for(let i = 0; i < imgArray.length; i++) {
         const item = imgArray[i];
@@ -268,13 +218,32 @@ const handleImage = (thread) => {
                     }
                 },
                 fail(error) {
-                  console.error(`error`, error)
+                  console.error(error)
                 }
             });
         })
         promiseArray.push(promise)
     }
     return Promise.all(promiseArray)
+}
+// 处理内容title的高度 
+const handleTitle = (thread) => {
+    if(thread.displayTag.isPrice) {
+        return {
+            title: '',
+            titleHeight: 76
+        }
+    }
+    if(thread.title) {
+        return {
+            title: thread.title,
+            titleHeight: 76
+        }
+    }
+    return {
+        title: '',
+        titleHeight: 0,
+    }
 }
 
 const handleTextLineNum = (thread, titleHeight) =>  {
