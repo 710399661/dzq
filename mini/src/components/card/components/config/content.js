@@ -7,13 +7,14 @@ import anonymous from '../../../../public/dzq-img/anonymous.png';
 import priceShare from '../../../../public/dzq-img/admin-logo-pc.png';
 import lookMore from '../../../../public/dzq-img/look-more.png';
 
-import { posterFrameWidth, posterWidth, baseLineHeight, maxContentHeight, imagesGap, posterPadding, contentWidth, baseX, minGap } from './constants';
+import { posterFrameWidth, posterWidth, baseLineHeight, maxContentHeight, imagesGap, posterPadding, contentWidth, baseX, minGap, padding32 } from './constants';
 
 export const getContentConfig = async ({ thread, baseHeight }) => {
   const userInfoHeight = baseHeight;
   let renderedImgHeight = 0;
   const images = [];
   let { content = '', contentHeight = 0 } = handleContent(thread);
+
   let contentTextHeight = { originalTextHeight: contentHeight };
 
   const { title = '', titleHeight = 0 } = handleTitle(thread);
@@ -25,7 +26,7 @@ export const getContentConfig = async ({ thread, baseHeight }) => {
   if (contentHeight > maxTextLineNum * baseLineHeight) {
     contentHeight = maxTextLineNum * baseLineHeight;
   }
-  if (contentHeight <= baseLineHeight * 2) contentHeight -= baseLineHeight; // TODO: 计算精度有待提高
+  if (contentHeight <= baseLineHeight * 2 && content === '') contentHeight -= baseLineHeight; // TODO: 计算精度有待提高
   contentHeight = contentHeight >= 0 ? contentHeight : 0;
 
   // 匿名情况
@@ -37,6 +38,7 @@ export const getContentConfig = async ({ thread, baseHeight }) => {
   if (thread.displayTag.isPrice || thread.content?.indexes[101]?.body) {
     imgInfo = await handleImage(thread, contentHeight, titleHeight, userInfoHeight);
   }
+
   let originalImageHeight = 0;
   if (imgInfo) {
     for (let i = 0; i < imgInfo.length; i++) {
@@ -238,9 +240,9 @@ const handleTitle = (thread) => {
 
 const handleTextLineNum = (thread, titleHeight) => {
   try {
-    if (thread.content?.indexes[101]) {
-      return 10;
-    }
+    // if (thread.content?.indexes[101]) {
+    //     return 10;
+    // }
     return parseInt((maxContentHeight - titleHeight - 506) / 59);
   } catch {
     return parseInt((maxContentHeight - titleHeight - 506) / 59);

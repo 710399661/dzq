@@ -7,6 +7,9 @@ export const posterWidth = 710 - posterFrameWidth * 2;
 // 帖子边距
 export const posterPadding = 16;
 
+// 元素间的间距
+export const padding32 = 32;
+
 // 内容宽度
 export const contentWidth = posterWidth - posterPadding * 2 - posterFrameWidth * 2;
 

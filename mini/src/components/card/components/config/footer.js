@@ -9,7 +9,7 @@ export const getFooterConfig = ({ baseHeight, miniCode }) => {
     const siteDesc = handleSiteDes(baseHeight)
 
     return {
-        height: baseLineHeight + 48 + 50 + miniCodeWidth + miniCodeRight + 48,
+        height: baseLineHeight + 48 + 50 + miniCodeWidth + 20,
         config: {
             texts: [desc, siteDesc],
             images: [image],
