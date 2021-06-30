@@ -3,20 +3,7 @@ import eyeImg from '../../../../public/dzq-img/eye.png'
 import position from '../../../../public/dzq-img/position.png'
 import defaultAvatar from '../../../../public/dzq-img/default-avatar.png'
 import anonymous from '../../../../public/dzq-img/anonymous.png'
-
-const posterFrameWidth = 8;
-const posterWidth = 710 - posterFrameWidth * 2;
-const descriptionY = 76;
-const positionIconWidth = 20;
-const eyeIconWidth = 28;
-const nameAndTagsY = 32;
-// 容器边距
-const posterPadding = 16;
-// 头像宽度
-const avatarWidth = 76;
-
-const userInfoHeight = 140;
-
+import { posterFrameWidth, posterWidth, descriptionY, positionIconWidth, eyeIconWidth, nameAndTagsY, posterPadding, avatarWidth, userInfoHeight } from './constants';
 
 export const getHeaderConfig = ({ thread }) => {
     const blocks = handleTags(thread)

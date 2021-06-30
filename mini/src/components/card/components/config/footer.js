@@ -1,20 +1,9 @@
-const posterFrameWidth = 8;
-const posterWidth = 710 - posterFrameWidth * 2;
-const posterPadding = 16;
-const contentWidth = posterWidth - posterPadding * 2 - posterFrameWidth * 2;
-const descriptionY = 76;
-const positionIconWidth = 20;
-const eyeIconWidth = 28;
-const nameAndTagsY = 32;
-const avatarWidth = 76;
-const userInfoHeight = 140;
-const baseLineHeight = 52;
-const maxContentHeight = 1900;
+import { baseLineHeight } from './constants';
 
 const miniCodeWidth = 192
 const miniCodeRight = 40
 
-export const getFooterConfig = ({ baseHeight, thread, miniCode }) => {
+export const getFooterConfig = ({ baseHeight, miniCode }) => {
     const image = handleMiniCode(miniCode, baseHeight)
     const desc = handleDesc(baseHeight)
     const siteDesc = handleSiteDes(baseHeight)
