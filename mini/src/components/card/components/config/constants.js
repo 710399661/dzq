@@ -37,3 +37,13 @@ export const eyeIconWidth = 28;
 
 // 帖子头部高度
 export const userInfoHeight = 140;
+
+// 元素之间最小间距
+export const minGap = 4;
+
+// 上下图片之间间距
+export const imagesGap = 32;
+
+// 时间和昵称开始
+export const descriptionStartsX = baseX + avatarWidth + minGap * 3;
+
