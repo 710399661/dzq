@@ -15,7 +15,7 @@ const miniCodeWidth = 192
 const miniCodeRight = 40
 
 export const getFooterConfig = ({ baseHeight, thread, miniCode }) => {
-    const image = handleMiniCode(miniCode)
+    const image = handleMiniCode(miniCode, baseHeight)
     const desc = handleDesc(baseHeight)
     const siteDesc = handleSiteDes(baseHeight)
 

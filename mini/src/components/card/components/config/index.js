@@ -16,7 +16,7 @@ const getConfig = async ({
 
     const { height: headerHeight, config: headerConfig } = getHeaderConfig({ thread })
     const { height: contentHeight, config: contentConfig } = await getContentConfig({ baseHeight: headerHeight, thread })
-    const { height: footerHeight, config: footerConfig } = getFooterConfig({ baseHeight: contentHeight, thread })
+    const { height: footerHeight, config: footerConfig } = getFooterConfig({ baseHeight: contentHeight, thread,  miniCode})
 
     const baseConfig = {
         width: posterWidth,
@@ -27,24 +27,24 @@ const getConfig = async ({
         images: [],
         texts: [],
     }
-debugger
-    const config = mergeObj(baseConfig, headerConfig, contentConfig, footerConfig)
+
+    const config = mergeObj([baseConfig, headerConfig, contentConfig, footerConfig])
 
     return config
 }
 
-const mergeObj = () => {
-    var numArgs = arguments.length; 
+const mergeObj = (arr) => {
+    var numArgs = arr.length; 
     if (!numArgs) {
         return {}
     }
-    debugger
-    const base = arguments[0]
-    arguments.forEach((item, index) => {
+
+    const base = arr[0]
+    arr.forEach((item, index) => {
         if (index !== 0) {
-            const values = Object.values(item)
-            values.forEach(value => {
-                base[value] = [...base[value], ...item[value]]
+            const keys = Object.keys(item)
+            keys.forEach(key => {
+                base[key] = [...base[key], ...item[key]]
             })
         }
     })
