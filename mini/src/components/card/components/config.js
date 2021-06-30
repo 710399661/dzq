@@ -49,7 +49,7 @@ const getConfig = async ({
     }
     // 处理图片，返回一组图片url集合
     if (thread.displayTag.isPrice || thread.content?.indexes[101]?.body) {
-        imgInfo = await handleImage(thread)
+        imgInfo = await handleImage(thread, contentHeight, titleHeight)
     }
     if (imgInfo) {
         for(let i = 0; i < imgInfo.length; i++) {
@@ -63,10 +63,8 @@ const getConfig = async ({
                 x: posterPadding,
                 borderRadius: 12
             }
-            // if(imgHeight + item.height <= 3300 - titleHeight - contentHeight) {
-                imgHeight += item.height + 32
-                images.push(image)
-            // }
+            imgHeight += item.height + 32
+            images.push(image)
         }
     }
     const {descImages, descTexts} = handledesc(thread)
@@ -78,9 +76,9 @@ const getConfig = async ({
     }
     // 显示查看更多
     const { overHeightImage, overHeightText, overHeight } = handleOverHeight(userInfoHeight, imgHeight, contentHeight, titleHeight) 
-    return {
+    const returnObj = {
         width: posterWidth,
-        height: userInfoHeight + titleHeight + contentHeight + imgHeight + 50 + 192 + 52 + 48 + 48 + 74,
+        height: userInfoHeight + titleHeight + contentHeight + imgHeight + overHeight + 50 + 192 + 52 + 48 + 48 + 74,
         backgroundColor: '#fff',
         debug: false,
         blocks: [
@@ -124,7 +122,6 @@ const getConfig = async ({
             }
         ],
         texts: [
-            // ...labelTexts,
             // 介绍
             {
                 text: thread.user.nickname,
@@ -187,7 +184,7 @@ const getConfig = async ({
                 text: '长按识别小程序码查看详情',
                 color: '#0B0B37',
                 x: 188,
-                y: userInfoHeight + titleHeight + contentHeight + imgHeight + 48 + 50 + 192 + 40 + baseLineHeight,
+                y: userInfoHeight + titleHeight + contentHeight + imgHeight + baseLineHeight + overHeight + 48 + 50 + 192 + 40,
                 fontSize: 28,
                 lineHeight: baseLineHeight,
                 zIndex: 20,
@@ -200,7 +197,7 @@ const getConfig = async ({
                 text: '来自Discuz！Q',
                 color: '#8590A6',
                 x: 276,
-                y: userInfoHeight + titleHeight + contentHeight + imgHeight + 48 + 50 + 192 + 40 + 48 + baseLineHeight,
+                y: userInfoHeight + titleHeight + contentHeight + imgHeight + baseLineHeight + overHeight + 48 + 50 + 192 + 40 + 48,
                 lineHeight: baseLineHeight,
                 fontSize: 24,
                 zIndex: 20,
@@ -210,6 +207,7 @@ const getConfig = async ({
             }
         ],
     }
+    return returnObj;
 }
 
 
@@ -244,7 +242,7 @@ const handleContent = (thread) => {
 }
 
 // 处理图片，返回一组图片url和高度的集合
-const handleImage = (thread) => {
+const handleImage = (thread, contentHeight, titleHeight) => {
     let imgArray = []
     // 处理匿名时的图片
     if(thread.displayTag.isPrice) {
@@ -253,6 +251,7 @@ const handleImage = (thread) => {
         imgArray = thread.content?.indexes[101]?.body
     }
     const promiseArray = [];
+    const availableImageSpace = maxContentHeight - contentHeight - titleHeight - userInfoHeight;
     let sumOfImagesHeight = 0;
     for(let i = 0; i < imgArray.length; i++) {
         const item = imgArray[i];
@@ -270,7 +269,7 @@ const handleImage = (thread) => {
                     }
                 },
                 fail(error) {
-                  console.error(`error`, error)
+                  console.error(error)
                 }
             });
         })
