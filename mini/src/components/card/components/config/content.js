@@ -212,7 +212,9 @@ const handleImage = (thread, contentHeight, titleHeight, userInfoHeight) => {
     const item = imgArray[i];
     if (item.url.match(/.gif|.webp/gi)) continue;
 
-    sumOfFilesHeight += (item?.fileHeight || 0) + imagesGap;
+    const fileHeight = (item?.fileHeight || 0) *
+                        (((posterWidth - posterPadding * 2 - posterFrameWidth)) / (item?.fileWidth || 1));
+    sumOfFilesHeight += fileHeight + imagesGap;
     if (sumOfFilesHeight > availableImageSpace) continue; // 超过最大长度的图片不需要处理
 
     const promise = new Promise((res) => {
