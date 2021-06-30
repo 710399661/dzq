@@ -8,7 +8,7 @@ export const getByteLen = (val) => {
     if (a.match(/[^\x00-\xff]/ig) != null) {
       len += 2;
     } else {
-      len += 1.2;
+      len += 1.5;
     }
   }
   return len;

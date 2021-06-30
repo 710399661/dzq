@@ -3,7 +3,7 @@ import eyeImg from '../../../../public/dzq-img/eye.png'
 import position from '../../../../public/dzq-img/position.png'
 import defaultAvatar from '../../../../public/dzq-img/default-avatar.png'
 import anonymous from '../../../../public/dzq-img/anonymous.png'
-import { posterFrameWidth, posterWidth, descriptionY, positionIconWidth, eyeIconWidth, nameAndTagsY, posterPadding, avatarWidth, userInfoHeight } from './constants';
+import { posterFrameWidth, posterWidth, descriptionY, positionIconWidth, eyeIconWidth, nameAndTagsY, posterPadding, avatarWidth, userInfoHeight, baseX } from './constants';
 
 export const getHeaderConfig = ({ thread }) => {
     const blocks = handleTags(thread)
@@ -48,13 +48,15 @@ const handleDesc = (thread) => {
     if (positionLength !== 0) {
         positionLength = positionLength + 46
     }
+
     if (positionLength > 200) {
         positionLength = 200
     }
     // 处理发布时间宽度
-    let diffTimeLength = getByteLen(thread.diffTime) * 12
-    if (diffTimeLength > 120) {
-        diffTimeLength = 120;
+    let diffTimeLength = getByteLen(thread.diffTime) * 17
+    console.log(diffTimeLength);
+    if (diffTimeLength > 150) {
+        diffTimeLength = 150;
     }
     const descTexts = [
         // 时间，比如：40分钟前
@@ -88,7 +90,7 @@ const handleDesc = (thread) => {
         // eye
         {
             url: eyeImg,
-            x: avatarWidth + diffTimeLength + positionLength + positionIconWidth + 70,
+            x: diffTimeLength + positionLength + positionIconWidth + avatarWidth,
             y: descriptionY + 6,
             height: 20,
             width: eyeIconWidth,
