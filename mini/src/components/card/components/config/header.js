@@ -3,7 +3,7 @@ import eyeImg from '../../../../public/dzq-img/eye.png'
 import position from '../../../../public/dzq-img/position.png'
 import defaultAvatar from '../../../../public/dzq-img/default-avatar.png'
 import anonymous from '../../../../public/dzq-img/anonymous.png'
-import { posterFrameWidth, posterWidth, descriptionY, positionIconWidth, eyeIconWidth, nameAndTagsY, posterPadding, avatarWidth, userInfoHeight, baseX } from './constants';
+import { posterFrameWidth, posterWidth, descriptionY, positionIconWidth, eyeIconWidth, nameAndTagsY, posterPadding, avatarWidth, userInfoHeight, descriptionStartsX, baseX, minGap } from './constants';
 
 export const getHeaderConfig = ({ thread }) => {
     const blocks = handleTags(thread)
@@ -13,7 +13,22 @@ export const getHeaderConfig = ({ thread }) => {
     return {
         height: userInfoHeight,
         config: {
-            texts: descTexts,
+            texts: [
+              // 昵称
+              {
+                text: thread.user.nickname,
+                color: '#0B0B37',
+                x: descriptionStartsX,
+                y: nameAndTagsY,
+                width: 600,
+                lineHeight: 40,
+                fontSize: 28,
+                textAlign: 'left',
+                zIndex: 10,
+                baseLine: 'top',
+              },
+              ...descTexts
+            ],
             blocks,
             images: [avatarImage, ...descImages],
         }
@@ -31,7 +46,7 @@ const handleAvatarImage = (thread) => {
 
     return {
         url: avatar,
-        x: posterPadding,
+        x: baseX,
         y: nameAndTagsY,
         width: avatarWidth,
         height: 76,
@@ -43,29 +58,39 @@ const handleAvatarImage = (thread) => {
 
 // 处理头像旁边的描述
 const handleDesc = (thread) => {
+    const descriptionFontSize = 14;
+    const positionMaxLength = 200;
     // 处理位置宽度
-    let positionLength = getByteLen(thread.position?.location) * 12
+    let positionLength = getByteLen(thread.position?.location) * descriptionFontSize;
     if (positionLength !== 0) {
-        positionLength = positionLength + 46
+        positionLength = positionLength + positionIconWidth;
     }
 
-    if (positionLength > 200) {
-        positionLength = 200
+    if (positionLength > positionMaxLength) {
+        positionLength = positionMaxLength;
     }
     // 处理发布时间宽度
-    let diffTimeLength = getByteLen(thread.diffTime) * 17
-    console.log(diffTimeLength);
+    let diffTimeLength = getByteLen(thread.diffTime) * descriptionFontSize;
+
     if (diffTimeLength > 150) {
         diffTimeLength = 150;
     }
+
+    // 观看数量开始
+    const positionEllipsis = descriptionFontSize * 2;
+    const viewIconStartsX = descriptionStartsX +
+                            diffTimeLength +
+                            positionLength +
+                            (positionLength === positionMaxLength ? positionIconWidth + positionEllipsis + minGap : 0);
+
     const descTexts = [
         // 时间，比如：40分钟前
         {
             text: thread.diffTime.substr(0, 10),
             color: '#8590A6',
-            x: 112,
+            x: descriptionStartsX,
             y: descriptionY,
-            width: diffTimeLength,
+            width: diffTimeLength + minGap,
             lineHeight: 34,
             fontSize: 24,
             textAlign: 'left',
@@ -76,7 +101,7 @@ const handleDesc = (thread) => {
         {
             text: `${thread.viewCount}`,
             color: '#8590A6',
-            x: avatarWidth + diffTimeLength + positionLength + positionIconWidth + eyeIconWidth + 76,
+            x: viewIconStartsX + minGap + eyeIconWidth,
             y: descriptionY,
             width: 100,
             lineHeight: 34,
@@ -90,7 +115,7 @@ const handleDesc = (thread) => {
         // eye
         {
             url: eyeImg,
-            x: diffTimeLength + positionLength + positionIconWidth + avatarWidth,
+            x: viewIconStartsX,
             y: descriptionY + 6,
             height: 20,
             width: eyeIconWidth,
@@ -98,12 +123,13 @@ const handleDesc = (thread) => {
         },
     ]
     if (thread.position.location) {
+        const positionIconStartsX = descriptionStartsX + diffTimeLength + minGap;
         descTexts.push(
             // 位置
             {
                 text: thread.position.location,
                 color: '#8590A6',
-                x: avatarWidth + diffTimeLength + positionIconWidth + 52,
+                x: positionIconStartsX + minGap + positionIconWidth,
                 y: descriptionY,
                 width: positionLength,
                 lineHeight: 34,
@@ -117,7 +143,7 @@ const handleDesc = (thread) => {
             // position
             {
                 url: position,
-                x: avatarWidth + diffTimeLength + 48,
+                x: positionIconStartsX,
                 y: descriptionY,
                 height: 26,
                 width: positionIconWidth,
@@ -167,7 +193,7 @@ const handleTags = (threads) => {
   const endPosition = posterWidth - rightPadding - posterFrameWidth;
   const itemWidthLong = 78;
   const itemWidthShort = 39;
-  const itemsGap = 12;
+  const itemsGap = minGap * 3;
 
   let pos = [
     endPosition - 4 * (itemWidthLong + itemsGap),

@@ -7,18 +7,15 @@ import anonymous from '../../../../public/dzq-img/anonymous.png';
 import priceShare from '../../../../public/dzq-img/admin-logo-pc.png';
 import lookMore from '../../../../public/dzq-img/look-more.png';
 
-const posterFrameWidth = 8;
-const posterWidth = 710 - posterFrameWidth * 2;
-const posterPadding = 16;
-const contentWidth = posterWidth - posterPadding * 2 - posterFrameWidth * 2;
-const baseLineHeight = 52;
-const maxContentHeight = 1900;
+import { posterFrameWidth, posterWidth, baseLineHeight, maxContentHeight, imagesGap, posterPadding, contentWidth, baseX, minGap } from './constants';
 
 export const getContentConfig = async ({ thread, baseHeight }) => {
   const userInfoHeight = baseHeight;
-  let imgHeight = 0;
+  let renderedImgHeight = 0;
   const images = [];
   let { content = '', contentHeight = 0 } = handleContent(thread);
+  let contentTextHeight = { originalTextHeight: contentHeight };
+
   const { title = '', titleHeight = 0 } = handleTitle(thread);
   let imgInfo = [];
   let avatar = thread.user.avatar || defaultAvatar;
@@ -40,28 +37,33 @@ export const getContentConfig = async ({ thread, baseHeight }) => {
   if (thread.displayTag.isPrice || thread.content?.indexes[101]?.body) {
     imgInfo = await handleImage(thread, contentHeight, titleHeight, userInfoHeight);
   }
+  let originalImageHeight = 0;
   if (imgInfo) {
     for (let i = 0; i < imgInfo.length; i++) {
       const item = imgInfo[i];
+      if(originalImageHeight === 0) originalImageHeight = item.sumOfFilesHeight;
+      originalImageHeight += item.height;
       if (!item.url || item.url.match(/.gif|.webp/gi)) continue;
       const image = {
         url: item.url,
         width: contentWidth,
         height: item.height,
-        y: (thread.displayTag.isPrice ? 80 : userInfoHeight) + titleHeight + contentHeight + imgHeight + 32,
-        x: posterPadding,
+        y: (thread.displayTag.isPrice ? 80 : userInfoHeight) + titleHeight + contentHeight + renderedImgHeight + imagesGap,
+        x: baseX,
         borderRadius: 12,
       };
-      imgHeight += item.height + 32;
+      renderedImgHeight += item.height + imagesGap;
       images.push(image);
     }
   }
 
   // 显示查看更多
-  const { overHeightImage, overHeightText, overHeight } = handleOverHeight(
+  const imagesHeight = { originalImageHeight, renderedImgHeight };
+  contentTextHeight.renderedTextHeight = contentHeight;
+  const { overHeightImage, overHeight } = handleOverHeight(
     userInfoHeight,
-    imgHeight,
-    contentHeight,
+    imagesHeight,
+    contentTextHeight,
     titleHeight,
   );
 
@@ -72,7 +74,7 @@ export const getContentConfig = async ({ thread, baseHeight }) => {
     categoryLength = 650;
   }
 
-  const totalContentHeight = userInfoHeight + titleHeight + contentHeight + imgHeight + overHeight;
+  const totalContentHeight = userInfoHeight + titleHeight + contentHeight + renderedImgHeight + overHeight;
 
   return {
     height: totalContentHeight,
@@ -80,8 +82,8 @@ export const getContentConfig = async ({ thread, baseHeight }) => {
       blocks: [
         // 分组
         {
-          x: posterPadding,
-          y: userInfoHeight + titleHeight + contentHeight + imgHeight + overHeight + baseLineHeight,
+          x: baseX,
+          y: userInfoHeight + titleHeight + contentHeight + renderedImgHeight + overHeight + baseLineHeight,
           width: categoryLength + 16 + 6,
           height: 50,
           backgroundColor: '#F0F1F3',
@@ -95,24 +97,10 @@ export const getContentConfig = async ({ thread, baseHeight }) => {
         ...overHeightImage,
       ],
       texts: [
-        // 介绍
-        {
-          text: thread.user.nickname,
-          color: '#0B0B37',
-          x: 112,
-          y: 32,
-          width: 600,
-          lineHeight: 40,
-          fontSize: 28,
-          textAlign: 'left',
-          zIndex: 10,
-          baseLine: 'top',
-        },
-        ...overHeightText,
         // 标题
         {
           text: title,
-          x: posterPadding,
+          x: baseX,
           y: userInfoHeight,
           color: '#0b0b37',
           width: contentWidth,
@@ -126,7 +114,7 @@ export const getContentConfig = async ({ thread, baseHeight }) => {
         // 内容
         {
           text: content,
-          x: posterPadding,
+          x: baseX,
           y: userInfoHeight + titleHeight,
           width: contentWidth,
           fontSize: 32,
@@ -141,8 +129,8 @@ export const getContentConfig = async ({ thread, baseHeight }) => {
         {
           text: categoryType,
           color: '#4F5A70',
-          x: 25,
-          y: userInfoHeight + titleHeight + contentHeight + imgHeight + overHeight + 59,
+          x: baseX + minGap * 4,
+          y: userInfoHeight + titleHeight + contentHeight + renderedImgHeight + overHeight + 60,
           width: 650,
           fontSize: 24,
           lineHeight: 44,
@@ -199,22 +187,24 @@ const handleImage = (thread, contentHeight, titleHeight, userInfoHeight) => {
   }
   const promiseArray = [];
   const availableImageSpace = maxContentHeight - contentHeight - titleHeight - userInfoHeight;
-  let sumOfImagesHeight = 0;
+
+  let sumOfFilesHeight = 0; // 根据帖子中的图片高度计算渲染多少个图，用于减少访问数量
+//   let sumOfImagesHeight = 0; // 根据原图高度和宽度的比例计算的新高度，用于判断是否显示图片
   for (let i = 0; i < imgArray.length; i++) {
     const item = imgArray[i];
     if (item.url.match(/.gif|.webp/gi)) continue;
+
+    const fileHeight = (item?.fileHeight || 0) *
+                        (((posterWidth - posterPadding * 2 - posterFrameWidth)) / (item?.fileWidth || 1));
+    sumOfFilesHeight += fileHeight + imagesGap;
+    if (sumOfFilesHeight > availableImageSpace) continue; // 超过最大长度的图片不需要处理
+
     const promise = new Promise((res) => {
       Taro.getImageInfo({
         src: item.url,
         success(img) {
           const num = img.height * ((posterWidth - posterPadding * 2 - posterFrameWidth) / img.width);
-          sumOfImagesHeight += num;
-          if (sumOfImagesHeight < availableImageSpace) {
-            // 超过最大长度的图片不需要处理
-            res({ height: num, url: item.url });
-          } else {
-            res({ height: 0, url: null });
-          }
+          res({ height: num, url: item.url, sumOfFilesHeight });
         },
         fail(error) {
           console.error(error);
@@ -257,37 +247,26 @@ const handleTextLineNum = (thread, titleHeight) => {
   }
 };
 
-const handleOverHeight = (userInfoHeight, imgHeight, contentHeight, titleHeight) => {
-  if (userInfoHeight + imgHeight + contentHeight + titleHeight > maxContentHeight) {
+const handleOverHeight = (userInfoHeight, imagesHeight, contentTextHeight, titleHeight) => {
+  const { originalTextHeight, renderedTextHeight } = contentTextHeight;
+  const { originalImageHeight, renderedImgHeight } = imagesHeight;
+  if (userInfoHeight + originalImageHeight + originalTextHeight + titleHeight > maxContentHeight) {
     return {
-      overHeightText: [
-        {
-          text: '扫码查看全部内容',
-          color: '#2469F6',
-          x: 226,
-          y: userInfoHeight + titleHeight + imgHeight + contentHeight + 48,
-          fontSize: 28,
-          lineHeight: 46,
-          textAlign: 'left',
-          zIndex: 10,
-          baseLine: 'top',
-        },
-      ],
+      // 扫码查看全部内容
       overHeightImage: [
-        // {
-        //     url: lookMore,
-        //     height: 12,
-        //     width: 20,
-        //     x: 466,
-        //     y: userInfoHeight + titleHeight + maxContentHeight + imgHeight + 62,
-        //     zIndex: 10,
-        // }
+        {
+            url: lookMore,
+            height: baseLineHeight - 16,
+            width: 260,
+            x: 236,
+            y: userInfoHeight + titleHeight + renderedImgHeight + renderedTextHeight + 48,
+            zIndex: 10,
+        }
       ],
       overHeight: 88,
     };
   }
   return {
-    overHeightText: '',
     overHeightImage: '',
     overHeight: 0,
   };
