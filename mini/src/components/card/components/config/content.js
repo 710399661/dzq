@@ -207,7 +207,7 @@ const handleImage = (thread, contentHeight, titleHeight, userInfoHeight) => {
   const availableImageSpace = maxContentHeight - contentHeight - titleHeight - userInfoHeight;
 
   let sumOfFilesHeight = 0; // 根据帖子中的图片高度计算渲染多少个图，用于减少访问数量
-  let sumOfImagesHeight = 0; // 根据原图高度和宽度的比例计算的新高度，用于判断是否显示图片
+//   let sumOfImagesHeight = 0; // 根据原图高度和宽度的比例计算的新高度，用于判断是否显示图片
   for (let i = 0; i < imgArray.length; i++) {
     const item = imgArray[i];
     if (item.url.match(/.gif|.webp/gi)) continue;
@@ -222,13 +222,7 @@ const handleImage = (thread, contentHeight, titleHeight, userInfoHeight) => {
         src: item.url,
         success(img) {
           const num = img.height * ((posterWidth - posterPadding * 2 - posterFrameWidth) / img.width);
-          sumOfImagesHeight += num;
-          if (sumOfImagesHeight < availableImageSpace) {
-            // 超过最大长度的图片不需要处理
-            res({ height: num, url: item.url });
-          } else {
-            res({ height: num, url: null });
-          }
+          res({ height: num, url: item.url });
         },
         fail(error) {
           console.error(error);
