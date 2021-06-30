@@ -16,9 +16,11 @@ const maxContentHeight = 1900;
 
 export const getContentConfig = async ({ thread, baseHeight }) => {
   const userInfoHeight = baseHeight;
-  let imgHeight = 0;
+  let renderedImgHeight = 0;
   const images = [];
   let { content = '', contentHeight = 0 } = handleContent(thread);
+  let contentTextHeight = { originalTextHeight: contentHeight };
+
   const { title = '', titleHeight = 0 } = handleTitle(thread);
   let imgInfo = [];
   let avatar = thread.user.avatar || defaultAvatar;
@@ -40,28 +42,32 @@ export const getContentConfig = async ({ thread, baseHeight }) => {
   if (thread.displayTag.isPrice || thread.content?.indexes[101]?.body) {
     imgInfo = await handleImage(thread, contentHeight, titleHeight, userInfoHeight);
   }
+  let originalImageHeight = 0;
   if (imgInfo) {
     for (let i = 0; i < imgInfo.length; i++) {
       const item = imgInfo[i];
+      originalImageHeight += item.height;
       if (!item.url || item.url.match(/.gif|.webp/gi)) continue;
       const image = {
         url: item.url,
         width: contentWidth,
         height: item.height,
-        y: (thread.displayTag.isPrice ? 80 : userInfoHeight) + titleHeight + contentHeight + imgHeight + 32,
+        y: (thread.displayTag.isPrice ? 80 : userInfoHeight) + titleHeight + contentHeight + renderedImgHeight + 32,
         x: posterPadding,
         borderRadius: 12,
       };
-      imgHeight += item.height + 32;
+      renderedImgHeight += item.height + 32;
       images.push(image);
     }
   }
 
   // 显示查看更多
-  const { overHeightImage, overHeightText, overHeight } = handleOverHeight(
+  const imagesHeight = { originalImageHeight, renderedImgHeight };
+  contentTextHeight.renderedTextHeight = contentHeight;
+  const { overHeightImage, overHeight } = handleOverHeight(
     userInfoHeight,
-    imgHeight,
-    contentHeight,
+    imagesHeight,
+    contentTextHeight,
     titleHeight,
   );
 
@@ -72,7 +78,7 @@ export const getContentConfig = async ({ thread, baseHeight }) => {
     categoryLength = 650;
   }
 
-  const totalContentHeight = userInfoHeight + titleHeight + contentHeight + imgHeight + overHeight;
+  const totalContentHeight = userInfoHeight + titleHeight + contentHeight + renderedImgHeight + overHeight;
 
   return {
     height: totalContentHeight,
@@ -81,7 +87,7 @@ export const getContentConfig = async ({ thread, baseHeight }) => {
         // 分组
         {
           x: posterPadding,
-          y: userInfoHeight + titleHeight + contentHeight + imgHeight + overHeight + baseLineHeight,
+          y: userInfoHeight + titleHeight + contentHeight + renderedImgHeight + overHeight + baseLineHeight,
           width: categoryLength + 16 + 6,
           height: 50,
           backgroundColor: '#F0F1F3',
@@ -108,7 +114,6 @@ export const getContentConfig = async ({ thread, baseHeight }) => {
           zIndex: 10,
           baseLine: 'top',
         },
-        ...overHeightText,
         // 标题
         {
           text: title,
@@ -142,7 +147,7 @@ export const getContentConfig = async ({ thread, baseHeight }) => {
           text: categoryType,
           color: '#4F5A70',
           x: 25,
-          y: userInfoHeight + titleHeight + contentHeight + imgHeight + overHeight + 59,
+          y: userInfoHeight + titleHeight + contentHeight + renderedImgHeight + overHeight + 59,
           width: 650,
           fontSize: 24,
           lineHeight: 44,
@@ -213,7 +218,7 @@ const handleImage = (thread, contentHeight, titleHeight, userInfoHeight) => {
             // 超过最大长度的图片不需要处理
             res({ height: num, url: item.url });
           } else {
-            res({ height: 0, url: null });
+            res({ height: num, url: null });
           }
         },
         fail(error) {
@@ -257,37 +262,25 @@ const handleTextLineNum = (thread, titleHeight) => {
   }
 };
 
-const handleOverHeight = (userInfoHeight, imgHeight, contentHeight, titleHeight) => {
-  if (userInfoHeight + imgHeight + contentHeight + titleHeight > maxContentHeight) {
+const handleOverHeight = (userInfoHeight, imagesHeight, contentTextHeight, titleHeight) => {
+  const { originalTextHeight, renderedTextHeight } = contentTextHeight;
+  const { originalImageHeight, renderedImgHeight } = imagesHeight;
+  if (userInfoHeight + originalImageHeight + originalTextHeight + titleHeight > maxContentHeight) {
     return {
-      overHeightText: [
-        {
-          text: '扫码查看全部内容',
-          color: '#2469F6',
-          x: 226,
-          y: userInfoHeight + titleHeight + imgHeight + contentHeight + 48,
-          fontSize: 28,
-          lineHeight: 46,
-          textAlign: 'left',
-          zIndex: 10,
-          baseLine: 'top',
-        },
-      ],
       overHeightImage: [
-        // {
-        //     url: lookMore,
-        //     height: 12,
-        //     width: 20,
-        //     x: 466,
-        //     y: userInfoHeight + titleHeight + maxContentHeight + imgHeight + 62,
-        //     zIndex: 10,
-        // }
+        {
+            url: lookMore,
+            height: baseLineHeight - 16,
+            width: 260,
+            x: 236,
+            y: userInfoHeight + titleHeight + renderedImgHeight + renderedTextHeight + 48,
+            zIndex: 10,
+        }
       ],
       overHeight: 88,
     };
   }
   return {
-    overHeightText: '',
     overHeightImage: '',
     overHeight: 0,
   };
