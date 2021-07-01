@@ -40,7 +40,7 @@ const handleTexts = (thread, baseHeight) => {
 
   let { content = '', contentHeight = 0 } = handleContent(thread);
 
-  let contentTextHeight = { originalTextHeight: contentHeight };
+  const contentTextHeight = { originalTextHeight: contentHeight };
 
   const { title = '', titleHeight = 0 } = handleTitle(thread);
 
@@ -99,7 +99,7 @@ const handleImagesArea = (thread, baseHeight, { renderedTextHeight }) => {
   }
 
   if (imgInfo?.imagesArray) {
-    const imagesArray = imgInfo.imagesArray;
+    const {imagesArray} = imgInfo;
     for (let i = 0; i < imagesArray.length; i++) {
       const item = imagesArray[i];
       if (!item.url || item.url.match(/.gif|.webp/gi)) continue;
@@ -224,7 +224,7 @@ const handleContent = (thread) => {
   if (thread.displayTag.isPrice) {
     thread.content.text = '';
   }
-  let contentText = replaceStringInRegex(thread.content.text, 'code', '');
+  const contentText = replaceStringInRegex(thread.content.text, 'code', '');
   parse.parseComplete(contentText);
   content = content.join('');
 
@@ -253,11 +253,10 @@ const handleImage = (thread, contentHeight, userInfoHeight) => {
     const fileHeight =
       (item?.fileHeight || 0) * ((posterWidth - posterPadding * 2 - posterFrameWidth) / (item?.fileWidth || 0));
 
-    sumOfFilesHeight += fileHeight;
 
     if (item?.url.match(/.gif|.webp/gi)) continue; // 暂不支持gif和webp
-
-    if (sumOfFilesHeight <= availableImageSpace) { // 超过最大长度的图片不需要处理
+    sumOfFilesHeight += fileHeight;
+    if (sumOfFilesHeight <= availableImageSpace || i === 0) { // 超过最大长度的图片不需要处理
         imagesArray.push({
           height: fileHeight,
           url: item.thumbUrl || item.url,
