@@ -220,11 +220,12 @@ const handleContent = (thread) => {
     },
   });
 
+  let contentText = thread.content.text;
   // 处理匿名时的文本
   if (thread.displayTag.isPrice) {
-    thread.content.text = '';
+    contentText = '';
   }
-  const contentText = replaceStringInRegex(thread.content.text, 'code', '');
+  contentText = replaceStringInRegex(contentText, 'code', '');
   parse.parseComplete(contentText);
   content = content.join('');
 
