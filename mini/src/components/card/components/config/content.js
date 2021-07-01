@@ -67,6 +67,7 @@ const handleTexts = (thread, baseHeight) => {
         textAlign: 'left',
         zIndex: 10,
         baseLine: 'top',
+        fontFamily: 'PingFang SC',
       },
       // 内容
       {
@@ -81,6 +82,7 @@ const handleTexts = (thread, baseHeight) => {
         zIndex: 10,
         baseLine: 'top',
         color: '#0B0B37',
+        fontFamily: 'PingFang SC',
       },
     ],
   };
@@ -194,6 +196,7 @@ const handleCategories = (thread, baseHeight, { renderedTextHeight = 0 }, { rend
           lineNum: 1,
           baseLine: 'middle',
           textAlign: 'center',
+          fontFamily: 'PingFang SC',
         },
       },
     ],

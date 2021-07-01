@@ -46,7 +46,6 @@ export const getHeaderConfig = ({ thread }) => {
 // 处理头像
 const handleAvatarImage = (thread) => {
     let avatar = thread.user.avatar || ''
-
     // 处理匿名情况
     if(thread.isAnonymous) {
         avatar = anonymous
@@ -65,10 +64,13 @@ const handleAvatarImage = (thread) => {
         text: {
           text: name,
           color: '#fff',
-          fontSize: 40,
+          fontSize: 28,
+          lineHeight: 28,
           textAlign: 'center',
           baseLine: 'middle',
           zIndex: 10,
+          fontFamily: 'PingFang SC',
+          width: avatarWidth - minGap * 6,
         },
         zIndex: 10,
       }
