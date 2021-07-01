@@ -24,8 +24,7 @@ export const baseLineHeight = 52;
 export const maxContentHeight = 1900;
 
 // X轴，从此位置开始绘制
-export const baseX = posterFrameWidth + posterPadding
-
+export const baseX = posterFrameWidth + posterPadding;
 
 /* header相关 */
 
@@ -50,3 +49,5 @@ export const imagesGap = 32;
 // 时间和昵称开始
 export const descriptionStartsX = baseX + avatarWidth + minGap * 3;
 
+// 分类标签高度
+export const categoryHeight = 50;
