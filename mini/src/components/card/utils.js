@@ -37,10 +37,14 @@ const openConfirm = function () {
 }
 
 const savaImg = (shareImage) => {
+  Taro.showLoading({
+    title: '正在保存至相册'
+  })
   Taro.saveImageToPhotosAlbum({
     filePath: shareImage,
     success: (res) => {
       if (res.errMsg === 'saveImageToPhotosAlbum:ok') {
+        Taro.hideLoading();
         Toast.info({
           content: '保存图片成功',
           icon: 'success',
@@ -49,6 +53,7 @@ const savaImg = (shareImage) => {
       }
     },
     fail: () => {
+      Taro.hideLoading();
       Toast.error({
         content: '保存图片失败',
         icon: 'none',
