@@ -6,11 +6,12 @@ import anonymous from '../../../../public/dzq-img/anonymous.png'
 import { posterFrameWidth, posterWidth, descriptionY, positionIconWidth, eyeIconWidth, nameAndTagsY, posterPadding, avatarWidth, userInfoHeight, descriptionStartsX, baseX, minGap } from './constants';
 
 export const getHeaderConfig = ({ thread }) => {
-    const blocks = handleTags(thread)
+    const tags = handleTags(thread)
     const avatarImage = handleAvatarImage(thread)
     const {descTexts, descImages} = handleDesc(thread)
     const nicknameText = handleNickname(thread)
-    return {
+    if(!thread.user.avatar) {
+      return {
         height: userInfoHeight,
         config: {
             texts: [
@@ -18,21 +19,61 @@ export const getHeaderConfig = ({ thread }) => {
               nicknameText,
               ...descTexts
             ],
-            blocks,
-            images: [avatarImage, ...descImages],
+            blocks: [
+              avatarImage,
+              tags
+            ],
+            images: [ ...descImages],
         }
+      }
     }
+    return {
+      height: userInfoHeight,
+      config: {
+          texts: [
+            // 昵称
+            nicknameText,
+            ...descTexts
+          ],
+          blocks: [
+            
+            tags
+          ],
+          images: [ avatarImage, ...descImages],
+      }
+  }
 }
 
 // 处理头像
 const handleAvatarImage = (thread) => {
-    let avatar = thread.user.avatar || defaultAvatar
+    let avatar = thread.user.avatar || ''
 
     // 处理匿名情况
     if(thread.isAnonymous) {
         avatar = anonymous
     }
-
+    if(!avatar) {
+      const {nickname} = thread.user
+      const name = nickname.charAt(0)
+      return {
+        x: baseX,
+        y: nameAndTagsY,
+        width: avatarWidth,
+        height: 76,
+        borderRadius: 76,
+        borderColor: '#000',
+        backgroundColor: '#8590a6',
+        text: {
+          text: name,
+          color: '#fff',
+          fontSize: 40,
+          textAlign: 'center',
+          baseLine: 'middle',
+          zIndex: 10,
+        },
+        zIndex: 10,
+      }
+    }
     return {
         url: avatar,
         x: baseX,
