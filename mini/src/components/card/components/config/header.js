@@ -280,7 +280,7 @@ const handleTags = (threads) => {
         width: 100,
         height: 36,
         lineHeight: 24,
-        fontSize: 20,
+        fontSize: 24,
         lineNum: 1,
         baseLine: 'middle',
         textAlign: 'center',
