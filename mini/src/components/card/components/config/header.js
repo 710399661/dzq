@@ -21,7 +21,7 @@ export const getHeaderConfig = ({ thread }) => {
             ],
             blocks: [
               avatarImage,
-              tags
+              ...tags
             ],
             images: [ ...descImages],
         }
@@ -36,8 +36,7 @@ export const getHeaderConfig = ({ thread }) => {
             ...descTexts
           ],
           blocks: [
-            
-            tags
+            ...tags
           ],
           images: [ avatarImage, ...descImages],
       }
@@ -129,6 +128,7 @@ const handleDesc = (thread) => {
     const viewIconStartsX = descriptionStartsX +
                             diffTimeLength +
                             positionLength +
+                            minGap +
                             (positionLength === positionMaxLength ? positionIconWidth + positionEllipsis + minGap : 0);
 
     const descTexts = [
@@ -192,7 +192,7 @@ const handleDesc = (thread) => {
             {
                 url: position,
                 x: positionIconStartsX,
-                y: descriptionY,
+                y: descriptionY + parseInt(minGap / 2), // 增加2个像素来对齐安卓位置图标
                 height: 26,
                 width: positionIconWidth,
                 zIndex: 10,
