@@ -41,6 +41,7 @@ const handleDesc = (baseHeight) => {
     lineNum: 1,
     textAlign: 'left',
     baseLine: 'top',
+    fontFamily: 'PingFang SC',
   };
 };
 
@@ -57,5 +58,6 @@ const handleSiteDes = (baseHeight) => {
     lineNum: 1,
     textAlign: 'left',
     baseLine: 'top',
+    fontFamily: 'PingFang SC',
   };
 };

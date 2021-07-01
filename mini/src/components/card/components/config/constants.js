@@ -47,7 +47,7 @@ export const minGap = 4;
 export const imagesGap = 32;
 
 // 时间和昵称开始
-export const descriptionStartsX = baseX + avatarWidth + minGap * 3;
+export const descriptionStartsX = baseX + avatarWidth + minGap * 4;
 
 // 分类标签高度
 export const categoryHeight = 50;

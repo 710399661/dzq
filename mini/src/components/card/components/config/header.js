@@ -6,44 +6,90 @@ import anonymous from '../../../../public/dzq-img/anonymous.png'
 import { posterFrameWidth, posterWidth, descriptionY, positionIconWidth, eyeIconWidth, nameAndTagsY, posterPadding, avatarWidth, userInfoHeight, descriptionStartsX, baseX, minGap } from './constants';
 
 export const getHeaderConfig = ({ thread }) => {
-    const blocks = handleTags(thread)
-    const avatarImage = handleAvatarImage(thread)
+
+    const {avatarBlock, avatarImage} = handleAvatar(thread);
+    const tags = handleTags(thread)
     const {descTexts, descImages} = handleDesc(thread)
     const nicknameText = handleNickname(thread)
-    return {
-        height: userInfoHeight,
-        config: {
-            texts: [
-              // 昵称
-              nicknameText,
-              ...descTexts
-            ],
-            blocks,
-            images: [avatarImage, ...descImages],
-        }
+    const headerConfig = {
+      height: userInfoHeight,
+      config: {
+          texts: [
+            // 昵称
+            nicknameText,
+            ...descTexts
+          ],
+          blocks: [ ...tags ],
+          images: [ ...descImages ],
+      }
+    };
+    if(!thread.user.avatar || thread.isAnonymous) {
+      headerConfig.config.blocks.push(avatarBlock);
+    } else {
+      headerConfig.config.images.push(avatarImage);
     }
+
+    return headerConfig;
 }
 
 // 处理头像
-const handleAvatarImage = (thread) => {
-    let avatar = thread.user.avatar || defaultAvatar
+const handleAvatar = (thread) => {
+  let avatar = thread.user.avatar || ''
+  let avatarBlock = {};
+  let avatarImage = {};
+  if(!avatar) {
+    avatarBlock = getAvatarBlock(thread);
+  } else {
+    avatarImage = getAvatarImage(thread);
+  }
+  return {
+    avatarBlock,
+    avatarImage
+  }
+}
 
-    // 处理匿名情况
-    if(thread.isAnonymous) {
-        avatar = anonymous
-    }
+// 处理头像
+const getAvatarBlock = (thread) => {
+  const {nickname} = thread.user
+  const name = nickname.charAt(0)
+  return {
+    x: baseX,
+    y: nameAndTagsY,
+    width: avatarWidth,
+    height: 76,
+    borderRadius: 76,
+    borderColor: '#000',
+    backgroundColor: '#8590a6',
+    text: {
+      text: name,
+      color: '#fff',
+      fontSize: 28,
+      lineHeight: 28,
+      textAlign: 'center',
+      baseLine: 'middle',
+      zIndex: 10,
+      fontFamily: 'PingFang SC',
+      width: avatarWidth - minGap * 6,
+    },
+    zIndex: 10,
+  }
+}
 
+// 处理头像
+const getAvatarImage = (thread) => {
+    let avatar = thread.user.avatar || ''
     return {
         url: avatar,
         x: baseX,
         y: nameAndTagsY,
         width: avatarWidth,
-        height: 76,
+        height: avatarWidth,
         borderRadius: 76,
         borderColor: '#000',
         zIndex: 10,
     }
 }
+
 // 处理昵称
 const handleNickname = (thread) => {
   let nickname = thread.user.nickname || ''
@@ -88,6 +134,7 @@ const handleDesc = (thread) => {
     const viewIconStartsX = descriptionStartsX +
                             diffTimeLength +
                             positionLength +
+                            minGap +
                             (positionLength === positionMaxLength ? positionIconWidth + positionEllipsis + minGap : 0);
 
     const descTexts = [
@@ -151,7 +198,7 @@ const handleDesc = (thread) => {
             {
                 url: position,
                 x: positionIconStartsX,
-                y: descriptionY,
+                y: descriptionY + parseInt(minGap / 2), // 增加2个像素来对齐安卓位置图标
                 height: 26,
                 width: positionIconWidth,
                 zIndex: 10,
