@@ -21,7 +21,7 @@ export const descriptionY = 76;
 export const baseLineHeight = 52;
 
 // 海报最大高度，超过高度显示「查看更多」
-export const maxContentHeight = 1900;
+export const maxContentHeight = 3800;
 
 // X轴，从此位置开始绘制
 export const baseX = posterFrameWidth + posterPadding;
