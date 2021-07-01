@@ -136,7 +136,6 @@ const handleDesc = (thread) => {
                             positionLength +
                             minGap * 4 + 
                             (positionLength === positionMaxLength ? positionIconWidth + positionEllipsis + minGap * 8 : 0);
-    debugger                       
     const descTexts = [
         // 时间，比如：40分钟前
         {
@@ -273,6 +272,7 @@ const handleTags = (threads) => {
       backgroundColor: "",
       opacity: 0.6,
       borderRadius: 16,
+      borderWidth: 2,
       zIndex: 10,
       text: {
         text: '',
