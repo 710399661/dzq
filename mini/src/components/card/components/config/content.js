@@ -15,7 +15,6 @@ import {
   categoryHeight,
   baseX,
   minGap,
-  padding32,
 } from './constants';
 
 export const getContentConfig = ({ thread, baseHeight }) => {
@@ -140,8 +139,6 @@ const handleImagesArea = (thread, baseHeight, { renderedTextHeight }) => {
 
 // 显示查看更多
 const handleLookMore = (baseHeight = 0, contentTextHeight = {}, imagesHeight = {}) => {
-  //   const { overHeightImage, overHeight } = handleOverHeight(baseHeight, imagesHeight, contentTextHeight);
-
   const { originalTextHeight, renderedTextHeight } = contentTextHeight;
   const { originalImageHeight, renderedImgHeight } = imagesHeight;
 
@@ -302,30 +299,4 @@ const handleTextLineNum = (thread, titleHeight) => {
   } catch {
     return parseInt((maxContentHeight - titleHeight - 506) / 59);
   }
-};
-
-const handleOverHeight = (userInfoHeight = 0, imagesHeight, contentTextHeight) => {
-  const { originalTextHeight, renderedTextHeight } = contentTextHeight;
-  const { originalImageHeight, renderedImgHeight } = imagesHeight;
-
-  if (userInfoHeight + originalImageHeight + originalTextHeight > maxContentHeight) {
-    return {
-      // 扫码查看全部内容
-      overHeightImage: [
-        {
-          url: lookMore,
-          height: baseLineHeight - 16,
-          width: 260,
-          x: 236,
-          y: userInfoHeight + renderedImgHeight + renderedTextHeight + 48,
-          zIndex: 10,
-        },
-      ],
-      overHeight: 88,
-    };
-  }
-  return {
-    overHeightImage: '',
-    overHeight: 0,
-  };
 };
