@@ -134,8 +134,9 @@ const handleDesc = (thread) => {
     const viewIconStartsX = descriptionStartsX +
                             diffTimeLength +
                             positionLength +
-                            (positionLength === positionMaxLength ? positionIconWidth + positionEllipsis + minGap : 0);
-
+                            minGap * 4 + 
+                            (positionLength === positionMaxLength ? positionIconWidth + positionEllipsis + minGap * 8 : 0);
+    debugger                       
     const descTexts = [
         // 时间，比如：40分钟前
         {
