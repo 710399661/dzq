@@ -34,7 +34,7 @@ export const getHeaderConfig = ({ thread }) => {
 
 // 处理头像
 const handleAvatar = (thread) => {
-  let avatar = thread.user.avatar || ''
+  const avatar = thread.user.avatar || ''
   let avatarBlock = {};
   let avatarImage = {};
   if(!avatar) {
@@ -77,7 +77,7 @@ const getAvatarBlock = (thread) => {
 
 // 处理头像
 const getAvatarImage = (thread) => {
-    let avatar = thread.user.avatar || ''
+    const avatar = thread.user.avatar || ''
     return {
         url: avatar,
         x: baseX,
@@ -170,13 +170,13 @@ const handleDesc = (thread) => {
             url: eyeImg,
             x: viewIconStartsX,
             y: descriptionY + 6,
-            height: 20,
-            width: eyeIconWidth,
+            height: 20 + 2,
+            width: eyeIconWidth + 4,
             zIndex: 10,
         },
     ]
     if (thread.position.location) {
-        const positionIconStartsX = descriptionStartsX + diffTimeLength + minGap;
+        const positionIconStartsX = descriptionStartsX + diffTimeLength + minGap * 4;
         descTexts.push(
             // 位置
             {
