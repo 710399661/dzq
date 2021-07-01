@@ -51,7 +51,6 @@ const handleTexts = (thread, baseHeight) => {
   }
 
   contentTextHeight.renderedTextHeight = contentHeight + titleHeight;
-
   return {
     height: contentTextHeight,
     texts: [
@@ -104,10 +103,10 @@ const handleImagesArea = (thread, baseHeight, { renderedTextHeight }) => {
       if (!item.url || item.url.match(/.gif|.webp/gi)) continue;
 
       const imageY =
-        (thread.displayTag.isPrice ? 80 : baseHeight) +
+        baseHeight +
         renderedTextHeight +
         renderedImgHeight +
-        (i !== 0 ? imagesGap : 0);
+        imagesGap;
 
       const image = {
         url: item.url,
@@ -227,9 +226,9 @@ const handleContent = (thread) => {
   content = content.join('');
 
   // 统计有几个换行
-  const n = content.length - content.replace(/[\r\n]/g, '').length;
+  const n = content.length - content.replace(/[\n]/g, '').length - 1;
   // 计算文本高度,计算有多少文字乘以文字宽度最后除以一行的宽度,再乘以一行的高度52
-  const contentHeight = (Math.ceil((getByteLen(content) * 14) / contentWidth) + n) * baseLineHeight;
+  const contentHeight = (Math.ceil((getByteLen(content) * 14) / contentWidth) + (n >= 0 ? n : 0)) * baseLineHeight;
   return { content, contentHeight };
 };
 
