@@ -4,6 +4,7 @@ import styles from './index.module.scss'
 import Card from './components/card';
 import { saveToAlbum } from './utils'
 import getConfig from './components/config/index';
+import { throttle } from '@common/utils/throttle-debounce.js';
 
 const Index = ({
   thread,
@@ -20,7 +21,7 @@ const Index = ({
     <View className={styles.container}>
       <Card config={config} setShareImage={setShareImage} miniCode={miniCode}></Card>
       <View className={`${styles.shareBtn}`}>
-        <Button className={styles.btn} onClick={saveToAlbum(shareImage)}>保存到相册</Button>
+        <Button className={styles.btn} onClick={throttle(saveToAlbum(shareImage), 500)}>保存到相册</Button>
       </View>
     </View>)
 }
