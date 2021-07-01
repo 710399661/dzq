@@ -6,7 +6,7 @@ import { getContentConfig } from './content'
 const posterFrameWidth = 8;
 const posterWidth = 710 - posterFrameWidth * 2;
 
-const getConfig = async ({
+const getConfig = ({
     thread,
     miniCode
 }) => {
@@ -15,7 +15,7 @@ const getConfig = async ({
     }
 
     const { height: headerHeight, config: headerConfig } = getHeaderConfig({ thread })
-    const { height: contentHeight, config: contentConfig } = await getContentConfig({ baseHeight: headerHeight, thread })
+    const { height: contentHeight, config: contentConfig } = getContentConfig({ baseHeight: headerHeight, thread })
     const { height: footerHeight, config: footerConfig } = getFooterConfig({ baseHeight: contentHeight, thread,  miniCode})
 
     const baseConfig = {

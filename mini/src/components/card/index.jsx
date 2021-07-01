@@ -10,8 +10,7 @@ const Index = ({
   miniCode
 }) => {
   useEffect(() => {
-    getConfig({thread,miniCode}).then(values => {
-      setConfig(values)})
+    setConfig(getConfig({ thread, miniCode }));
   }, [miniCode])
 
   const [config, setConfig] = useState('')
