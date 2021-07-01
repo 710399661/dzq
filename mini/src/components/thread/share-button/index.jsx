@@ -41,7 +41,10 @@ const index = ({setShow, tipData, data, index, getShareData, shareNickname, shar
 
     // 当页面被隐藏时（去分享）,收起弹窗
     // TODO 最好是做成点击按钮之后，就收起弹窗
-    useEffect(() => {
+    useDidHide(() => {
+        setShow(false) 
+    })
+    useDidShow(() => {
         if(shareThreadid === threadId) {
             if(thread.isAnonymous){
                 thread.user.nickname = shareNickname
