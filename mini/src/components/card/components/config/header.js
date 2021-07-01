@@ -272,6 +272,7 @@ const handleTags = (threads) => {
       backgroundColor: "",
       opacity: 0.6,
       borderRadius: 16,
+      borderWidth: 2,
       zIndex: 10,
       text: {
         text: '',
