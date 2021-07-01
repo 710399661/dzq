@@ -94,7 +94,7 @@ const handleImagesArea = (thread, baseHeight, { renderedTextHeight }) => {
   const images = [];
   let imgInfo = {};
   // 图片区域，返回一组图片url集合
-  if (thread.displayTag.isPrice || thread.content?.indexes[101]?.body) {
+  if (thread.displayTag.isPrice || thread.content?.indexes[101]?.body || thread.content?.indexes.$0?.body) {
     imgInfo = handleImage(thread, renderedTextHeight, baseHeight);
   }
 
@@ -243,7 +243,7 @@ const handleImage = (thread, contentHeight, userInfoHeight) => {
   if (thread.displayTag.isPrice) {
     imgArray = [{ url: priceShare, fileHeight: 24, fileWidth: 140 }];
   } else {
-    imgArray = thread.content?.indexes[101]?.body;
+    imgArray = thread.content?.indexes[101]?.body || thread.content?.indexes.$0?.body;
   }
   const imagesArray = [];
   const availableImageSpace = maxContentHeight - contentHeight - userInfoHeight;
@@ -292,6 +292,4 @@ const handleTitle = (thread) => {
   };
 };
 
-const handleTextLineNum = (titleHeight) => {
-  return parseInt((maxContentHeight - titleHeight) / baseLineHeight);
-};
+const handleTextLineNum = (titleHeight) => parseInt((maxContentHeight - titleHeight) / baseLineHeight);
