@@ -134,7 +134,6 @@ const handleDesc = (thread) => {
     const viewIconStartsX = descriptionStartsX +
                             diffTimeLength +
                             positionLength +
-                            minGap +
                             (positionLength === positionMaxLength ? positionIconWidth + positionEllipsis + minGap : 0);
 
     const descTexts = [
@@ -155,7 +154,7 @@ const handleDesc = (thread) => {
         {
             text: `${thread.viewCount}`,
             color: '#8590A6',
-            x: viewIconStartsX + minGap + eyeIconWidth,
+            x: viewIconStartsX + minGap * 2 + eyeIconWidth,
             y: descriptionY,
             width: 100,
             lineHeight: 34,
@@ -280,7 +279,7 @@ const handleTags = (threads) => {
         width: 100,
         height: 36,
         lineHeight: 24,
-        fontSize: 20,
+        fontSize: 24,
         lineNum: 1,
         baseLine: 'middle',
         textAlign: 'center',

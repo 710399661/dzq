@@ -45,7 +45,7 @@ const handleTexts = (thread, baseHeight) => {
   const { title = '', titleHeight = 0 } = handleTitle(thread);
 
   // 获取文字内容的最大行数
-  const maxTextLineNum = handleTextLineNum(thread, titleHeight);
+  const maxTextLineNum = handleTextLineNum(titleHeight);
   if (contentHeight > maxTextLineNum * baseLineHeight) {
     contentHeight = maxTextLineNum * baseLineHeight;
   }
