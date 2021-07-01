@@ -9,24 +9,13 @@ export const getHeaderConfig = ({ thread }) => {
     const blocks = handleTags(thread)
     const avatarImage = handleAvatarImage(thread)
     const {descTexts, descImages} = handleDesc(thread)
-
+    const nicknameText = handleNickname(thread)
     return {
         height: userInfoHeight,
         config: {
             texts: [
               // 昵称
-              {
-                text: thread.user.nickname,
-                color: '#0B0B37',
-                x: descriptionStartsX,
-                y: nameAndTagsY,
-                width: 600,
-                lineHeight: 40,
-                fontSize: 28,
-                textAlign: 'left',
-                zIndex: 10,
-                baseLine: 'top',
-              },
+              nicknameText,
               ...descTexts
             ],
             blocks,
@@ -55,7 +44,25 @@ const handleAvatarImage = (thread) => {
         zIndex: 10,
     }
 }
-
+// 处理昵称
+const handleNickname = (thread) => {
+  let nickname = thread.user.nickname || ''
+  if(thread.isAnonymous) {
+    nickname = '匿名用户'
+  }
+  return {
+    text: nickname,
+    color: '#0B0B37',
+    x: descriptionStartsX,
+    y: nameAndTagsY,
+    width: 600,
+    lineHeight: 40,
+    fontSize: 28,
+    textAlign: 'left',
+    zIndex: 10,
+    baseLine: 'top',
+  }
+}
 // 处理头像旁边的描述
 const handleDesc = (thread) => {
     const descriptionFontSize = 14;
@@ -159,32 +166,32 @@ const handleDesc = (thread) => {
 
 // 处理标签
 const handleTags = (threads) => {
-  const displayTag = threads.displayTag;
+  const {displayTag} = threads;
   if(typeof displayTag !== 'object' || !Object.values(displayTag).length) {
     return configObj;
   }
 
   // 增加标签
   let tagsSize = 0;
-  let tagKeys = [];
+  const tagKeys = [];
 
   // 以下顺序要跟帖子中的顺序保持一致
-  if(displayTag['isEssence']) {
+  if(displayTag.isEssence) {
     tagKeys.push('isEssence');
     tagsSize += 1;
   }
 
-  if(displayTag['isReward']) {
+  if(displayTag.isReward) {
     tagKeys.push('isReward');
     tagsSize += 1;
   }
 
-  if(displayTag['isRedPack']) {
+  if(displayTag.isRedPack) {
     tagKeys.push('isRedPack');
     tagsSize += 1;
   }
 
-  if(displayTag['isPrice']) {
+  if(displayTag.isPrice) {
     tagKeys.push('isPrice');
     tagsSize += 1;
   }
@@ -208,7 +215,7 @@ const handleTags = (threads) => {
       endPosition - 1 * (itemWidthShort + itemsGap)]; // 只有一个字的情况
   }
 
-  let tags = [];
+  const tags = [];
   for(let i = 0; i < tagsSize; i++) {
     const blockWidth = tagsSize > 2 ? 40 : 80;
     const tagBlock = { // 帖子标签的边框
