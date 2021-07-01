@@ -291,13 +291,6 @@ const handleTitle = (thread) => {
   };
 };
 
-const handleTextLineNum = (thread, titleHeight) => {
-  try {
-    // if (thread.content?.indexes[101]) {
-    //     return 10;
-    // }
-    return parseInt((maxContentHeight - titleHeight - 506) / 59);
-  } catch {
-    return parseInt((maxContentHeight - titleHeight - 506) / 59);
-  }
+const handleTextLineNum = (titleHeight) => {
+  return parseInt((maxContentHeight - titleHeight) / baseLineHeight);
 };
