@@ -15,6 +15,7 @@ import Stepper from '@components/stepper';
 @inject('site')
 @inject('search')
 @inject('user')
+@inject('baselayout')
 @observer
 class SearchPCPage extends React.Component {
   constructor(props) {
@@ -29,6 +30,10 @@ class SearchPCPage extends React.Component {
     this.treadingTopicRef = React.createRef();
     this.activeUsersRef = React.createRef();
     this.hotTopicRef = React.createRef();
+  }
+
+  componentDidMount() {
+    this.props.baselayout.search = -1;
   }
 
   redirectToSearchResultPost = () => {
