@@ -39,13 +39,12 @@ const handleTexts = (thread, baseHeight) => {
   const userInfoHeight = baseHeight;
 
   let { content = '', contentHeight = 0 } = handleContent(thread);
-
   const contentTextHeight = { originalTextHeight: contentHeight };
 
   const { title = '', titleHeight = 0 } = handleTitle(thread);
 
   // 获取文字内容的最大行数
-  const maxTextLineNum = handleTextLineNum(titleHeight);
+  const maxTextLineNum = handleTextLineNum(baseHeight);
   if (contentHeight > maxTextLineNum * baseLineHeight) {
     contentHeight = maxTextLineNum * baseLineHeight;
   }
@@ -226,6 +225,7 @@ const handleContent = (thread) => {
     contentText = '';
   }
   contentText = replaceStringInRegex(contentText, 'code', '');
+  contentText = replaceStringInRegex(contentText, 'img', '');
   parse.parseComplete(contentText);
   content = content.join('');
 
@@ -254,13 +254,12 @@ const handleImage = (thread, contentHeight, userInfoHeight) => {
     const fileHeight =
       (item?.fileHeight || 0) * ((posterWidth - posterPadding * 2 - posterFrameWidth) / (item?.fileWidth || 0));
 
-
     if (item?.url.match(/.gif|.webp/gi)) continue; // 暂不支持gif和webp
     sumOfFilesHeight += fileHeight;
-    if (sumOfFilesHeight <= availableImageSpace || i === 0) { // 超过最大长度的图片不需要处理
+    if (sumOfFilesHeight <= availableImageSpace || i === 0) { // 超过最大长度的图片不需要处理，第一个图片是超长也需要
         imagesArray.push({
           height: fileHeight,
-          url: item.thumbUrl || item.url,
+          url: item?.url || "",
         });
     }
 
@@ -292,4 +291,4 @@ const handleTitle = (thread) => {
   };
 };
 
-const handleTextLineNum = (titleHeight) => parseInt((maxContentHeight - titleHeight) / baseLineHeight);
+const handleTextLineNum = (baseHeight) => parseInt((maxContentHeight - baseHeight) / baseLineHeight);
