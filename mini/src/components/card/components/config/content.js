@@ -15,14 +15,14 @@ import {
   categoryHeight,
   baseX,
   minGap,
+  priceContentHeight,
 } from './constants';
 
 export const getContentConfig = ({ thread, baseHeight }) => {
   const texts = handleTexts(thread, baseHeight);
-  const images = handleImagesArea(thread, baseHeight, texts.height); // texts.height是：{ originalTextHeight, renderedTextHeight }
+  const images = handlePrice(thread) || handleImagesArea(thread, baseHeight, texts.height); // texts.height是：{ originalTextHeight, renderedTextHeight }
   const lookMore = handleLookMore(baseHeight, texts.height, images.height); // images.height是：{ originalImageHeight, renderedImgHeight }
   const categories = handleCategories(thread, baseHeight, texts.height, images.height, lookMore.height);
-
   const totalContentHeight =
     texts.height.renderedTextHeight + images.height.renderedImgHeight + lookMore.height + categories.height;
   return {
@@ -34,7 +34,28 @@ export const getContentConfig = ({ thread, baseHeight }) => {
     },
   };
 };
-
+// 处理匿名或无内容时的情况
+const handlePrice = (thread) => {
+  const { content } = handleContent(thread)
+  if(thread.displayTag.isPrice || (!content && !thread.content?.indexes[101]?.body && !thread.content?.indexes.$0?.body)) {
+    return {
+      height: {
+        renderedImgHeight: priceContentHeight
+      },
+      images: [
+        // 站点logo
+        {
+          url: priceShare,
+          x: 96,
+          y: 228,
+          width: 518,
+          height: 87.48,
+          zIndex: 10,
+        }
+      ]
+    }
+  }
+}
 const handleTexts = (thread, baseHeight) => {
   const userInfoHeight = baseHeight;
 
@@ -93,7 +114,7 @@ const handleImagesArea = (thread, baseHeight, { renderedTextHeight }) => {
   const images = [];
   let imgInfo = {};
   // 图片区域，返回一组图片url集合
-  if (thread.displayTag.isPrice || thread.content?.indexes[101]?.body || thread.content?.indexes.$0?.body) {
+  if (thread.content?.indexes[101]?.body || thread.content?.indexes.$0?.body) {
     imgInfo = handleImage(thread, renderedTextHeight, baseHeight);
   }
 
@@ -239,12 +260,8 @@ const handleContent = (thread) => {
 // 处理图片，返回一组图片url和高度的集合
 const handleImage = (thread, contentHeight, userInfoHeight) => {
   let imgArray = [];
-  // 处理匿名时的图片
-  if (thread.displayTag.isPrice) {
-    imgArray = [{ url: priceShare, fileHeight: 24, fileWidth: 140 }];
-  } else {
-    imgArray = thread.content?.indexes[101]?.body || thread.content?.indexes.$0?.body;
-  }
+  // 处理付费或无内容时的图片
+  imgArray = thread.content?.indexes[101]?.body || thread.content?.indexes.$0?.body;
   const imagesArray = [];
   const availableImageSpace = maxContentHeight - contentHeight - userInfoHeight;
 
