@@ -51,3 +51,6 @@ export const descriptionStartsX = baseX + avatarWidth + minGap * 4;
 
 // 分类标签高度
 export const categoryHeight = 50;
+
+// 付费或无内容时海报内容区域高度
+export const priceContentHeight = 326;
