@@ -167,7 +167,7 @@ function VList(props, ref) {
       props.vlist.setPosition(scrollTop);
     }
     // if (scrollTop + (clientHeight * 4) >= scrollHeight && !loadData) {
-    if (((scrollTop + (clientHeight * 4)) >= scrollHeight) && !loadData && scrollTop > 100) { // scrollTop > 100 是为了防止第一页还没加载出来，用户滚到底部触发请求第二页
+    if (((scrollTop + (clientHeight * 4)) >= scrollHeight) && !loadData) {
       loadData = true;
       props.loadNextPage().finally(() => {
         loadData = false;
