@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useRef } from 'react';
 import Button from '@discuzq/design/dist/components/button/index';
 import Icon from '@discuzq/design/dist/components/icon/index';
 import AudioPlay from './audio-play';
@@ -11,6 +11,8 @@ import ImageDisplay from './image-display';
 import Packet from './packet';
 import styles from './index.module.scss';
 import { View, Text } from '@tarojs/components';
+import useIntersectionObserver from './useIntersectionObserver';
+import { randomStr } from './utils'
 
 /**
  * 帖子内容组件
@@ -24,6 +26,10 @@ const Index = (props) => {
   const needPay = useMemo(() => payType !== 0 && !paid, [paid, payType]);
   const { onClick, onPay } = props;
 
+  const threadId = useRef(`thread-${randomStr()}`)
+
+  const [relativeToViewport] = useIntersectionObserver(threadId.current, props.data)
+
   // 标题显示37个字符
   const newTitle = useMemo(() => {
     if (title.length > 37) {
@@ -32,7 +38,7 @@ const Index = (props) => {
     return title;
   }, [title]);
   // 帖子属性内容
-  const renderThreadContent = ({ content: data, attachmentPrice, payType, paid } = {}) => {
+  const renderThreadContent = ({ content: data, attachmentPrice, payType, paid } = {}, relativeToViewport) => {
     const {
       text,
       imageData,
@@ -57,11 +63,12 @@ const Index = (props) => {
               onPay={onPay}
               isPay={needPay}
               status={videoData.status}
+              relativeToViewport={relativeToViewport}
             />
           </WrapperView>
         )}
         {imageData?.length ? (
-            <ImageDisplay platform="h5" imgData={imageData} isPay={needPay} onPay={onPay} onClickMore={onClick} />
+            <ImageDisplay platform="h5" imgData={imageData} isPay={needPay} onPay={onPay} onClickMore={onClick} relativeToViewport={relativeToViewport} />
         ) : null}
         {rewardData && <Packet type={1} money={rewardData.money} onClick={onClick} />}
         {redPacketData && (
@@ -82,14 +89,14 @@ const Index = (props) => {
   };
   return (
     <>
-      <View className={styles.wrapper}>
+      <View className={styles.wrapper} id={threadId.current} style={{ backgroundColor: relativeToViewport ? 'red' : 'black' }}>
         {title && (
           <View className={styles.title} onClick={onClick}>
             {newTitle}
           </View>
         )}
 
-        {renderThreadContent(props.data)}
+        {renderThreadContent(props.data, relativeToViewport)}
       </View>
 
       {needPay && (

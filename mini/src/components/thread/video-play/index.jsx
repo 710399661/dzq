@@ -32,7 +32,8 @@ const Index = ({
   onPay = noop,
   baselayout = {},
   v_width = null,
-  v_height = null
+  v_height = null,
+  relativeToViewport = true
 }) => {
   let player = null;
   const videoId = useRef(`video${randomStr()}`);
@@ -97,7 +98,7 @@ const Index = ({
     <View id={videoId.current} className={styles.container} style={{width: `${width}px`, height: `${height}px`}}>
       {
         width && (
-          <Video
+          relativeToViewport ? <Video
             className={styles.videoBox}
             onReady={onReady}
             onPlay={onPlay}
@@ -107,7 +108,7 @@ const Index = ({
             height={`${height}px`}
             poster={coverUrl}
             duration={time}
-          />
+          /> : <View style={{ height: '100%', width: '100%', backgroundColor: '#eee' }}></View>
         )
       }
       {/* 视频蒙层 已付费时隐藏 未付费时显示 */}

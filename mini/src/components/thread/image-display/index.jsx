@@ -7,11 +7,12 @@ import { View, Image } from '@tarojs/components'
 import SmartImg from '@components/smart-image';
 import Taro from '@tarojs/taro';
 import {calcImageType, calcImageDefaultType} from '@common/utils/calc-image-type';
+import placehold from '../../../public/dzq-img/placehold.jpg';
 const { Col, Row } = Flex
 
 // TODO 图片懒加载
-const Index = ({ imgData = [], flat = false, platform = 'h5', isPay = false, onPay = noop, onImageReady = () => {} }) => {
-    const [visible, setVisible] = useState(false);
+const Index = ({ imgData = [], flat = false, platform = 'h5', isPay = false, onPay = noop, onImageReady = () => {}, relativeToViewport = true }) => {
+  const [visible, setVisible] = useState(false);
     const [defaultImg, setDefaultImg] = useState('');
     const ImagePreviewerRef = React.useRef(null);
     // const [firstImgData, setFirstImgData] = useState(null);
@@ -131,13 +132,13 @@ const Index = ({ imgData = [], flat = false, platform = 'h5', isPay = false, onP
         return <One type={type} bigImages={res.bigImages} onClick={onClick} smallImages={res.smallImages} style={style} />;
       }
       if (imgData.length === 2) {
-        return <Two type={type} bigImages={res.bigImages} onClick={onClick} smallImages={res.smallImages} style={style} />;
+        return <Two type={type} bigImages={res.bigImages} onClick={onClick} smallImages={res.smallImages} style={style} relativeToViewport={relativeToViewport} />;
       }
       if (imgData.length === 3) {
-        return <Three type={type} bigImages={res.bigImages} onClick={onClick} smallImages={res.smallImages} style={style} />;
+        return <Three type={type} bigImages={res.bigImages} onClick={onClick} smallImages={res.smallImages} style={style} relativeToViewport={relativeToViewport}/>;
       }
       if (imgData.length === 4) {
-        return <Four type={type} bigImages={res.bigImages} onClick={onClick} smallImages={res.smallImages} style={style} />;
+        return <Four type={type} bigImages={res.bigImages} onClick={onClick} smallImages={res.smallImages} style={style} relativeToViewport={relativeToViewport} />;
       }
       if (imgData.length >= 5) {
         return (
@@ -149,11 +150,12 @@ const Index = ({ imgData = [], flat = false, platform = 'h5', isPay = false, onP
             style={style}
             imgData={imgData}
             onClickMore={onClickMore}
+            relativeToViewport={relativeToViewport}
           />
         );
       }
       return null;
-    }, [imgData, firstImgData]);
+    }, [imgData, firstImgData, relativeToViewport]);
 
   return (
     <View className={`${styles.container}`}>
@@ -193,7 +195,7 @@ const Index = ({ imgData = [], flat = false, platform = 'h5', isPay = false, onP
     </Row>
   );
 
-  const Three = ({ type, bigImages, smallImages, onClick, style }) => {
+  const Three = ({ type, bigImages, smallImages, onClick, style, relativeToViewport }) => {
     if ( type === 'long' || type === 'longitudinal' ) {
       return (
         <View className={`${styles[style]} ${styles[type]}`}>
@@ -205,7 +207,7 @@ const Index = ({ imgData = [], flat = false, platform = 'h5', isPay = false, onP
               <Row gutter={4} className={styles.smallRow}>
                 {smallImages.map((item, index) => (
                   <Col span={12} key={index} className={styles.smallCol}>
-                    <SmartImg level={2} type={item.fileType} mode='aspectFill' src={item.thumbUrl} onClick={() => onClick(item.id)} />
+                    <SmartImg level={2} type={item.fileType} mode='aspectFill' src={relativeToViewport ? item.thumbUrl : placehold} onClick={() => onClick(item.id)} />
                   </Col>
                 ))}
               </Row>
@@ -223,7 +225,7 @@ const Index = ({ imgData = [], flat = false, platform = 'h5', isPay = false, onP
         <Row gutter={4} className={styles.smallImages}>
           {smallImages.map((item, index) => (
             <Col span={6} className={styles.col} key={index}>
-              <SmartImg level={2} type={item.fileType} src={item.thumbUrl} mode='aspectFill' onClick={() => onClick(item.id)} />
+              <SmartImg level={2} type={item.fileType} src={relativeToViewport ? item.thumbUrl : placehold} mode='aspectFill' onClick={() => onClick(item.id)} />
             </Col>
           ))}
         </Row>
@@ -231,7 +233,7 @@ const Index = ({ imgData = [], flat = false, platform = 'h5', isPay = false, onP
     );
   }
 
-  const Four = ({ type, bigImages, smallImages, onClick, style }) => (
+  const Four = ({ type, bigImages, smallImages, onClick, style, relativeToViewport }) => (
     <Row gutter={4} className={styles[style]}>
       <Col span={8} className={styles.col}>
         <SmartImg level={1} type={bigImages[0].fileType} src={bigImages[0].thumbUrl} mode='aspectFill' onClick={() => onClick(bigImages[0].id)} />
@@ -240,7 +242,7 @@ const Index = ({ imgData = [], flat = false, platform = 'h5', isPay = false, onP
         <Row gutter={4} className={styles.smallRow}>
           {smallImages.map((item, index) => (
             <Col span={12} key={index} className={styles.smallCol}>
-              <SmartImg level={3} type={item.fileType} src={item.thumbUrl} mode='aspectFill' onClick={() => onClick(item.id)} />
+              <SmartImg level={3} type={item.fileType} src={relativeToViewport ? item.thumbUrl : placehold} mode='aspectFill' onClick={() => onClick(item.id)} />
             </Col>
           ))}
         </Row>
@@ -248,19 +250,19 @@ const Index = ({ imgData = [], flat = false, platform = 'h5', isPay = false, onP
     </Row>
   );
 
-  const Five = ({ bigImages, smallImages, onClick, style, imgData = [], onClickMore }) => (
+  const Five = ({ bigImages, smallImages, onClick, style, imgData = [], onClickMore, relativeToViewport }) => (
     <View className={styles[style]}>
       <Row gutter={4} className={styles.bigImages}>
         {bigImages.map((item, index) => (
           <Col span={6} className={styles.col} key={index}>
-            <SmartImg level={2} type={item.fileType} src={item.thumbUrl} mode='aspectFill' onClick={() => onClick(item.id)} />
+            <SmartImg level={2} type={item.fileType} src={relativeToViewport ? item.thumbUrl : placehold} mode='aspectFill' onClick={() => onClick(item.id)} />
           </Col>
         ))}
       </Row>
       <Row gutter={4} className={styles.smallImages}>
         {smallImages.map((item, index) => (
           <Col span={4} className={styles.col} key={index}>
-            <SmartImg level={3} type={item.fileType} src={item.thumbUrl} mode='aspectFill' onClick={() => onClick(item.id)} />
+            <SmartImg level={3} type={item.fileType} src={relativeToViewport ? item.thumbUrl : placehold} mode='aspectFill' onClick={() => onClick(item.id)} />
             {imgData?.length > 5 && index === smallImages.length - 1 && (
               <View className={styles.modalBox} onClick={onClickMore}>{`+${imgData.length - 5}`}</View>
             )}

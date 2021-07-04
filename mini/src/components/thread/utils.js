@@ -180,3 +180,15 @@ export const handleLink = (node) => {
 
   return { url: '' };
 };
+
+export const getWindowHeight = async () => 
+  new Promise((resolve, reject) => {
+      Taro.getSystemInfo({
+          success: function (res) {
+              resolve(res.windowWidth)
+          },
+          fail: function (err) {
+              reject(667)
+          }
+      })
+  })
