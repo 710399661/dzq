@@ -67,10 +67,10 @@ export default class Page extends React.Component {
       // 付费模式处理
       if (siteMode === 'pay') {
         // 已付费用户，直接跳转首页
-        // if (path === PARTNER_INVITE_URL && user.paid) {
-        //   Router.replace({ url: INDEX_URL });
-        //   return false;
-        // }
+        if (path === PARTNER_INVITE_URL && user.paid) {
+          Router.replace({ url: INDEX_URL });
+          return false;
+        }
 
         // 未付费用户访问非白名单页面，强制跳转付费页
         if (path !== PARTNER_INVITE_URL && !MINI_SITE_JOIN_WHITE_LIST.includes(path)) {
@@ -90,10 +90,10 @@ export default class Page extends React.Component {
       // TODO: 强制绑定方案待定
       if (user.isLogin()) {
         // // 绑定微信：开启微信，没有绑定微信
-        if ((site.isOffiaccountOpen || site.isMiniProgramOpen) && path !== '/subPages/user/wx-bind-qrcode/index' && !user.isBindWechat) {
-          Router.redirect({url: '/subPages/user/wx-bind-qrcode/index'});
-          return false;
-        }
+        // if ((site.isOffiaccountOpen || site.isMiniProgramOpen) && path !== '/subPages/user/wx-bind-qrcode/index' && !user.isBindWechat) {
+        //   Router.redirect({url: '/subPages/user/wx-bind-qrcode/index'});
+        //   return false;
+        // }
         // 前置：没有开启微信
         if (!site.isOffiaccountOpen && !site.isMiniProgramOpen) {
           // 绑定昵称：没有开启短信，也没有绑定昵称
