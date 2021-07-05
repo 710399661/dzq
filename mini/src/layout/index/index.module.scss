@@ -18,6 +18,8 @@
   top: 0;
   left: 0;
   transition: all 0.2s ease-out;
+  background-color: $white;
+  z-index: $zindex-backtotop;
 }
 .homeContentTop {
   padding: 0 $padding-4n;

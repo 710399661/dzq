@@ -131,6 +131,7 @@ const Index = ({
             // onImgsLoaded={onImgsLoaded}
             content={useShowMore && cutContentForDisplay ? cutContentForDisplay : urlToLink(filterContent)}
             onClick={handleClick}
+            onImgClick={onImgClick}
           />
         </div>
       </div>

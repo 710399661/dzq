@@ -11,8 +11,6 @@ import ImageDisplay from './image-display';
 import Packet from './packet';
 import styles from './index.module.scss';
 import { View, Text } from '@tarojs/components';
-import useIntersectionObserver from './useIntersectionObserver';
-import { randomStr } from './utils'
 
 /**
  * 帖子内容组件

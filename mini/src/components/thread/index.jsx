@@ -229,7 +229,7 @@ class Index extends React.Component {
           <View className={styles.header} onClick={unifyOnClick || this.onClick}>
               <UserInfo
                 name={ user.nickname || ''}
-                avatar={relativeToViewport ? (user.avatar || '') : ''}
+                avatar={relativeToViewport ? (user.avatar || '') : placehold}
                 location={position.location}
                 view={`${viewCount}`}
                 groupName={group?.groupName}

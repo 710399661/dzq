@@ -1,18 +1,17 @@
 import React, { createRef } from 'react';
 import { inject, observer } from 'mobx-react';
-import Icon from '@discuzq/design/dist/components/icon/index';
-import Tabs from '@discuzq/design/dist/components/tabs/index';
 import { View } from '@tarojs/components'
 import ThreadContent from '../../components/thread';
 import HomeHeader from '../../components/home-header';
 import FilterView from './components/filter-view';
 import BaseLayout from '../../components/base-layout';
 import TopNew from './components/top-news';
-import NavBar from './components/nav-bar';
 import { getSelectedCategoryIds } from '@common/utils/handleCategory';
 import Taro from '@tarojs/taro';
 import { debounce } from '@common/utils/throttle-debounce.js';
 import styles from './index.module.scss';
+import IndexTabs from './components/tabs/index';
+
 @inject('site')
 @inject('user')
 @inject('index')
@@ -136,64 +135,11 @@ class IndexH5Page extends React.Component {
     return dispatch('moreData');
   };
 
-  handleScroll = (e) => {
-    const { scrollTop = 0 } = e?.detail || {};
-    const { headerHeight } = this.state;
-    const { fixedTab } = this.state;
-
-    // 只需要滚到临界点触发setState，而不是每一次滚动都触发
-    if(!fixedTab && scrollTop >= headerHeight) {
-      this.setState({fixedTab: true});
-    } else if(fixedTab && scrollTop < headerHeight) {
-      this.setState({fixedTab: false});
-    }
-
-  }
-
   handleScrollToUpper = (e) => {
     if(this.state.fixedTab) {
       this.setState({fixedTab: false});
     }
   }
-
-  renderTabs = () => {
-    const { index, site } = this.props;
-    const { fixedTab, navBarHeight } = this.state;
-    const { categories = [], activeCategoryId, currentCategories } = index;
-
-    return (
-      <>
-        {categories?.length > 0 && (
-          <>
-          <View
-            ref={this.tabsRef}
-            className={`${styles.homeContent} ${fixedTab ? styles.fixed : ''}`}
-            style={{top: `${navBarHeight}px`}}
-          >
-            <Tabs
-              className={styles.tabsBox}
-              scrollable
-              type="primary"
-              onActive={this.onClickTab}
-              activeId={activeCategoryId}
-              external={
-                <View onClick={this.searchClick} className={styles.tabIcon}>
-                  <Icon name="SecondaryMenuOutlined" className={styles.buttonIcon} size={16} />
-                </View>
-              }
-            >
-              {currentCategories?.map((item, index) => (
-                <Tabs.TabPanel key={index} id={item.pid} label={item.name} />
-              ))}
-            </Tabs>
-          </View>
-          <NavBar title={site?.webConfig?.setSite?.siteName || ''} isShow={fixedTab} />
-          {fixedTab &&  <View className={styles.tabPlaceholder}></View>}
-          </>
-        )}
-      </>
-    );
-  };
 
   renderHeaderContent = () => {
     const { sticks = [] } = this.props.index || {};
@@ -233,7 +179,7 @@ class IndexH5Page extends React.Component {
       >
         <HomeHeader ref={this.headerRef} />
 
-        {this.renderTabs()}
+        <IndexTabs onClickTab={this.onClickTab} searchClick={this.searchClick} />
 
         <View style={{display: isClickTab ? 'none' : 'block'}}>
           {this.renderHeaderContent()}
