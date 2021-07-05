@@ -3,10 +3,10 @@ import { baseLineHeight } from './constants';
 const miniCodeWidth = 192;
 const miniCodeRight = 40;
 
-export const getFooterConfig = ({ baseHeight, miniCode }) => {
+export const getFooterConfig = ({ baseHeight, miniCode, siteName }) => {
   const image = handleMiniCode(miniCode, baseHeight);
   const desc = handleDesc(baseHeight);
-  const siteDesc = handleSiteDes(baseHeight);
+  const siteDesc = handleSiteDes(baseHeight, siteName);
 
   return {
     height: baseLineHeight + miniCodeWidth + 20,
@@ -18,19 +18,16 @@ export const getFooterConfig = ({ baseHeight, miniCode }) => {
 };
 
 // 小程序二维码
-const handleMiniCode = (miniCode, baseHeight) => {
-  return {
+const handleMiniCode = (miniCode, baseHeight) => ({
     url: miniCode,
     x: 260,
     y: baseHeight + baseLineHeight,
     height: 192,
     width: 192,
     zIndex: 10,
-  };
-};
+  });
 
-const handleDesc = (baseHeight) => {
-  return {
+const handleDesc = (baseHeight) => ({
     text: '长按识别小程序码查看详情',
     color: '#0B0B37',
     x: 188,
@@ -42,13 +39,11 @@ const handleDesc = (baseHeight) => {
     textAlign: 'left',
     baseLine: 'top',
     fontFamily: 'PingFang SC',
-  };
-};
+  });
 
 // 站点描述
-const handleSiteDes = (baseHeight) => {
-  return {
-    text: '来自Discuz！Q',
+const handleSiteDes = (baseHeight, siteName) => ({
+    text: siteName,
     color: '#8590A6',
     x: 276,
     y: baseHeight + baseLineHeight + miniCodeWidth + miniCodeRight + 48,
@@ -59,5 +54,4 @@ const handleSiteDes = (baseHeight) => {
     textAlign: 'left',
     baseLine: 'top',
     fontFamily: 'PingFang SC',
-  };
-};
+  });

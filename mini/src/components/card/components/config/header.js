@@ -131,10 +131,10 @@ const handleDesc = (thread) => {
       length = 12
     }
     // 在ios系统中的偏移量
-    let offset = 0
+    let offset = 8
     // 判断是否在安卓或苹果
-    if(browser.env('ios')) {
-      offset = 8
+    if(browser.env('android')) {
+      offset = 0
     }
     // 观看数量开始
     const viewIconStartsX = descriptionStartsX + 

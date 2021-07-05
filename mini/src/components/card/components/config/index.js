@@ -5,7 +5,7 @@ import { getContentConfig } from './content';
 const posterFrameWidth = 8;
 const posterWidth = 710 - posterFrameWidth * 2;
 
-const getConfig = ({ thread, miniCode }) => {
+const getConfig = ({ thread, miniCode, siteName }) => {
   if (!miniCode) {
     return;
   }
@@ -16,6 +16,7 @@ const getConfig = ({ thread, miniCode }) => {
     baseHeight: headerHeight + contentHeight,
     thread,
     miniCode,
+    siteName,
   });
 
   const baseConfig = {

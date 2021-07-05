@@ -5,18 +5,19 @@ import Card from './components/card';
 import { saveToAlbum } from './utils'
 import getConfig from './components/config/index';
 import { throttle } from '@common/utils/throttle-debounce.js';
+import { inject, observer } from 'mobx-react';
 
 const Index = ({
   thread,
-  miniCode
+  miniCode,
+  site
 }) => {
   useEffect(() => {
-    setConfig(getConfig({ thread, miniCode }));
+    setConfig(getConfig({ thread, miniCode, siteName }));
   }, [miniCode])
-
   const [config, setConfig] = useState('')
   const [shareImage, setShareImage] = useState('')
-
+  const {siteName} = site.webConfig?.setSite || ''
   return (
     <View className={styles.container}>
       <Card config={config} setShareImage={setShareImage} miniCode={miniCode}></Card>
@@ -25,4 +26,4 @@ const Index = ({
       </View>
     </View>)
 }
-export default React.memo(Index)
+export default inject('index', 'site')(observer(Index));
