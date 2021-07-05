@@ -24,11 +24,8 @@ import { randomStr } from './utils'
 const Index = (props) => {
   const { title = '', payType, price, paid, attachmentPrice } = props.data || {};
   const needPay = useMemo(() => payType !== 0 && !paid, [paid, payType]);
-  const { onClick, onPay } = props;
+  const { onClick, onPay, relativeToViewport } = props;
 
-  const threadId = useRef(`thread-${randomStr()}`)
-
-  const [relativeToViewport] = useIntersectionObserver(threadId.current, props.data)
 
   // 标题显示37个字符
   const newTitle = useMemo(() => {
@@ -70,9 +67,9 @@ const Index = (props) => {
         {imageData?.length ? (
             <ImageDisplay platform="h5" imgData={imageData} isPay={needPay} onPay={onPay} onClickMore={onClick} relativeToViewport={relativeToViewport} />
         ) : null}
-        {rewardData && <Packet type={1} money={rewardData.money} onClick={onClick} />}
+        {rewardData && <Packet type={1} money={rewardData.money} onClick={onClick} relativeToViewport={relativeToViewport} />}
         {redPacketData && (
-          <Packet money={redPacketData.money || 0} onClick={onClick} condition={redPacketData.condition} />
+          <Packet money={redPacketData.money || 0} onClick={onClick} condition={redPacketData.condition} relativeToViewport={relativeToViewport} />
         )}
         {goodsData && (
             <ProductItem
@@ -89,7 +86,7 @@ const Index = (props) => {
   };
   return (
     <>
-      <View className={styles.wrapper} id={threadId.current} style={{ backgroundColor: relativeToViewport ? 'red' : 'black' }}>
+      <View className={styles.wrapper}>
         {title && (
           <View className={styles.title} onClick={onClick}>
             {newTitle}

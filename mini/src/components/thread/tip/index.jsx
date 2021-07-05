@@ -13,7 +13,7 @@ import { debounce } from '@common/utils/throttle-debounce.js';
  */
 
  const Index = inject('index')(
-  observer(({ imgs = [], tipData = {}, wholeNum = 1,showMore=false, index, showCount = 5, unifyOnClick = null }) => {
+  observer(({ imgs = [], tipData = {}, wholeNum = 1,showMore=false, index, showCount = 5, unifyOnClick = null, relativeToViewport = true }) => {
   const [visible, setVisible] = useState(false);
 
   const onClick = debounce((e) => {
@@ -56,7 +56,7 @@ import { debounce } from '@common/utils/throttle-debounce.js';
                 wholeNum !== 0 && renderUsers?.filter((_, index) => index < showCount).map((item, index) => (
                   <View key={index} className={imgAfterArr[index]}>
                     <Avatar
-                      image={item.avatar}
+                      image={relativeToViewport ? item.avatar : ''}
                       name={item.nickname}
                       size='small'
                     />

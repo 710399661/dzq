@@ -10,8 +10,10 @@ import styles from './index.module.scss';
 import goToLoginPage from '@common/utils/go-to-login-page';
 import threadPay from '@common/pay-bussiness/thread-pay';
 import ThreadCenterView from './ThreadCenterView';
-import { debounce, noop } from './utils'
+import { debounce, noop, getWindowHeight, randomStr, handleAttachmentData } from './utils'
 import { View, Text } from '@tarojs/components'
+import Taro from '@tarojs/taro';
+import placehold from '../../public/dzq-img/placehold.jpg';
 
 @inject('site')
 @inject('index')
@@ -23,7 +25,35 @@ import { View, Text } from '@tarojs/components'
 class Index extends React.Component {
     state = {
       isSendingLike: false,
+      windowHeight: 0,
+      relativeToViewport: true,
     }
+
+    constructor(props) {
+      super(props);
+
+      this.observerObj = null
+      this.threadViewId = `thread-${randomStr()}`
+    }
+
+    componentDidMount() {
+      getWindowHeight().then((res) => {
+        this.setState({ windowHeight: res })
+        const { videoData, imageData, redPacketData, rewardData, } = handleAttachmentData(this.props.data.content);
+          if (videoData || imageData?.length > 2 || (redPacketData && rewardData)) {
+              setTimeout(() => {
+                this.observePage(res)
+              }, 10);
+          }
+      })
+    }
+
+    componentWillUnmount() {
+      if (this.observerObj) {
+        this.observerObj.disconnect() // 关闭观察器
+      }
+    }
+
     // 评论
     onComment = (e) => {
       e && e.stopPropagation();
@@ -153,6 +183,19 @@ class Index extends React.Component {
       onClickIcon(e)
     }
 
+    observePage = (h) => {
+      if (!h) {
+        return
+      }
+
+      const that = this
+      this.observerObj = Taro.createIntersectionObserver().relativeToViewport({ top: h, bottom: h });
+      this.observerObj.observe(`#${that.threadViewId}`, (res) => {
+          const isHidden = res.intersectionRatio <= 0
+          that.setState({ relativeToViewport: !isHidden })
+      });
+  }
+
     render() {
       const { data, className = '', site = {}, showBottomStyle = true, isShowIcon = false, unifyOnClick = null } = this.props;
       const { platform = 'pc' } = site;
@@ -179,12 +222,14 @@ class Index extends React.Component {
       const { isEssence, isPrice, isRedPack, isReward } = displayTag;
       const {getShareData, getShareContent} = this.props.user
       const {shareNickname, shareAvatar, shareThreadid, shareContent} = this.props.user
+      const { relativeToViewport = true } = this.state
+
       return (
-        <View className={`${styles.container} ${className} ${showBottomStyle && styles.containerBottom} ${platform === 'pc' && styles.containerPC}`}>
+        <View className={`${styles.container} ${className} ${showBottomStyle && styles.containerBottom} ${platform === 'pc' && styles.containerPC}`} id={this.threadViewId}>
           <View className={styles.header} onClick={unifyOnClick || this.onClick}>
               <UserInfo
-                name={user.nickname || ''}
-                avatar={user.avatar || ''}
+                name={ user.nickname || ''}
+                avatar={relativeToViewport ? (user.avatar || '') : ''}
                 location={position.location}
                 view={`${viewCount}`}
                 groupName={group?.groupName}
@@ -201,7 +246,7 @@ class Index extends React.Component {
               {isShowIcon && <View className={styles.headerIcon} onClick={unifyOnClick || this.onClickHeaderIcon}><Icon name='CollectOutlinedBig' className={styles.collectIcon}></Icon></View>}
           </View>
 
-          <ThreadCenterView text={text} data={data} onClick={unifyOnClick || this.onClick} onPay={unifyOnClick || this.onPay} platform={platform} />
+          <ThreadCenterView text={text} data={data} onClick={unifyOnClick || this.onClick} onPay={unifyOnClick || this.onPay} platform={platform} relativeToViewport={relativeToViewport} />
 
           <BottomEvent
             userImgs={likeReward.users}
@@ -225,6 +270,7 @@ class Index extends React.Component {
             getShareContent = {getShareContent}
             data={data}
             user={this.props.user}
+            relativeToViewport={relativeToViewport}
           />
         </View>
       );

@@ -8,6 +8,7 @@ import { View, Text } from '@tarojs/components'
 import { getElementRect, randomStr } from '../utils'
 import Taro from '@tarojs/taro';
 import calcVideoSize from '@common/utils/calc-video-size';
+import placehold from '../../../public/dzq-img/placehold.jpg';
 
 /**
  * 视频
@@ -98,17 +99,17 @@ const Index = ({
     <View id={videoId.current} className={styles.container} style={{width: `${width}px`, height: `${height}px`}}>
       {
         width && (
-          relativeToViewport ? <Video
+         <Video
             className={styles.videoBox}
             onReady={onReady}
             onPlay={onPlay}
             onFullscreenChange={onFullscreenChange}
-            src={url}
+            src={relativeToViewport ? url :  placehold}
             width={`${width}px`}
             height={`${height}px`}
-            poster={coverUrl}
+            poster={relativeToViewport ? coverUrl :  placehold}
             duration={time}
-          /> : <View style={{ height: '100%', width: '100%', backgroundColor: '#eee' }}></View>
+          />
         )
       }
       {/* 视频蒙层 已付费时隐藏 未付费时显示 */}

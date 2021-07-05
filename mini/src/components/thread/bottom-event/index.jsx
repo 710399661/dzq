@@ -41,6 +41,7 @@ const Index = ({
   onShare = () => {},
   onComment = () => {},
   onPraise = () => {},
+  relativeToViewport = true
 }) => {
   const postList = useMemo(() => {
     const praise =  {
@@ -88,7 +89,7 @@ const Index = ({
       <View className={needHeight ? styles.user : styles.users}>
         {userImgs.length !== 0 ? <View className={styles.userImg}>
           <View className={styles.portrait}>
-            <Tip tipData={tipData} imgs={userImgs} wholeNum={wholeNum} showCount={5} unifyOnClick={unifyOnClick}></Tip>
+            <Tip tipData={tipData} imgs={userImgs} wholeNum={wholeNum} showCount={5} unifyOnClick={unifyOnClick} relativeToViewport={relativeToViewport}></Tip>
           </View>
           {
             wholeNum !== 0 && (

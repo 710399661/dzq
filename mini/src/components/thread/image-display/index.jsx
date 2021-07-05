@@ -220,7 +220,7 @@ const Index = ({ imgData = [], flat = false, platform = 'h5', isPay = false, onP
     return (
       <View className={`${styles[style]} ${styles[type]}`}>
         <View className={styles.bigImages}>
-          <SmartImg level={1} type={bigImages[0].fileType} src={bigImages[0].thumbUrl} mode='aspectFill' onClick={() => onClick(bigImages[0].id)} />
+          <SmartImg level={1} type={bigImages[0].fileType} src={relativeToViewport ? bigImages[0].thumbUrl : placehold} mode='aspectFill' onClick={() => onClick(bigImages[0].id)} />
         </View>
         <Row gutter={4} className={styles.smallImages}>
           {smallImages.map((item, index) => (
@@ -236,7 +236,7 @@ const Index = ({ imgData = [], flat = false, platform = 'h5', isPay = false, onP
   const Four = ({ type, bigImages, smallImages, onClick, style, relativeToViewport }) => (
     <Row gutter={4} className={styles[style]}>
       <Col span={8} className={styles.col}>
-        <SmartImg level={1} type={bigImages[0].fileType} src={bigImages[0].thumbUrl} mode='aspectFill' onClick={() => onClick(bigImages[0].id)} />
+        <SmartImg level={1} type={bigImages[0].fileType} src={relativeToViewport ? bigImages[0].thumbUrl : placehold} mode='aspectFill' onClick={() => onClick(bigImages[0].id)} />
       </Col>
       <Col span={4} className={styles.col}>
         <Row gutter={4} className={styles.smallRow}>
