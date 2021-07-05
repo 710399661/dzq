@@ -9,7 +9,7 @@ export const getFooterConfig = ({ baseHeight, miniCode, siteName }) => {
   const siteDesc = handleSiteDes(baseHeight, siteName);
 
   return {
-    height: baseLineHeight + miniCodeWidth + 20,
+    height: baseLineHeight + miniCodeWidth,
     config: {
       texts: [desc, siteDesc],
       images: [image],
@@ -43,11 +43,11 @@ const handleDesc = (baseHeight) => ({
 
 // 站点描述
 const handleSiteDes = (baseHeight, siteName) => ({
-    text: siteName,
+    text: `来自${siteName}`,
     color: '#8590A6',
     x: 276,
     y: baseHeight + baseLineHeight + miniCodeWidth + miniCodeRight + 48,
-    lineHeight: baseLineHeight,
+    lineHeight: 78,
     fontSize: 24,
     zIndex: 20,
     lineNum: 1,
