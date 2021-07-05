@@ -67,10 +67,10 @@ export default class Page extends React.Component {
       // 付费模式处理
       if (siteMode === 'pay') {
         // 已付费用户，直接跳转首页
-        if (path === PARTNER_INVITE_URL && user.paid) {
-          Router.replace({ url: INDEX_URL });
-          return false;
-        }
+        // if (path === PARTNER_INVITE_URL && user.paid) {
+        //   Router.replace({ url: INDEX_URL });
+        //   return false;
+        // }
 
         // 未付费用户访问非白名单页面，强制跳转付费页
         if (path !== PARTNER_INVITE_URL && !MINI_SITE_JOIN_WHITE_LIST.includes(path)) {
@@ -153,25 +153,25 @@ export default class Page extends React.Component {
   }
 
   render() {
-    if (!this.props.site.isMiniProgramOpen) {
-      return (
-        <Popup position="center" visible={true} onClose={()=> {}}>
-          <View className={styles.container}>
-            <View className={styles.deleteTips}>
-              <View className={styles.tips}>提示</View>
-              <View className={styles.content}>管理员未开启小程序配置，暂不支持小程序访问</View>
-            </View>
-            <View className={styles.btn}>
-              <Button type='primary' className={styles.exit} onClick={() => {}}>
-                <Navigator openType='exit' target='miniProgram' className={styles.navigator}>
-                  关闭
-                </Navigator>
-              </Button>
-            </View>
-          </View>
-        </Popup>
-      );
-    }
+    // if (!this.props.site.isMiniProgramOpen) {
+    //   return (
+    //     <Popup position="center" visible={true} onClose={()=> {}}>
+    //       <View className={styles.container}>
+    //         <View className={styles.deleteTips}>
+    //           <View className={styles.tips}>提示</View>
+    //           <View className={styles.content}>管理员未开启小程序配置，暂不支持小程序访问</View>
+    //         </View>
+    //         <View className={styles.btn}>
+    //           <Button type='primary' className={styles.exit} onClick={() => {}}>
+    //             <Navigator openType='exit' target='miniProgram' className={styles.navigator}>
+    //               关闭
+    //             </Navigator>
+    //           </Button>
+    //         </View>
+    //       </View>
+    //     </Popup>
+    //   );
+    // }
 
     // 如果被劫持到其它页面，则不展示当前页
     if (!this.isPass()) {

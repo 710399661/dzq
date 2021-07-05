@@ -109,41 +109,40 @@ const handleNickname = (thread) => {
     baseLine: 'top',
   }
 }
+
 // 处理头像旁边的描述
 const handleDesc = (thread) => {
-    const descriptionFontSize = 14;
-    const positionMaxLength = 200;
+    const descriptionFontSize = 12;
+    const positionMaxLength = 180;
     // 处理位置宽度
     let positionLength = getByteLen(thread.position?.location) * descriptionFontSize;
     if (positionLength !== 0) {
-        positionLength = positionLength + positionIconWidth;
+        positionLength = positionLength + positionIconWidth + minGap;
     }
-
     if (positionLength > positionMaxLength) {
         positionLength = positionMaxLength;
     }
     // 处理发布时间宽度
-    let diffTimeLength = getByteLen(thread.diffTime) * descriptionFontSize;
-
-    if (diffTimeLength > 150) {
-        diffTimeLength = 150;
+    const diffTimeLength = getByteLen(thread.diffTime) * descriptionFontSize;
+    let length = 8
+    // 计算观看数量的间隔
+    if(positionLength) {
+      length = 12
     }
-
     // 观看数量开始
-    const positionEllipsis = descriptionFontSize * 2;
-    const viewIconStartsX = descriptionStartsX +
-                            diffTimeLength +
-                            positionLength +
-                            minGap * 4 + 
-                            (positionLength === positionMaxLength ? positionIconWidth + positionEllipsis + minGap * 8 : 0);
+    const viewIconStartsX = descriptionStartsX + 
+                            diffTimeLength + 
+                            positionLength + 
+                            minGap * length +
+                            (positionLength === positionMaxLength ? positionIconWidth : 0);
     const descTexts = [
         // 时间，比如：40分钟前
         {
-            text: thread.diffTime.substr(0, 10),
+            text: thread.diffTime,
             color: '#8590A6',
             x: descriptionStartsX,
             y: descriptionY,
-            width: diffTimeLength + minGap,
+            width: diffTimeLength + minGap * 4,
             lineHeight: 34,
             fontSize: 24,
             textAlign: 'left',
@@ -176,13 +175,13 @@ const handleDesc = (thread) => {
         },
     ]
     if (thread.position.location) {
-        const positionIconStartsX = descriptionStartsX + diffTimeLength + minGap * 4;
+        const positionIconStartsX = descriptionStartsX + diffTimeLength + minGap * 8
         descTexts.push(
             // 位置
             {
                 text: thread.position.location,
                 color: '#8590A6',
-                x: positionIconStartsX + minGap + positionIconWidth,
+                x: positionIconStartsX + minGap * 2 + positionIconWidth,
                 y: descriptionY,
                 width: positionLength,
                 lineHeight: 34,
