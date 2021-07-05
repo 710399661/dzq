@@ -5,7 +5,7 @@ import { getContentConfig } from './content';
 const posterFrameWidth = 8;
 const posterWidth = 710 - posterFrameWidth * 2;
 
-const getConfig = ({ thread, miniCode }) => {
+const getConfig = ({ thread, miniCode, siteName }) => {
   if (!miniCode) {
     return;
   }
@@ -16,11 +16,12 @@ const getConfig = ({ thread, miniCode }) => {
     baseHeight: headerHeight + contentHeight,
     thread,
     miniCode,
+    siteName,
   });
 
   const baseConfig = {
     width: posterWidth,
-    height: headerHeight + contentHeight + footerHeight,
+    height: headerHeight + contentHeight + footerHeight + 20,
     backgroundColor: '#fff',
     debug: false,
     blocks: [],
@@ -34,7 +35,7 @@ const getConfig = ({ thread, miniCode }) => {
 };
 
 const mergeObj = (arr) => {
-  var numArgs = arr.length;
+  const numArgs = arr.length;
   if (!numArgs) {
     return {};
   }

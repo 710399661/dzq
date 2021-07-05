@@ -8,7 +8,13 @@ export const getByteLen = (val) => {
     if (a.match(/[^\x00-\xff]/ig) != null) {
       len += 2;
     } else {
-      len += 1.5;
+      switch(a) {
+        case '1': len += 0.8; break;
+        case '7': len += 1.09; break;
+        case ' ': len += 0.66; break;
+        case ':': len += 0.52; break;
+        default: len += 1.2;
+      }
     }
   }
   return len;
