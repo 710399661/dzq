@@ -1,21 +1,22 @@
 import { getHeaderConfig } from './header';
 import { getFooterConfig } from './footer';
 import { getContentConfig } from './content';
+import { checkAndGetBase64Src } from '../../utils'
 
 const posterFrameWidth = 8;
 const posterWidth = 710 - posterFrameWidth * 2;
 
-const getConfig = ({ thread, miniCode, siteName }) => {
+const getConfig = async ({ thread, miniCode, siteName }) => {
   if (!miniCode) {
     return;
   }
-
+  const codeUrl = await checkAndGetBase64Src(miniCode.base64Img)
   const { height: headerHeight, config: headerConfig } = getHeaderConfig({ thread });
   const { height: contentHeight, config: contentConfig } = getContentConfig({ baseHeight: headerHeight, thread });
   const { height: footerHeight, config: footerConfig } = getFooterConfig({
     baseHeight: headerHeight + contentHeight,
     thread,
-    miniCode,
+    codeUrl,
     siteName,
   });
   const baseConfig = {

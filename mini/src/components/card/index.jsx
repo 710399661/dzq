@@ -13,7 +13,12 @@ const Index = ({
   site
 }) => {
   useEffect(() => {
-    setConfig(getConfig({ thread, miniCode, siteName }));
+    getConfig({ thread, miniCode, siteName }).then(
+      config => {
+        console.log(config)
+        setConfig(config);
+      }
+    )
   }, [miniCode])
   const [config, setConfig] = useState('')
   const [shareImage, setShareImage] = useState('')
