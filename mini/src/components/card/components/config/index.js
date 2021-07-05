@@ -20,7 +20,7 @@ const getConfig = ({ thread, miniCode }) => {
 
   const baseConfig = {
     width: posterWidth,
-    height: headerHeight + contentHeight + footerHeight,
+    height: headerHeight + contentHeight + footerHeight + 20,
     backgroundColor: '#fff',
     debug: false,
     blocks: [],
@@ -34,7 +34,7 @@ const getConfig = ({ thread, miniCode }) => {
 };
 
 const mergeObj = (arr) => {
-  var numArgs = arr.length;
+  const numArgs = arr.length;
   if (!numArgs) {
     return {};
   }

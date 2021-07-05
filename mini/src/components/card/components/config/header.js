@@ -4,6 +4,7 @@ import position from '../../../../public/dzq-img/position.png'
 import defaultAvatar from '../../../../public/dzq-img/default-avatar.png'
 import anonymous from '../../../../public/dzq-img/anonymous.png'
 import { posterFrameWidth, posterWidth, descriptionY, positionIconWidth, eyeIconWidth, nameAndTagsY, posterPadding, avatarWidth, userInfoHeight, descriptionStartsX, baseX, minGap } from './constants';
+import browser from '../../../../../../common/utils/browser'
 
 export const getHeaderConfig = ({ thread }) => {
 
@@ -129,6 +130,12 @@ const handleDesc = (thread) => {
     if(positionLength) {
       length = 12
     }
+    // 在ios系统中的偏移量
+    let offset = 0
+    // 判断是否在安卓或苹果
+    if(browser.env('ios')) {
+      offset = 8
+    }
     // 观看数量开始
     const viewIconStartsX = descriptionStartsX + 
                             diffTimeLength + 
@@ -196,7 +203,7 @@ const handleDesc = (thread) => {
             {
                 url: position,
                 x: positionIconStartsX,
-                y: descriptionY + parseInt(minGap / 2), // 增加2个像素来对齐安卓位置图标
+                y: descriptionY + parseInt(minGap / 2) + offset, // 增加2个像素来对齐安卓位置图标
                 height: 26,
                 width: positionIconWidth,
                 zIndex: 10,
