@@ -127,13 +127,13 @@ class CommentAction extends CommentStore {
       newData.lastThreeComments = [];
 
       // 头部添加评论
-      if (sort === false) {
+      if (sort === true) {
         commentList.unshift(newData);
         ThreadStore && ThreadStore.setCommentList(commentList);
       }
 
       // 尾部添加评论
-      if (sort === true && isNoMore === true) {
+      if (sort === false && isNoMore === true) {
         commentList.push(newData);
         ThreadStore && ThreadStore.setCommentList(commentList);
       }
