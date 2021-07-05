@@ -9,7 +9,12 @@
 }
 
 .positionSticky {
-  top: rem(-308) !important;
+  top: 0 !important;
+}
+:global {
+  .is-userinfo-show {
+    top: -316px !important;
+  }
 }
 
 .bottom {
