@@ -18,17 +18,15 @@ const getConfig = ({ thread, miniCode, siteName }) => {
     miniCode,
     siteName,
   });
-
   const baseConfig = {
     width: posterWidth,
-    height: headerHeight + contentHeight + footerHeight + 20,
+    height: headerHeight + contentHeight + footerHeight,
     backgroundColor: '#fff',
     debug: false,
     blocks: [],
     images: [],
     texts: [],
   };
-
   const config = mergeObj([baseConfig, headerConfig, contentConfig, footerConfig]);
 
   return config;

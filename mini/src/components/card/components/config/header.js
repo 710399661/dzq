@@ -131,7 +131,7 @@ const handleDesc = (thread) => {
       length = 12
     }
     // 在ios系统中的偏移量
-    let offset = 8
+    let offset = -2
     // 判断是否在安卓或苹果
     if(browser.env('android')) {
       offset = 0
@@ -175,7 +175,7 @@ const handleDesc = (thread) => {
         {
             url: eyeImg,
             x: viewIconStartsX,
-            y: descriptionY + 6,
+            y: descriptionY + 6 + offset,
             height: 20 + 2,
             width: eyeIconWidth + 4,
             zIndex: 10,
@@ -203,7 +203,7 @@ const handleDesc = (thread) => {
             {
                 url: position,
                 x: positionIconStartsX,
-                y: descriptionY + parseInt(minGap / 2) + offset, // 增加2个像素来对齐安卓位置图标
+                y: descriptionY + parseInt(minGap / 2), // 增加2个像素来对齐安卓位置图标
                 height: 26,
                 width: positionIconWidth,
                 zIndex: 10,
