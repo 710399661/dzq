@@ -3,11 +3,11 @@ import { baseLineHeight } from './constants';
 const miniCodeWidth = 192;
 const miniCodeRight = 40;
 
-export const getFooterConfig = ({ baseHeight, miniCode, siteName }) => {
-  const image = handleMiniCode(miniCode, baseHeight);
+export const getFooterConfig = ({ baseHeight, codeUrl, siteName }) => {
+  const image = handleMiniCode(codeUrl, baseHeight);
   const desc = handleDesc(baseHeight);
   const siteDesc = handleSiteDes(baseHeight, siteName);
-
+  
   return {
     height: baseLineHeight + miniCodeWidth,
     config: {
@@ -18,8 +18,8 @@ export const getFooterConfig = ({ baseHeight, miniCode, siteName }) => {
 };
 
 // 小程序二维码
-const handleMiniCode = (miniCode, baseHeight) => ({
-    url: miniCode,
+const handleMiniCode = (codeUrl, baseHeight) => ({
+    url: codeUrl,
     x: 260,
     y: baseHeight + baseLineHeight,
     height: 192,

@@ -86,3 +86,30 @@ export const saveToAlbum = (shareImage) => () => {
     }
   })
 };
+
+// base64转url
+export function checkAndGetBase64Src(imgPath, index) {
+  return new Promise((resolve, reject) => {
+    const[, format, bodyData] = /data:image\/(\w+);base64,(.*)/.exec(imgPath) || [];
+    if(!format) {
+      resolve(imgPath);
+      return;
+    }
+    
+    const filePath = `${Taro.env.USER_DATA_PATH}/temp${index || ''}.png`;
+    const buffer = Taro.base64ToArrayBuffer(bodyData);
+
+    const fsm = Taro.getFileSystemManager();
+    fsm.writeFile({
+      filePath,
+      data: buffer,
+      encoding:'binary',
+      success() {
+        resolve(filePath);
+      },
+      fail(err) {
+        reject(err);
+      }
+    });
+  });
+}
