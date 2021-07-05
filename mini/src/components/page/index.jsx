@@ -90,10 +90,10 @@ export default class Page extends React.Component {
       // TODO: 强制绑定方案待定
       if (user.isLogin()) {
         // // 绑定微信：开启微信，没有绑定微信
-        // if ((site.isOffiaccountOpen || site.isMiniProgramOpen) && path !== '/subPages/user/wx-bind-qrcode/index' && !user.isBindWechat) {
-        //   Router.redirect({url: '/subPages/user/wx-bind-qrcode/index'});
-        //   return false;
-        // }
+        if ((site.isOffiaccountOpen || site.isMiniProgramOpen) && path !== '/subPages/user/wx-bind-qrcode/index' && !user.isBindWechat) {
+          Router.redirect({url: '/subPages/user/wx-bind-qrcode/index'});
+          return false;
+        }
         // 前置：没有开启微信
         if (!site.isOffiaccountOpen && !site.isMiniProgramOpen) {
           // 绑定昵称：没有开启短信，也没有绑定昵称
@@ -153,25 +153,25 @@ export default class Page extends React.Component {
   }
 
   render() {
-    // if (!this.props.site.isMiniProgramOpen) {
-    //   return (
-    //     <Popup position="center" visible={true} onClose={()=> {}}>
-    //       <View className={styles.container}>
-    //         <View className={styles.deleteTips}>
-    //           <View className={styles.tips}>提示</View>
-    //           <View className={styles.content}>管理员未开启小程序配置，暂不支持小程序访问</View>
-    //         </View>
-    //         <View className={styles.btn}>
-    //           <Button type='primary' className={styles.exit} onClick={() => {}}>
-    //             <Navigator openType='exit' target='miniProgram' className={styles.navigator}>
-    //               关闭
-    //             </Navigator>
-    //           </Button>
-    //         </View>
-    //       </View>
-    //     </Popup>
-    //   );
-    // }
+    if (!this.props.site.isMiniProgramOpen) {
+      return (
+        <Popup position="center" visible={true} onClose={()=> {}}>
+          <View className={styles.container}>
+            <View className={styles.deleteTips}>
+              <View className={styles.tips}>提示</View>
+              <View className={styles.content}>管理员未开启小程序配置，暂不支持小程序访问</View>
+            </View>
+            <View className={styles.btn}>
+              <Button type='primary' className={styles.exit} onClick={() => {}}>
+                <Navigator openType='exit' target='miniProgram' className={styles.navigator}>
+                  关闭
+                </Navigator>
+              </Button>
+            </View>
+          </View>
+        </Popup>
+      );
+    }
 
     // 如果被劫持到其它页面，则不展示当前页
     if (!this.isPass()) {
