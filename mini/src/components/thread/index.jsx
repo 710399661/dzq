@@ -235,6 +235,7 @@ class Index extends React.Component {
                   userId={user?.userId}
                   platform={platform}
                   onClick={unifyOnClick || this.onUser}
+                  relativeToViewport={relativeToViewport} 
                 />
                 {isShowIcon && <View className={styles.headerIcon} onClick={unifyOnClick || this.onClickHeaderIcon}><Icon name='CollectOutlinedBig' className={styles.collectIcon}></Icon></View>}
             </View>
@@ -273,6 +274,7 @@ class Index extends React.Component {
               getShareContent = {getShareContent}
               data={data}
               user={this.props.user}
+              relativeToViewport={relativeToViewport} 
             />
             </>
           )
