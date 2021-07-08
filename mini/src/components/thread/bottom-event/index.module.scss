@@ -1,17 +1,4 @@
 @import '@common/styles/index.scss';
-
-.grayBg {
-  background: $body-bg-color;
-}
-.containerTip {
-  min-height: 23px;
-  background: $body-bg-color;
-}
-.containerSharing {
-  min-height: 23px;
-  margin: $margin-4n 0 $margin-2n;
-  background: $body-bg-color;
-}
 .user {
   display: flex;
   justify-content: space-between;

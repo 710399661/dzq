@@ -2,7 +2,6 @@ import React from 'react';
 
 import styles from './index.module.scss';
 import { View, Image } from '@tarojs/components'
-import classNames from 'classnames';
 
 /**
  * 单个商品内容展示
@@ -12,21 +11,16 @@ import classNames from 'classnames';
  * @prop {boolean}       loading
  */
 
-const Index = ({ image, title, amount = 0, loading, className: _className = '', onClick, relativeToViewport }) => {
+const Index = ({ image, title, amount = 0, loading, className: _className = '', onClick }) => {
   const _title = !loading ? title || '暂无内容' : '内容加载中';
 
   return (
-    <View className={classNames(styles.container, _className, relativeToViewport ? "" : styles.grayBg)} onClick={onClick}>
-      {
-        relativeToViewport &&
-        <>
-          <Image className={`${styles.image} ${!image ? styles.empty : ''}`} src={image} />
-          <View className={styles.content}>
-            <View className={styles.title}>{_title}</View>
-            <View className={styles.amount}>¥{amount}</View>
-          </View>
-        </>
-      }
+    <View className={`${styles.container} ${_className}`} onClick={onClick}>
+      <Image className={`${styles.image} ${!image ? styles.empty : ''}`} src={image} />
+      <View className={styles.content}>
+        <View className={styles.title}>{_title}</View>
+        <View className={styles.amount}>¥{amount}</View>
+      </View>
     </View>
   );
 };
