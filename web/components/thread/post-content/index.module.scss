@@ -20,6 +20,15 @@
         &:not(:global(.qq-emotion)) {
           max-width: 100%;
           overflow: hidden;
+          height: rem(190);
+          width: rem(190);
+          margin-right: $margin-2n;
+          margin-bottom: $margin-2n;
+          background-size: cover;
+          object-fit: cover;
+        }
+        &:last-child {
+          margin-right: 0;
         }
       }
 

@@ -20,6 +20,15 @@
           // max-width: 100%;
           // max-height: 2px;
           overflow: hidden;
+          height: 190px;
+          width: 190px;
+          margin-right: 8px;
+          margin-bottom: 8px;
+          background-size: cover;
+          object-fit: cover;
+        }
+        &:last-child {
+          margin-right: 0;
         }
       }
 
