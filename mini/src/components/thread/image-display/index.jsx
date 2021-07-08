@@ -7,6 +7,8 @@ import { View, Image } from '@tarojs/components'
 import SmartImg from '@components/smart-image';
 import Taro from '@tarojs/taro';
 import {calcImageType, calcImageDefaultType} from '@common/utils/calc-image-type';
+import { getHeight } from './utils'
+
 const { Col, Row } = Flex
 
 // TODO 图片懒加载
@@ -27,11 +29,22 @@ const Index = ({
 
     const imagePreviewers = useMemo(() => imgData.map(item => item.url), [imgData]);
 
+    const [imageH, setImageH] = useState({});
+
     useEffect(() => {
       if (visible && ImagePreviewerRef && ImagePreviewerRef.current) {
         ImagePreviewerRef.current.show();
       }
     }, [visible]);
+
+    useEffect(() => {
+      const height = getHeight(imgData)
+      if (relativeToViewport) {
+        setImageH({ minHeight: `${height}px` })
+      } else {
+        setImageH({ minHeight: `${height}px`, background: '#f5f7f8' })
+      }
+    }, [imgData, relativeToViewport])
 
     const onClick = (id) => {
       if (isPay) {
@@ -168,8 +181,8 @@ const Index = ({
   // }, [relativeToViewport])
 
   return (
-    <View className={`${styles.container}`}>
-      {ImageView}
+    <View className={`${styles.container}`} style={imageH}>
+      {relativeToViewport && ImageView}
       {visible && (
         <ImagePreviewer
           ref={ImagePreviewerRef}

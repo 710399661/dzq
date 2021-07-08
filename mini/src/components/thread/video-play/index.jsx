@@ -30,7 +30,6 @@ const Index = ({
   money = 0,
   status = 0,
   onPay = noop,
-  changeHeight = noop,
   baselayout = {},
   v_width = null,
   v_height = null,
@@ -81,23 +80,19 @@ const Index = ({
   }
 
   useEffect(() => {
-    if (relativeToViewport) {
-      getElementRect(videoId.current).then(res => {
-        const info = Taro.getSystemInfoSync();
-  
-        const { width, height } = calcVideoSize({
-          parentWidth: res?.width || 343,
-          v_width,
-          v_height,
-          viewHeight: info.windowHeight
-        });
-        setWidth(width);
-        setHeight(height);
-  
-        changeHeight()
-      })
-    }
-  }, [relativeToViewport]);
+    getElementRect(videoId.current).then(res => {
+      const info = Taro.getSystemInfoSync();
+
+      const { width, height } = calcVideoSize({
+        parentWidth: res?.width || 343,
+        v_width,
+        v_height,
+        viewHeight: info.windowHeight
+      });
+      setWidth(width);
+      setHeight(height);
+    })
+  }, []);
 
   return (
     <View id={videoId.current} className={styles.container} style={{ 
@@ -105,7 +100,7 @@ const Index = ({
       height: `${height}px` 
     }}>
       {
-        width && ( 
+        width && relativeToViewport && ( 
           <Video
             className={styles.videoBox}
             onReady={onReady}

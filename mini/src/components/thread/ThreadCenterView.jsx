@@ -26,13 +26,11 @@ const Index = (props) => {
   const { 
     onClick, 
     onPay, 
-    relativeToViewport = true, 
-    changeHeight = noop, 
-    useShowMore = true, 
-    setUseShowMore = noop 
+    relativeToViewport = true,
   } = props;
 
-  const wrapperId= useRef(`thread-wrapper-${randomStr()}`)
+  const titleId= useRef(`thread-titleId-${randomStr()}`)
+  const [titleH, setTitleH] = useState({})
 
   // 标题显示37个字符
   const newTitle = useMemo(() => {
@@ -41,6 +39,12 @@ const Index = (props) => {
     }
     return title;
   }, [title]);
+
+  useEffect(() => {
+    getElementRect(titleId.current).then(res => {
+      setTitleH({ minHeight: `${res?.height}px` })
+    })
+  }, [newTitle])
 
   // 帖子属性内容
   const renderThreadContent = ({ content: data, attachmentPrice, payType, paid } = {}) => {
@@ -63,9 +67,6 @@ const Index = (props) => {
             onPay={onPay} 
             onRedirectToDetail={onClick} 
             relativeToViewport={relativeToViewport}
-            changeHeight={changeHeight}
-            useShowMore={useShowMore}
-            setUseShowMore={setUseShowMore}
           />
         )}
         {videoData && (
@@ -79,7 +80,6 @@ const Index = (props) => {
               isPay={needPay}
               status={videoData.status}
               relativeToViewport={relativeToViewport}
-              changeHeight={changeHeight}
             />
           </WrapperView>
         )}
@@ -95,7 +95,7 @@ const Index = (props) => {
         ) : null}
         {rewardData && <Packet type={1} money={rewardData.money} onClick={onClick} />}
         {redPacketData && (
-          <Packet money={redPacketData.money || 0} onClick={onClick} condition={redPacketData.condition} />
+          <Packet money={redPacketData.money || 0} onClick={onClick} condition={redPacketData.condition} relativeToViewport={relativeToViewport} />
         )}
         {goodsData && (
             <ProductItem
@@ -103,19 +103,20 @@ const Index = (props) => {
               amount={goodsData.price}
               title={goodsData.title}
               onClick={onClick}
+              relativeToViewport={relativeToViewport}
             />
         )}
-        {audioData && <AudioPlay url={audioData.mediaUrl} isPay={needPay} onPay={onPay} />}
-        {fileData?.length ? <AttachmentView threadId={threadId} attachments={fileData} onPay={onPay} isPay={needPay} /> : null}
+        {audioData && <AudioPlay url={audioData.mediaUrl} isPay={needPay} onPay={onPay} relativeToViewport={relativeToViewport} />}
+        {fileData?.length ? <AttachmentView threadId={threadId} attachments={fileData} onPay={onPay} isPay={needPay} relativeToViewport={relativeToViewport} /> : null}
       </>
     );
   };
   return (
     <>
-      <View id={wrapperId.current} className={styles.wrapper}>
+      <View className={styles.wrapper}>
         {title && (
-          <View className={styles.title} onClick={onClick}>
-            {newTitle}
+          <View className={styles.title} onClick={onClick} id={titleId.current} style={titleH}>
+            {relativeToViewport && newTitle}
           </View>
         )}
 

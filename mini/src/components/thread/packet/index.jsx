@@ -9,7 +9,7 @@ import rewardQuestion from '../../../../../web/public/dzq-img/reward-question.pn
  * @prop {string}  type 判断是红包还是悬赏
  * @prop {string}  condition 判断是集赞领红包还是评论领红包
  */
-const Index = ({ money = 0, type = 0, onClick, condition = 0 }) => {
+const Index = ({ money = 0, type = 0, onClick, condition = 0, relativeToViewport = true }) => {
 
   const title = useMemo(() => {
     if (type === 0) {
@@ -37,11 +37,17 @@ const Index = ({ money = 0, type = 0, onClick, condition = 0 }) => {
 
   return (
     <View className={styles.container} onClick={onClick}>
-      <View className={styles.wrapper}>
-        <Image className={styles.img} src={url} />
-        <Text className={styles.title}>{title}</Text>
-        <Text className={styles.money}>￥{formatMoney}</Text>
-      </View>
+          <View className={styles.wrapper}>
+          {
+            relativeToViewport && (
+              <>
+                <Image className={styles.img} src={url} />
+                <Text className={styles.title}>{title}</Text>
+                <Text className={styles.money}>￥{formatMoney}</Text>
+              </>
+            )
+          }
+          </View>
     </View>
   );
 }

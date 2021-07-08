@@ -38,8 +38,6 @@ const Index = ({
   loading,
   customHoverBg = false,
   relativeToViewport = true,
-  changeHeight = noop,
-  setUseShowMore = noop,
   ...props
 }) => {
   // 内容是否超出屏幕高度
@@ -47,6 +45,9 @@ const Index = ({
   const [cutContentForDisplay, setCutContentForDisplay] = useState("");
   const [showMore, setHiddenMore] = useState(!useShowMore);
   const contentWrapperRef = useRef(null);
+
+  const [richTextH, setRichTextH] = useState({})
+  const richTextId = useRef(`richText-id-${randomStr()}`)
 
   const texts = {
     showMore: '查看更多',
@@ -70,7 +71,6 @@ const Index = ({
       // 内容过长直接跳转到详情页面
       onRedirectToDetail && onRedirectToDetail();
     } else {
-      setUseShowMore()
       setHiddenMore(true);
     }
   }, [contentTooLong]);
@@ -99,7 +99,7 @@ const Index = ({
   }
 
   useEffect(() => {
-    const lengthInLine = parseInt((contentWrapperRef.current.offsetWidth || 704) / 16);
+    const lengthInLine = parseInt((contentWrapperRef.current?.offsetWidth || 704) / 16);
     const length = fuzzyCalcContentLength(filterContent, lengthInLine);
     const maxContentLength = lengthInLine * 6; // 如果默认长度是704，一共可容纳264个字符
 
@@ -117,29 +117,30 @@ const Index = ({
   }, [filterContent]);
 
   useEffect(() => {
-    if (relativeToViewport) {
-      changeHeight()
-    }
-  }, [showMore, relativeToViewport])
+    getElementRect(richTextId.current).then(res => {
+      setRichTextH({ minHeight: `${res?.height}px` })
+    })
+  }, [showMore])
 
   return (
-    <View className={styles.container} {...props}>
-      <View
+    <View className={styles.container} {...props} id={richTextId.current} style={richTextH}>
+      {relativeToViewport && <View
         ref={contentWrapperRef}
         className={`${styles.contentWrapper} ${showHideCover ? styles.hideCover : ''} ${customHoverBg ? styles.bg : ''}`}
         onClick={!showMore ? onShowMore : handleClick}
       >
         <View className={styles.content}>
-          {relativeToViewport && <RichText content={(useShowMore && cutContentForDisplay) ? cutContentForDisplay : urlToLink(filterContent)} onClick={handleClick} />}
+          <RichText content={(useShowMore && cutContentForDisplay) ? cutContentForDisplay : urlToLink(filterContent)} onClick={handleClick} />
         </View>
       </View>
-      {!loading && useShowMore && !showMore && (
+      }
+      {!loading && useShowMore && !showMore && relativeToViewport && (
         <View className={styles.showMore} onClick={onShowMore}>
           <View className={styles.hidePercent}>{texts.showMore}</View>
           <Icon className={styles.icon} name="RightOutlined" size={12} />
         </View>
       )}
-      {!loading && showMore && isPayContent && (
+      {!loading && showMore && isPayContent && relativeToViewport && (
         <View className={styles.payInfo}>
           <View className={styles.hidePercent}>{texts.hidePercent}</View>
           {/* <Button type="primary" onClick={onPay} className={styles.payButton}>

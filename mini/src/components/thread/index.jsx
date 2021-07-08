@@ -215,10 +215,7 @@ class Index extends React.Component {
       const { minHeight, useShowMore } = this.state
 
       return (
-        <View className={`${styles.container} ${className} ${showBottomStyle && styles.containerBottom} ${platform === 'pc' && styles.containerPC}`} style={{ minHeight: `${minHeight}px` }} id={this.threadStyleId}>
-          {
-          relativeToViewport && (
-            <>
+        <View className={`${styles.container} ${className} ${showBottomStyle && styles.containerBottom} ${platform === 'pc' && styles.containerPC}`} id={this.threadStyleId}>
             <View className={styles.header} onClick={unifyOnClick || this.onClick}>
                 <UserInfo
                   name={user.nickname || ''}
@@ -276,9 +273,6 @@ class Index extends React.Component {
               user={this.props.user}
               relativeToViewport={relativeToViewport} 
             />
-            </>
-          )
-        }
         </View>
       );
     }
