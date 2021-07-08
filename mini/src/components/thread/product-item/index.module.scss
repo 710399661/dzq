@@ -9,6 +9,7 @@
   box-sizing: border-box;
   border-radius: 5px;
   background: $body-bg-color;
+  min-height: 108px;
   .image {
     flex: none;
     width: 82px;
@@ -48,4 +49,8 @@
       color: $error-color;
     }
   }
+}
+
+.grayBg {
+  background: $body-bg-color;
 }
