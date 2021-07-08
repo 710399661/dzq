@@ -8,7 +8,7 @@ import styles from './index.module.scss';
 
 const { Col, Row } = Flex
 
-const Index = ({ visible, data: tmpData = [], current, onSubmit = noop, onCancel = noop, router }) => {
+const Index = ({ permissions = {}, visible, data: tmpData = [], current, onSubmit = noop, onCancel = noop, router }) => {
   const [first, setFirst] = useState('all');
   const [firstChildren, setFirstChildren] = useState();
   const [second, setSecond] = useState('');
@@ -20,8 +20,23 @@ const Index = ({ visible, data: tmpData = [], current, onSubmit = noop, onCancel
   const data = useMemo(() => {
     const newData = filterData;
     newData[0].data = tmpData;
+    const defautlFilter = newData[1];
+    const newDefaultFiler = [];
+    for ( let i = 0; i < defautlFilter.data.length; i++ ) {
+      if ( permissions[defautlFilter.data[i].pid] !== undefined && permissions[defautlFilter.data[i].pid] !== null ) {
+        if ( !permissions[defautlFilter.data[i].pid] ) {
+          continue;
+        }
+      }
+      // 红包特殊处理
+      if ( !permissions['redpacket'] && defautlFilter.data[i].pid === '106' ) {
+        continue;
+      }
+      newDefaultFiler.push(defautlFilter.data[i]);
+    }
+    newData[1].data = newDefaultFiler;
     return newData;
-  }, [tmpData]);
+  }, [permissions, tmpData]);
 
   useEffect(() => {
     const { categoryids = [], types = 'all', essence } = current || {};
