@@ -8,7 +8,6 @@ import { extensionList, isPromise, noop } from '../utils';
 import { View, Text } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import Downloader from './downloader';
-import classNames from 'classnames';
 
 import { throttle } from '@common/utils/throttle-debounce.js';
 
@@ -29,7 +28,6 @@ const Index = ({
   user = null,
   threadId = null,
   thread = null,
-  relativeToViewport = true,
 }) => {
   // 处理文件大小的显示
   const handleFileSize = (fileSize) => {
@@ -173,31 +171,26 @@ const Index = ({
   const Normal = ({ item, index, type }) => {
     const iconName = handleIcon(type);
     return (
-      <View className={classNames(styles.container)} key={index} onClick={onClick} >
-        {
-          relativeToViewport &&
-          <>
-            <View className={styles.wrapper}>
-              <View className={styles.left}>
-                <Icon className={styles.containerIcon} size={20} name={iconName} />
-                <View className={styles.containerText}>
-                  <Text className={styles.content}>{item.fileName}</Text>
-                  <Text className={styles.size}>{handleFileSize(parseFloat(item.fileSize || 0))}</Text>
-                </View>
-              </View>
-
-              <View className={styles.right}>
-                <Text onClick={throttle(() => onLinkShare(item), 1000)}>链接</Text>
-                <View className={styles.label}>
-                  { downloading[index] ?
-                    <Spin className={styles.spinner} type="spinner" /> :
-                    <Text onClick={throttle(() => onDownLoad(item, index), 1000)}>下载</Text>
-                  }
-                </View>
-              </View>
+      <View className={styles.container} key={index} onClick={onClick} >
+        <View className={styles.wrapper}>
+          <View className={styles.left}>
+            <Icon className={styles.containerIcon} size={20} name={iconName} />
+            <View className={styles.containerText}>
+              <Text className={styles.content}>{item.fileName}</Text>
+              <Text className={styles.size}>{handleFileSize(parseFloat(item.fileSize || 0))}</Text>
             </View>
-          </>
-        }
+          </View>
+
+          <View className={styles.right}>
+            <Text onClick={throttle(() => onLinkShare(item), 1000)}>链接</Text>
+            <View className={styles.label}>
+              { downloading[index] ?
+                <Spin className={styles.spinner} type="spinner" /> :
+                <Text onClick={throttle(() => onDownLoad(item, index), 1000)}>下载</Text>
+              }
+            </View>
+          </View>
+        </View>
       </View>
     );
   };
@@ -224,9 +217,7 @@ const Index = ({
             return (
               !isPay ? (
                 <Normal key={index} item={item} index={index} type={type} />
-              ) : 
-              relativeToViewport &&
-              (
+              ) : (
                 <Pay key={index} item={item} index={index} type={type} />
               )
             );

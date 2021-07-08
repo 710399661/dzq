@@ -7,7 +7,6 @@ import ShareButton from '../share-button'
 import Popup from '@discuzq/design/dist/components/popup/index';
 import goToLoginPage from '@common/utils/go-to-login-page';
 import Taro from '@tarojs/taro'
-import classNames from 'classnames';
 import Toast from '@discuzq/design/dist/components/toast';
 
 /**
@@ -39,7 +38,6 @@ const Index = ({
   shareContent,
   user,
   unifyOnClick = null,
-  relativeToViewport = true,
   onShare = () => {},
   onComment = () => {},
   onPraise = () => {},
@@ -86,72 +84,57 @@ const Index = ({
   const needHeight = useMemo(() => userImgs.length !== 0 || comment > 0 || sharing > 0, [userImgs, comment, sharing])
   const thread = index
   return (
-    <View className={styles.container}>
-      <View className={classNames(needHeight ? styles.user : styles.users, relativeToViewport ? "" : styles.containerTip)}>
-        {userImgs.length !== 0 ?
-          relativeToViewport &&
-          <>
-            <View className={styles.userImg}>
-              <View className={styles.portrait}>
-                <Tip tipData={tipData} imgs={userImgs} wholeNum={wholeNum} showCount={5} unifyOnClick={unifyOnClick}></Tip>
-              </View>
-              {
-                wholeNum !== 0 && (
-                  <Text className={styles.numText}>
-                    {wholeNum}
-                  </Text>
-                )
-              }
-            </View>
-          </>
-        : <View></View>}
-        <View className={classNames(styles.commentSharing, relativeToViewport ? "" : styles.containerSharing)}>
+    <View>
+      <View className={needHeight ? styles.user : styles.users}>
+        {userImgs.length !== 0 ? <View className={styles.userImg}>
+          <View className={styles.portrait}>
+            <Tip tipData={tipData} imgs={userImgs} wholeNum={wholeNum} showCount={5} unifyOnClick={unifyOnClick}></Tip>
+          </View>
           {
-            relativeToViewport &&
-            <>
-              {comment > 0 && <Text className={styles.commentNum}>{`${comment}条评论`}</Text>}
-              {comment > 0 && sharing > 0 && <Text className={styles.division}>·</Text>}
-              {sharing > 0 && <Text className={styles.commentNum}>{`${sharing}次分享`}</Text>}
-            </>
+            wholeNum !== 0 && (
+              <Text className={styles.numText}>
+                {wholeNum}
+              </Text>
+            )
           }
+        </View> : <View></View>}
+        <View className={styles.commentSharing}>
+          {comment > 0 && <Text className={styles.commentNum}>{`${comment}条评论`}</Text>}
+          {comment > 0 && sharing > 0 && <Text className={styles.division}>·</Text>}
+          {sharing > 0 && <Text className={styles.commentNum}>{`${sharing}次分享`}</Text>}
         </View>
       </View>
 
-      <View className={classNames(needHeight ? styles.operation : styles.operations, relativeToViewport ? "" : styles.grayBg)}>
+      <View className={needHeight ? styles.operation : styles.operations}>
         {
-          relativeToViewport &&
-          <>
-            {
-              postList.map((item, index) => (
-                  item.name === '分享'?(
-                    <View key={index} className={styles.fabulous} onClick={unifyOnClick || handleClickShare}>
-                    <View className={styles.fabulousIcon}>
-                        <Icon
-                        className={`${styles.icon} ${item.type}`}
-                        name={item.icon}
-                        size={16}>
-                      </Icon>
-                    </View>
-                    <Text className={styles.fabulousPost}>
-                      {item.name}
-                    </Text>
-                  </View>
-                  ):
-                  (<View key={index} className={styles.fabulous} onClick={unifyOnClick || item.event}>
-                    <View className={styles.fabulousIcon}>
-                        <Icon
-                        className={`${styles.icon} ${item.type} ${isLiked && item.name === '赞' ? styles.likedColor : styles.dislikedColor}`}
-                        name={item.icon}
-                        size={16}>
-                      </Icon>
-                    </View>
-                    <Text className={isLiked && item.name ===  '赞' ? styles.fabulousCancel: styles.fabulousPost}>
-                      {item.name}
-                    </Text>
-                  </View>)
-              ))
-            }
-          </>
+          postList.map((item, index) => (
+              item.name === '分享'?(
+                <View key={index} className={styles.fabulous} onClick={unifyOnClick || handleClickShare}>
+                 <View className={styles.fabulousIcon}>
+                    <Icon
+                    className={`${styles.icon} ${item.type}`}
+                    name={item.icon}
+                    size={16}>
+                  </Icon>
+                </View>
+                <Text className={styles.fabulousPost}>
+                  {item.name}
+                </Text>
+              </View>
+              ):
+              (<View key={index} className={styles.fabulous} onClick={unifyOnClick || item.event}>
+                 <View className={styles.fabulousIcon}>
+                    <Icon
+                    className={`${styles.icon} ${item.type} ${isLiked && item.name === '赞' ? styles.likedColor : styles.dislikedColor}`}
+                    name={item.icon}
+                    size={16}>
+                  </Icon>
+                </View>
+                <Text className={isLiked && item.name ===  '赞' ? styles.fabulousCancel: styles.fabulousPost}>
+                  {item.name}
+                </Text>
+              </View>)
+          ))
         }
       </View>
 

@@ -1,15 +1,10 @@
 @import '@common/styles/index.scss';
 
-.container {
+.contianer {
   @include cursor-on-pc;
   position: relative;
   display: flex;
   flex: 1;
-  min-height: 36px;
-}
-
-.grayBg {
-  background: $body-bg-color;
 }
 
 .avatar {
