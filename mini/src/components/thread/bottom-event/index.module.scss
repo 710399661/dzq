@@ -1,10 +1,10 @@
 @import '@common/styles/index.scss';
 
-.container {
-  min-height: 48px
-}
 .grayBg {
   background: $body-bg-color;
+}
+.containerTip {
+  min-height: 23px;
 }
 .user {
   display: flex;
@@ -49,6 +49,7 @@
   justify-content: space-between;
   border-top: $border-color solid 1px;
   box-sizing: border-box;
+  min-height: 48px
 }
 .operations {
   height: 52px;

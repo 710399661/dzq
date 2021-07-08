@@ -86,12 +86,12 @@ const Index = ({
   const needHeight = useMemo(() => userImgs.length !== 0 || comment > 0 || sharing > 0, [userImgs, comment, sharing])
   const thread = index
   return (
-    <View className={classNames(styles.container, relativeToViewport ? "" : styles.grayBg)}>
-      {
-        relativeToViewport &&
-        <>
-          <View className={needHeight ? styles.user : styles.users}>
-            {userImgs.length !== 0 ? <View className={styles.userImg}>
+    <View className={styles.container}>
+      <View className={classNames(styles.containerTip, needHeight ? styles.user : styles.users, relativeToViewport ? "" : styles.grayBg)}>
+        {userImgs.length !== 0 ?
+          relativeToViewport &&
+          <>
+            <View className={styles.userImg}>
               <View className={styles.portrait}>
                 <Tip tipData={tipData} imgs={userImgs} wholeNum={wholeNum} showCount={5} unifyOnClick={unifyOnClick}></Tip>
               </View>
@@ -102,15 +102,20 @@ const Index = ({
                   </Text>
                 )
               }
-            </View> : <View></View>}
-            <View className={styles.commentSharing}>
-              {comment > 0 && <Text className={styles.commentNum}>{`${comment}条评论`}</Text>}
-              {comment > 0 && sharing > 0 && <Text className={styles.division}>·</Text>}
-              {sharing > 0 && <Text className={styles.commentNum}>{`${sharing}次分享`}</Text>}
             </View>
-          </View>
+          </>
+        : <View></View>}
+        <View className={styles.commentSharing}>
+          {comment > 0 && <Text className={styles.commentNum}>{`${comment}条评论`}</Text>}
+          {comment > 0 && sharing > 0 && <Text className={styles.division}>·</Text>}
+          {sharing > 0 && <Text className={styles.commentNum}>{`${sharing}次分享`}</Text>}
+        </View>
+      </View>
 
-          <View className={needHeight ? styles.operation : styles.operations}>
+      <View className={classNames(needHeight ? styles.operation : styles.operations, relativeToViewport ? "" : styles.grayBg)}>
+        {
+          relativeToViewport &&
+          <>
             {
               postList.map((item, index) => (
                   item.name === '分享'?(
@@ -141,17 +146,17 @@ const Index = ({
                   </View>)
               ))
             }
-          </View>
+          </>
+        }
+      </View>
 
-          {show && <Popup
-            position="bottom"
-            visible={show}
-            onClose={onClose}
-          >
-            <ShareButton data={data} setShow={setShow} tipData={tipData} index={thread} shareContent={shareContent} getShareContent={getShareContent} shareThreadid={shareThreadid} shareAvatar={shareAvatar} shareNickname={shareNickname} getShareData={getShareData}></ShareButton>
-          </Popup>}
-        </>
-      }
+      {show && <Popup
+        position="bottom"
+        visible={show}
+        onClose={onClose}
+      >
+        <ShareButton data={data} setShow={setShow} tipData={tipData} index={thread} shareContent={shareContent} getShareContent={getShareContent} shareThreadid={shareThreadid} shareAvatar={shareAvatar} shareNickname={shareNickname} getShareData={getShareData}></ShareButton>
+      </Popup>}
     </View>
   );
 };
