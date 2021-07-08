@@ -87,7 +87,7 @@ const Index = ({
   const thread = index
   return (
     <View className={styles.container}>
-      <View className={classNames(styles.containerTip, needHeight ? styles.user : styles.users, relativeToViewport ? "" : styles.grayBg)}>
+      <View className={classNames(needHeight ? styles.user : styles.users, relativeToViewport ? "" : styles.containerTip)}>
         {userImgs.length !== 0 ?
           relativeToViewport &&
           <>
@@ -105,10 +105,15 @@ const Index = ({
             </View>
           </>
         : <View></View>}
-        <View className={styles.commentSharing}>
-          {comment > 0 && <Text className={styles.commentNum}>{`${comment}条评论`}</Text>}
-          {comment > 0 && sharing > 0 && <Text className={styles.division}>·</Text>}
-          {sharing > 0 && <Text className={styles.commentNum}>{`${sharing}次分享`}</Text>}
+        <View className={classNames(styles.commentSharing, relativeToViewport ? "" : styles.containerSharing)}>
+          {
+            relativeToViewport &&
+            <>
+              {comment > 0 && <Text className={styles.commentNum}>{`${comment}条评论`}</Text>}
+              {comment > 0 && sharing > 0 && <Text className={styles.division}>·</Text>}
+              {sharing > 0 && <Text className={styles.commentNum}>{`${sharing}次分享`}</Text>}
+            </>
+          }
         </View>
       </View>
 
