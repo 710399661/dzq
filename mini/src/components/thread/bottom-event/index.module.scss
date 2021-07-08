@@ -1,4 +1,11 @@
 @import '@common/styles/index.scss';
+
+.container {
+  min-height: 48px
+}
+.grayBg {
+  background: $body-bg-color;
+}
 .user {
   display: flex;
   justify-content: space-between;

@@ -65,14 +65,14 @@ const VirtualList = ({
     if(!threadId || !updatedThreadData) return;
 
     let newArr = [ ...dataSource ];
-    newArr.forEach((subArr) => {
+    for(let subArr of newArr) {
       for(let i = 0; i < subArr.length; i++) {
         if(subArr[i].threadId === threadId) {
           subArr[i] = updatedThreadData;
           break;
         }
       }
-    });
+    }
     setDataSource(newArr);
   }
 

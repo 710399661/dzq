@@ -36,54 +36,59 @@ export default function UserInfo(props) {
 
   const isPc = props.platform === 'pc';
 
-  const { onClick = () => {} } = props
+  const { onClick = () => {}, relativeToViewport = true } = props
 
   return (
-    <View className={classNames(styles.contianer, !props.hideInfoPopip && styles.cursor)}>
-      <Avatar
-        isShowUserInfo={!props.hideInfoPopip && props.platform === 'pc'}
-        userId={props.userId}
-        className={styles.avatar}
-        circle={true}
-        image={props.avatar}
-        name={props.name || ''}
-        onClick={onClick}
-      ></Avatar>
+    <View className={classNames(styles.container, !props.hideInfoPopip && styles.cursor, relativeToViewport ? "" : styles.grayBg)}>
+      {
+        relativeToViewport &&
+        <>
+          <Avatar
+            isShowUserInfo={!props.hideInfoPopip && props.platform === 'pc'}
+            userId={props.userId}
+            className={styles.avatar}
+            circle={true}
+            image={props.avatar}
+            name={props.name || ''}
+            onClick={onClick}
+          ></Avatar>
 
-      <View className={styles.right}>
-        <View className={styles.info}>
-          <View className={styles.name} onClick={(e) => props.onClick(e)}>{props.name}</View>
-          {!props.isAnonymous && props.groupName && <View className={`${styles.groupName} ${tagsNumber > 3 ? styles.groupNameText : ''}`}>{props.groupName}</View>}
-        </View>
-
-        <View className={styles.meta}>
-          {props.time && <Text className={styles.time}>{props.time.substr(0, 10)}</Text>}
-          {props.location && (
-            <View className={styles.location}>
-              <Icon name="PositionOutlined" size={14}></Icon>
-              <Text>{props.location}</Text>
+          <View className={styles.right}>
+            <View className={styles.info}>
+              <View className={styles.name} onClick={(e) => props.onClick(e)}>{props.name}</View>
+              {!props.isAnonymous && props.groupName && <View className={`${styles.groupName} ${tagsNumber > 3 ? styles.groupNameText : ''}`}>{props.groupName}</View>}
             </View>
-          )}
-          {props.view && (
-            <View className={styles.view}>
-              <Icon name="EyeOutlined" className={styles.viewIcon}></Icon>
-              <Text>{props.view}</Text>
-            </View>
-          )}
-        </View>
-      </View>
 
-      <View className={styles.tags}>
-        {props.isEssence && (
-          <View className={classNames('dzq-tag', styles.categoryEssence)}>
-            <Text className="dzq-tag-text">{tagsNumber > 2 && !isPc ? '精' : '精华'}</Text>
+            <View className={styles.meta}>
+              {props.time && <Text className={styles.time}>{props.time.substr(0, 10)}</Text>}
+              {props.location && (
+                <View className={styles.location}>
+                  <Icon name="PositionOutlined" size={14}></Icon>
+                  <Text>{props.location}</Text>
+                </View>
+              )}
+              {props.view && (
+                <View className={styles.view}>
+                  <Icon name="EyeOutlined" className={styles.viewIcon}></Icon>
+                  <Text>{props.view}</Text>
+                </View>
+              )}
+            </View>
           </View>
-        )}
-        {/* {props.isEssence && <Tag type="primary">精华</Tag>} */}
-        {props.isReward && <Tag type="warning">{tagsNumber > 2 && !isPc ? '悬' : '悬赏'}</Tag>}
-        {props.isRed && <Tag type="danger">{tagsNumber > 2 && !isPc ? '红' : '红包'}</Tag>}
-        {props.isPay && <Tag type="success">{tagsNumber > 2 && !isPc ? '付' : '付费'}</Tag>}
-      </View>
+
+          <View className={styles.tags}>
+            {props.isEssence && (
+              <View className={classNames('dzq-tag', styles.categoryEssence)}>
+                <Text className="dzq-tag-text">{tagsNumber > 2 && !isPc ? '精' : '精华'}</Text>
+              </View>
+            )}
+            {/* {props.isEssence && <Tag type="primary">精华</Tag>} */}
+            {props.isReward && <Tag type="warning">{tagsNumber > 2 && !isPc ? '悬' : '悬赏'}</Tag>}
+            {props.isRed && <Tag type="danger">{tagsNumber > 2 && !isPc ? '红' : '红包'}</Tag>}
+            {props.isPay && <Tag type="success">{tagsNumber > 2 && !isPc ? '付' : '付费'}</Tag>}
+          </View>
+        </>
+      }
     </View>
   );
 }
