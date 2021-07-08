@@ -206,7 +206,7 @@ class IndexH5Page extends React.Component {
   };
 
   render() {
-    const { index } = this.props;
+    const { index, user } = this.props;
     const { isFinished } = this.state;
     const { threads = {}, currentCategories, filter, threadError, sticks } = index;
     const { currentPage, totalPage, pageData } = threads || {};
@@ -254,6 +254,7 @@ class IndexH5Page extends React.Component {
           onCancel={this.onClose}
           visible={this.state.visible}
           onSubmit={this.changeFilter}
+          permissions={user.threadExtendPermissions}
         />
       </BaseLayout>
     );
