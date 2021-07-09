@@ -80,8 +80,8 @@ class DzqApp extends App {
     if ( webConfig ) {
       try {
         const {setSite} = webConfig;
-        const {siteTitle, siteIntroduction, siteFavicon} = setSite;
-        setWxShare(siteTitle, siteIntroduction, window.location.origin, siteFavicon);
+        const {siteName, siteIntroduction, siteFavicon} = setSite;
+        setWxShare(siteName, siteIntroduction, window.location.origin, siteFavicon);
       } catch(err) {
         setWxShare('Discuz!Q', 'Discuz!Q', window.location.origin, null);
       }
