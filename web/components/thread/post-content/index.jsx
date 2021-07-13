@@ -118,7 +118,7 @@ const PostContent = ({
   }, [filterContent]);
 
   return (
-    <div className={classnames(styles.container, usePointer ? styles.usePointer : '')} {...props}>
+    <div className={classnames(styles.container, usePointer ? styles.usePointer : '')}>
       <div
         ref={contentWrapperRef}
         className={`${styles.contentWrapper} ${(useShowMore && showMore) ? styles.hideCover : ''} ${customHoverBg ? styles.bg : ''}`}

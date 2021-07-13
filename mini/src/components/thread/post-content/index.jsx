@@ -104,7 +104,7 @@ import { urlToLink } from '@common/utils/replace-url-to-a';
   }, [filterContent]);
   
   return (
-    <View className={styles.container} {...props}>
+    <View className={styles.container}>
       <View
         ref={contentWrapperRef}
         className={`${styles.contentWrapper} ${useShowMore && showMore ? styles.hideCover : ''} ${customHoverBg ? styles.bg : ''}`}

@@ -73,28 +73,6 @@
       transform: rotateZ(90deg);
     }
   }
-  .payInfo {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    .hidePercent {
-      font-weight: normal;
-      font-size: rem($font-size-primary);
-      line-height: rem($font-line-height-primary);
-      text-align: left;
-      color: $primary-color;
-    }
-    .payButton {
-      margin-top: rem($padding-4n);
-      line-height: rem(16.8);
-    }
-    .payButtonIcon {
-      margin-right: rem($padding-2n);
-      width: rem(13.93);
-      height: rem(16.62);
-      background-color: $white;
-    }
-  }
 }
 
 .usePointer{
