@@ -1,5 +1,5 @@
 import React from 'react';
-import WXAuthorizationPage from '@layout/user/h5/wx-authorization';
+import WXAuthorizationPage from '@layout/user/h5/rebind-authorization';
 import { inject } from 'mobx-react';
 import ViewAdapter from '@components/view-adapter';
 import Redirect from '@components/redirect';
@@ -15,7 +15,7 @@ class WXAuthorization extends React.Component {
               pc={
                 <Redirect jumpUrl={'/user/login'} />
               }
-              title={`授权登录`}
+              title='授权登录'
             />;
   }
 }
