@@ -136,6 +136,10 @@ class index extends Component {
     Router.push({ url: '/my/edit/paypwd' });
   };
 
+  handleGoToAdditionalInfo = () => {
+    Router.push({ url: '/my/edit/additional-info' });
+  };
+
   render() {
     const { isConfirm } = this.state;
     // 条件都满足时才显示微信
@@ -145,9 +149,7 @@ class index extends Component {
         <div className={styles.mainContent}>
           <div>
             {/* 头部 */}
-            <div>
-              <UserCenterEditHeader />
-            </div>
+            <UserCenterEditHeader />
             {/* middle */}
             <div className={styles.userCenterEditMiddle}>
               <h3>个人信息</h3>
@@ -164,17 +166,6 @@ class index extends Component {
                   </div>
                 </div>
               </div>
-              {this.props.site?.isSmsOpen && (
-                <div className={styles.userCenterEditItem}>
-                  <div className={styles.userCenterEditLabel}>
-                    <label>手机号码</label>
-                  </div>
-                  <div className={styles.userCenterEditValue} onClick={this.handleGoToEditMobile}>
-                    <div className={styles.ucText}>{this.user.mobile || '去绑定'}</div>
-                    <Icon name="RightOutlined" />
-                  </div>
-                </div>
-              )}
               <div className={styles.userCenterEditItem}>
                 <div className={styles.userCenterEditLabel}>
                   <label>账户密码</label>
@@ -194,28 +185,49 @@ class index extends Component {
                 </div>
               </div>
               {IS_WECHAT_ACCESSABLE && (
-                <div className={styles.userCenterEditItem} style={{ border: 'none' }}>
+                <div className={styles.userCenterEditItem}>
                   <div className={styles.userCenterEditLabel}>
                     <label>微信</label>
                     <div className={styles.userCenterEditWeChat}>
                       <Avatar size="small" image={this.user.wxHeadImgUrl} name={this.user.wxNickname} />
                       <span>{this.user.wxNickname}</span>
+                      <div className={styles.linkText} onClick={() => {
+                        Router.push({ url: '/user/rebind' });
+                      }}
+                      >换绑</div>
                     </div>
                   </div>
+                  <div className={styles.userCenterEditItem}>
+                    <div className={styles.userCenterEditLabel}>
+                      <label>支付密码</label>
+                    </div>
+                    <div className={styles.userCenterEditValue} onClick={this.handleGoToEditPayPwd}>
+                      <div className={styles.ucText}>{this.props.user?.canWalletPay ? '修改' : '设置'}</div>
+                      <Icon name="RightOutlined" />
+                    </div>
+                  </div>
+                  {IS_WECHAT_ACCESSABLE && (
+                    <div className={styles.userCenterEditItem} style={{ border: 'none' }}>
+                      <div className={styles.userCenterEditLabel}>
+                        <label>微信</label>
+                        <div className={styles.userCenterEditWeChat}>
+                          <Avatar size="small" image={this.user.wxHeadImgUrl} name={this.user.wxNickname} />
+                          <span>{this.user.wxNickname}</span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
-            </div>
-            {/* bottom */}
-            {/* <div className={styles.userCenterEditBottom}>
-              <h3>实名认证</h3>
-              <div className={styles.userCenterEditItem}>
+              <div className={styles.userCenterEditItem} onClick={this.handleGoToAdditionalInfo}>
                 <div className={styles.userCenterEditLabel}>
-                  <label>申请实名认证</label>
-                  <div>去认证</div>
+                  <label className={styles.userLabelName}>补充信息</label>
                 </div>
-                <div><Icon name="RightOutlined" /></div>
+                <div className={styles.userCenterEditValue}>
+                  <Icon name="RightOutlined" size={12} />
+                </div>
               </div>
-            </div> */}
+            </div>
           </div>
           <Copyright />
         </div>
