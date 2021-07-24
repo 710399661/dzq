@@ -173,8 +173,7 @@
   margin: 0 auto;
   text-align: center;
   padding-bottom: $padding-10 * 5;
-  min-height: calc(100vh - 250px);
-  overflow: hidden;
+  min-height: calc(100vh - 235px);
 }
 @mixin pc_content {
   width: 300px;
