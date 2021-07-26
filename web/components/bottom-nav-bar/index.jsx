@@ -20,7 +20,7 @@ const BottomNavBar = ({ router, user, fixed = true, placeholder = false, curr = 
   }, [curr]);
 
   const [tabs, setTabs] = useState([
-    { icon: 'HomeOutlined', text: '首页', active: checkCurrActiveTab(curr, 'home'), router: '/' },
+    { icon: 'HomeOutlined', text: '首页', active: checkCurrActiveTab(curr, 'home'), router: '/index' },
     { icon: 'FindOutlined', text: '发现', active: checkCurrActiveTab(curr, 'search'), router: '/search' },
     { icon: 'PlusOutlined', router: '/thread/post' },
     { icon: 'MailOutlined', text: '消息', active: checkCurrActiveTab(curr, 'message'), router: '/message' },
@@ -69,7 +69,7 @@ const BottomNavBar = ({ router, user, fixed = true, placeholder = false, curr = 
               {
                 i.icon === 'MailOutlined' ? (
                   <UnreadRedDot dotStyle={{top: "-6px"}} unreadCount={totalUnread}>
-                    <Icon name={i.icon} size={22} />
+                    <Icon name={i.icon} size={20} />
                   </UnreadRedDot>
                 ) : (
                   <Icon name={i.icon} size={20} />
