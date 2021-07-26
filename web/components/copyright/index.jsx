@@ -10,9 +10,15 @@ class CopyRight extends React.Component {
     super(props)
   }
   render() {
-    const { site, center, line } = this.props;
-    if ( !site || !site.webConfig || !site.webConfig.setSite) return null;
-    const { setSite } = site.webConfig;
+    const { site, center, line, className, mode, marginTop, marginBottom} = this.props;
+    if ( !site?.webConfig?.setSite ) {
+      return null;
+    }
+
+    const { platform, webConfig } = site;
+    const { setSite } = webConfig;
+    const isH5 = platform === 'h5';
+
     const clsName = classnames(styles.container, {
       [`${styles.center}`]: center,
       [`${styles.line}`]: line,
