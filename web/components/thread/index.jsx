@@ -82,10 +82,7 @@ class Index extends React.Component {
     // 点赞
     onPraise = (e) => {
       e && e.stopPropagation();
-<<<<<<< HEAD
-=======
       this.updateViewCount();
->>>>>>> origin/releases
       this.handlePraise();
     }
     handlePraise = debounce(() => {
@@ -117,10 +114,7 @@ class Index extends React.Component {
     // 支付
     onPay = (e) => {
       e && e.stopPropagation();
-<<<<<<< HEAD
-=======
       this.updateViewCount();
->>>>>>> origin/releases
       this.handlePay();
     }
     handlePay = debounce(async () => {
