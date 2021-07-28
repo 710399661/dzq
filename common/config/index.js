@@ -1,5 +1,5 @@
 const config = {
-  version: 'v3.21.0715'
+  version: DISCUZ_CONFIG_VERSION
 };
 
 module.exports = function () {
