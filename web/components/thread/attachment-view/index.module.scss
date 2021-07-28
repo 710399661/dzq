@@ -1,8 +1,12 @@
 @import '@common/styles/index.scss';
+
 .wrapper {
   :last-child {
     margin-bottom: 0;
   }
+}
+.audioPlayer {
+  margin-bottom: rem(8);
 }
 .container {
   position: relative;
