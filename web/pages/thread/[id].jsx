@@ -94,6 +94,7 @@ class Detail extends React.Component {
     }
   }
 
+
   updateViewCount = async (id) => {
     const { site } = this.props;
     const { openViewCount } = site?.webConfig?.setSite || {};
@@ -133,7 +134,7 @@ class Detail extends React.Component {
           const contentStr = htmlToString(text);
           if (contentStr) {
             return contentStr.length > 28 ? `${contentStr.substr(0, 28)}...` : contentStr;
-          };
+          }
         }
 
         const arr = [];
