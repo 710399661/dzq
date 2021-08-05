@@ -30,6 +30,8 @@ import WalletStore from './wallet/action';
 import VListStore from './vlist/action';
 import CardStore from './card/action';
 import CommentPosition from './thread/comment-position/action';
+import EmotionStore from './emotion/action';
+
 useStaticRendering(isServer());
 
 
@@ -68,6 +70,7 @@ export default function initializeStore(initProps = {}) {
       wallet: new WalletStore(),
       vlist: new VListStore(),
       commentPosition: new CommentPosition(),
+      emotion: new EmotionStore()
     };
   }
   if (store.getStore() === null) {
@@ -103,6 +106,7 @@ export default function initializeStore(initProps = {}) {
       wallet: new WalletStore(),
       vlist: new VListStore(),
       commentPosition: new CommentPosition(),
+      emotion: new EmotionStore()
     });
   }
 
