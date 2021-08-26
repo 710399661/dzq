@@ -56,9 +56,9 @@ const Index = ({
     });
 
     await thread.fetchThreadAttachmentUrl(threadId, attachmentId).then((res) => {
-      if(res?.code === 0 && res?.data) {
+      if (res?.code === 0 && res?.data) {
         const { url, fileName } = res.data;
-        if(!url) {
+        if (!url) {
           Toast.info({ content: '获取下载链接失败' });
         }
         callback(url, fileName);
@@ -76,7 +76,7 @@ const Index = ({
       });
   };
 
-  const [downloading, setDownloading] =        useState(Array.from({ length: attachments.length }, () => false));
+  const [downloading, setDownloading] = useState(Array.from({ length: attachments.length }, () => false));
 
   const onDownLoad = (item, index) => {
     updateViewCount();
@@ -98,14 +98,14 @@ const Index = ({
 
       // if(isWeiXin()) {
       //   window.location.href = item.url;
-        
+
       //   Toast.info({ content: '下载成功' });
       // } else {
-        const attachmentId = item.id;
-        fetchDownloadUrl(threadId, attachmentId, (url, fileName) => {
-          // window.location.href = url;
-          download(url, fileName);
-        });
+      const attachmentId = item.id;
+      fetchDownloadUrl(threadId, attachmentId, (url, fileName) => {
+        // window.location.href = url;
+        download(url, fileName);
+      });
       // }
 
       // downloading[index] = false;
@@ -174,7 +174,7 @@ const Index = ({
       fetchDownloadUrl(threadId, attachmentId, async (url, fileName) => {
         // 链接拼接
         url = splicingLink(url, fileName);
-        
+
         setTimeout(() => {
           if (!h5Share({ url })) {
             navigator.clipboard.writeText(url); // qq浏览器不支持异步document.execCommand('Copy')
@@ -240,7 +240,7 @@ const Index = ({
     return !!file.readyToPlay;
   };
 
-  const Normal = ({ item, index, type }) => {
+  const renderNormal = ({ item, index, type }) => {
     if (isAttachPlayable(item)) {
       const { url, fileName, fileSize } = item;
 
@@ -262,7 +262,7 @@ const Index = ({
       <div className={styles.container} key={index} onClick={onClick} >
         <div className={styles.wrapper}>
           <div className={styles.left}>
-            <img className={styles.containerIcon} src={getAttachmentIconLink(type)}/>
+            <img className={styles.containerIcon} src={getAttachmentIconLink(type)} />
             <div className={styles.containerText}>
               <span className={styles.content}>{item.fileName}</span>
               <span className={styles.size}>{handleFileSize(parseFloat(item.fileSize || 0))}</span>
@@ -275,22 +275,22 @@ const Index = ({
             }
             <span className={styles.span} onClick={throttle(() => onLinkShare(item), 1000)}>链接</span>
             <div className={styles.label}>
-              { downloading[index]
+              {downloading[index]
                 ? <Spin className={styles.spinner} type="spinner" />
                 : <span className={styles.span} onClick={throttle(() => onDownLoad(item, index), 1000)}>下载</span>
               }
             </div>
           </div>
         </div>
-      </div>
+      </div >
     );
   };
 
   const Pay = ({ item, index, type }) => (
-      <div className={`${styles.container} ${styles.containerPay}`} key={index} onClick={onPay}>
-        <img className={styles.containerIcon} src={getAttachmentIconLink(type)}/>
-        <span className={styles.content}>{item.fileName}</span>
-      </div>
+    <div className={`${styles.container} ${styles.containerPay}`} key={index} onClick={onPay}>
+      <img className={styles.containerIcon} src={getAttachmentIconLink(type)} />
+      <span className={styles.content}>{item.fileName}</span>
+    </div>
   );
 
   // 是否展示 查看更多
@@ -310,32 +310,33 @@ const Index = ({
 
   return (
     <div className={styles.wrapper}>
-        {
-          attachments.map((item, index) => {
-            if (isShowMore && index >= ATTACHMENT_FOLD_COUNT) {
-              return null;
-            }
+      {
+        attachments.map((item, index) => {
+          if (isShowMore && index >= ATTACHMENT_FOLD_COUNT) {
+            return null;
+          }
 
-            // 获取文件类型
-            const extension = item?.extension || '';
-            const type = extensionList.indexOf(extension.toUpperCase()) > 0
-              ? extension.toUpperCase()
-              : 'UNKNOWN';
-            return (
-              !isPay ? (
-                <Normal key={index} item={item} index={index} type={type} />
-              ) : (
-                <Pay key={index} item={item} index={index} type={type} />
-              )
-            );
-          })
-        }
-        {
-          isShowMore ? (<div className={styles.loadMore} onClick={clickMore}>
-            查看更多<Icon name='RightOutlined' className={styles.icon} size={12} />
-          </div>) : <></>
-        }
-        { previewFile ? <FilePreview file={previewFile} onClose={() => setPreviewFile(null) } /> : <></> }
+          // 获取文件类型
+          const extension = item?.extension || '';
+          const type = extensionList.indexOf(extension.toUpperCase()) > 0
+            ? extension.toUpperCase()
+            : 'UNKNOWN';
+          return (
+            !isPay ? (
+              // <Normal key={index} item={item} index={index} type={type} />
+              renderNormal({ item, index, type })
+            ) : (
+              <Pay key={index} item={item} index={index} type={type} />
+            )
+          );
+        })
+      }
+      {
+        isShowMore ? (<div className={styles.loadMore} onClick={clickMore}>
+          查看更多<Icon name='RightOutlined' className={styles.icon} size={12} />
+        </div>) : <></>
+      }
+      {previewFile ? <FilePreview file={previewFile} onClose={() => setPreviewFile(null)} /> : <></>}
     </div>
   );
 };
