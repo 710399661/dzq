@@ -6,7 +6,7 @@ import DVditor from '@components/editor';
 import Title from '@components/thread-post/title';
 import { AttachmentToolbar, DefaultToolbar } from '@components/editor/toolbar';
 import Position from '@components/thread-post/position';
-import { Button, Audio, AudioRecord, Tag } from '@discuzq/design';
+import { Button, Audio, AudioRecord } from '@discuzq/design';
 import ClassifyPopup from '@components/thread-post/classify-popup';
 import { withRouter } from 'next/router';
 import Emoji from '@components/editor/emoji';
@@ -27,6 +27,8 @@ import VideoDisplay from '@components/thread-post/video-display';
 import MoneyDisplay from '@components/thread-post/money-display';
 import TagLocalData from '@components/thread-post/tag-localdata';
 import VoteWidget from '@components/thread-post/vote-widget';
+import IframeVideo from '@components/thread-post/iframe-video';
+import IframeVideoDisplay from '@components/thread-post/iframe-video-display';
 
 @inject('threadPost')
 @inject('index')
@@ -198,6 +200,13 @@ class ThreadPCPage extends React.Component {
                       onReady={this.props.onVideoReady} />
                   )}
 
+                  {/* 外部视频iframe插入和上面的视频组件是互斥的 */}
+                  {(postData.iframe && postData.iframe.content) && (
+                    <IframeVideoDisplay
+                      content={postData.iframe.content}
+                      isDeleteShow
+                    />
+                  )}
                   {/* 录音组件 */}
                   {(currentAttachOperation === THREAD_TYPE.voice) && (
                     <div id="dzq-post-audio-record">
@@ -315,8 +324,6 @@ class ThreadPCPage extends React.Component {
                     this.hintHide();
                     this.props.handleAttachClick(item, ...props);
                   }}
-                  onVideoUpload={this.props.handleVideoUpload}
-                  onUploadComplete={this.props.handleVideoUploadComplete}
                   permission={user.threadExtendPermissions}
                   currentSelectedToolbar={threadPost.currentSelectedToolbar}
                 />
@@ -364,6 +371,22 @@ class ThreadPCPage extends React.Component {
               cancel={() => {
                 this.props.handleSetState({ currentAttachOperation: false });
                 this.props.threadPost.setCurrentSelectedToolbar(false);
+              }}
+            />
+          )}
+          {/* 插入视频或者外部音视频iframe链接 */}
+          {currentAttachOperation === THREAD_TYPE.video && (
+            <IframeVideo pc
+              visible={currentAttachOperation === THREAD_TYPE.video}
+              onCancel={() => {
+                this.props.handleSetState({ currentAttachOperation: false });
+                this.props.threadPost.setCurrentSelectedToolbar(false);
+              }}
+              beforeUpload={this.props.handleVideoUpload}
+              onUploadChange={(files) => {
+                this.props.handleSetState({ currentAttachOperation: false });
+                this.props.threadPost.setCurrentSelectedToolbar(false);
+                this.props.handleVideoUpload(files);
               }}
             />
           )}
