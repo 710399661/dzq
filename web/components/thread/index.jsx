@@ -213,6 +213,16 @@ class Index extends React.Component {
     recomputeRowHeights();
   }
 
+  onClose = () => {
+    const { threadId = '' } = this.props.data || {};
+
+    this.props.index.updateAssignThreadInfo(threadId, { updateType: 'openedMore', openedMore: false });
+
+    const { recomputeRowHeights = noop } = this.props;
+    recomputeRowHeights();
+  }
+
+
   // 判断能否进入详情逻辑
   allowEnter = () => {
     const { ability } = this.props.data || {};
@@ -341,6 +351,7 @@ class Index extends React.Component {
           onPay={unifyOnClick || this.onPay}
           platform={platform}
           onOpen={this.onOpen}
+          onClose={this.onClose}
           updateViewCount={this.updateViewCount}
           recomputeRowHeights={data => {
             if (this.props.recomputeRowHeights && typeof this.props.recomputeRowHeights === 'function') {

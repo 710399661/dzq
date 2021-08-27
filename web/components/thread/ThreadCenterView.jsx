@@ -34,6 +34,7 @@ const Index = (props) => {
     onClick,
     onPay,
     onOpen,
+    onClose,
     platform,
     updateViewCount,
     onTextItemClick
@@ -71,6 +72,7 @@ const Index = (props) => {
           useShowMore={!openedMore}
           onRedirectToDetail={onClick}
           onOpen={onOpen}
+          onClose={onClose}
           onTextItemClick={onTextItemClick} />
         }
 
