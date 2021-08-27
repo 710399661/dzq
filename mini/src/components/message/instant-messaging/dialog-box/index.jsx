@@ -1,9 +1,8 @@
-import React, { useRef, useEffect, useMemo, useState } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import { View, Image, Text } from '@tarojs/components';
 import Avatar from '@discuzq/design/dist/components/avatar/index';
 import Icon from '@discuzq/design/dist/components/icon/index';
-import Toast from '@discuzq/design/dist/components/toast/index';
-import { diffDate } from '@common/utils/diff-date';
+import RichText from '@discuzq/design/dist/components/rich-text/index';
 import classnames from 'classnames';
 import { inject, observer } from 'mobx-react';
 import Taro from '@tarojs/taro';
@@ -133,9 +132,9 @@ const DialogBox = (props) => {
                 {imageUrl ? (
                   renderImage(item)
                 ) : (
-                  <View className={styles.msgContent} dangerouslySetInnerHTML={{
-                    __html: xss(s9e.parse(text)),
-                  }}></View>
+                  <View className={styles.msgContent}>
+                    <RichText content={xss(s9e.parse(text))} />
+                  </View>
                 )}
               </View>
             </React.Fragment>

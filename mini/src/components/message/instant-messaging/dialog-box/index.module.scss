@@ -4,14 +4,15 @@
   display: flex;
   flex-direction: column;
   overflow-y: auto;
-  // position: absolute;
-  // top: 0;
-  // left: 0;
-  // right: 0;
-  // bottom: 52px;
-  // padding: 0 $padding-4n 68px $padding-4n;
-  // margin-bottom: constant(safe-area-inset-bottom);  ///兼容 IOS<11.2/
-  // margin-bottom: env(safe-area-inset-bottom);
+
+  :global {
+    .qq-emotion {
+      width: 20px !important;
+      height: 20px !important;
+      vertical-align: text-top;
+      display: inline-block !important;
+    }
+  }
 }
 
 .box__inner {

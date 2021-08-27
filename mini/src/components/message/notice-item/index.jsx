@@ -198,16 +198,13 @@ class Index extends Component {
                   {this.getFinancialContent()}
                 </View>
               }
-              {/* 私信 */}
-              {type === 'chat' &&
-                <View
-                  className={classNames(styles['content-html'], styles['single-line'])}
-                  dangerouslySetInnerHTML={{ __html: this.parseHTML() }}
+              {/* 私信、帖子、账户 */}
+              {['chat', 'thread', 'account'].includes(type) &&
+                <RichText
+                  className={classNames({ [styles['single-line']]: type === 'chat' })}
+                  content={this.parseHTML()}
+                  onClick={this.handleContentClick}
                 />
-              }
-              {/* 帖子、账户 */}
-              {['thread', 'account'].includes(type) &&
-                <RichText content={this.parseHTML()} onClick={this.handleContentClick} />
               }
             </View>
 
