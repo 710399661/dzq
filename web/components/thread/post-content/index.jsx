@@ -28,6 +28,7 @@ const PostContent = ({
   customHoverBg = false,
   usePointer = true,
   onOpen = noop,
+  onClose = noop,
   updateViewCount = noop,
   transformer = parsedDom => parsedDom,
   onTextItemClick = null,
@@ -47,6 +48,7 @@ const PostContent = ({
 
   const texts = {
     showMore: '查看更多',
+    closeMore: '折叠',
   };
 
   // 过滤内容
@@ -66,9 +68,18 @@ const PostContent = ({
         onRedirectToDetail && onRedirectToDetail();
       } else {
         onOpen();
-        setShowMore(false);
+        // setShowMore(false);
       }
     },
+    [contentTooLong],
+  );
+
+  // 点击收起更多
+  const onShowClose = useCallback(e => {
+    e && e.stopPropagation();
+    updateViewCount();
+    onClose();
+  },
     [contentTooLong],
   );
 
@@ -200,10 +211,10 @@ const PostContent = ({
           }
         </div>
       </div>
-      {useShowMore && showMore && (
-        <div className={styles.showMore} onClick={onShowMore}>
-          <div className={styles.hidePercent}>{texts.showMore}</div>
-          <Icon className={styles.icon} name="RightOutlined" size={12} />
+      {showMore && (
+        <div className={styles.showMore} onClick={useShowMore ? onShowMore : onShowClose}>
+          <div className={styles.hidePercent}>{texts[useShowMore ? 'showMore' : 'closeMore']}</div>
+          <Icon className={useShowMore ? styles.icon : styles.icon_d} name="RightOutlined" size={12} />
         </div>
       )}
     </div>
