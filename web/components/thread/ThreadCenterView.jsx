@@ -40,6 +40,12 @@ const Index = (props) => {
     onTextItemClick
   } = props
 
+    const {
+      canDownloadAttachment,
+      canViewAttachment,
+      canViewVideo
+    } = props?.data?.ability || {};
+
   // 标题显示37个字符
   const newTitle = useMemo(() => {
     if (title.length > 100) {
@@ -88,20 +94,21 @@ const Index = (props) => {
               status={videoData.status}
               onVideoReady={props.onVideoReady}
               updateViewCount={updateViewCount}
+              canViewVideo={canViewVideo}
             />
           </WrapperView>
 
         )}
         {imageData?.length > 0 && (
-          <ImageDisplay
-            platform={props.platform}
-            imgData={imageData}
-            isPay={needPay}
-            onPay={onPay}
-            onClickMore={onClick}
-            onImageReady={props.onImageReady}
-            updateViewCount={updateViewCount}
-          />
+            <ImageDisplay
+                platform={props.platform}
+                imgData={imageData}
+                isPay={needPay}
+                onPay={onPay}
+                onClickMore={onClick}
+                onImageReady={props.onImageReady}
+                updateViewCount={updateViewCount}
+            />
         )
         }
         {rewardData && <Packet
@@ -120,8 +127,16 @@ const Index = (props) => {
           title={goodsData.title}
           onClick={onClick}
         />}
-        {audioData && <AudioPlay url={audioData.mediaUrl} isPay={needPay} onPay={onPay} updateViewCount={updateViewCount} />}
-        {fileData?.length > 0 && <AttachmentView threadId={threadId} attachments={fileData} onPay={onPay} isPay={needPay} updateViewCount={updateViewCount} />}
+        {audioData && <AudioPlay url={audioData.mediaUrl} isPay={needPay} onPay={onPay} updateViewCount={updateViewCount}/>}
+        {fileData?.length > 0 && <AttachmentView
+            threadId={threadId}
+            attachments={fileData}
+            onPay={onPay}
+            isPay={needPay}
+            updateViewCount={updateViewCount}
+            canViewAttachment={canViewAttachment}
+            canDownloadAttachment={canDownloadAttachment}
+        />}
         {/* 投票帖子展示 */}
         {voteData && <VoteDisplay recomputeRowHeights={props.recomputeRowHeights} voteData={voteData} threadId={threadId} />}
       </>
