@@ -120,6 +120,11 @@ const RenderThreadContent = inject('user')(
       if (!userId) return
       Router.push({ url: `/subPages/user/index?id=${userId}` });
     }
+    const {
+      canDownloadAttachment,
+      canViewAttachment,
+      canViewVideo
+    } = threadStore?.threadData?.ability || {};
 
     return (
       <View className={`${styles.container}`}>
@@ -162,6 +167,7 @@ const RenderThreadContent = inject('user')(
               v_height={parseContent.VIDEO.height || null}
               v_width={parseContent.VIDEO.width || null}
               status={parseContent.VIDEO.status}
+              canViewVideo={canViewVideo}
             />
           )}
 
@@ -260,7 +266,12 @@ const RenderThreadContent = inject('user')(
 
           {/* 附件 */}
           {parseContent.VOTE && (
-            <AttachmentView attachments={parseContent.VOTE} threadId={threadStore?.threadData?.threadId} />
+            <AttachmentView
+              attachments={parseContent.VOTE}
+              threadId={threadStore?.threadData?.threadId}
+              canDownloadAttachment={canDownloadAttachment}
+              canViewAttachment={canViewAttachment}
+            />
           )}
 
           {/* 投票 */}
