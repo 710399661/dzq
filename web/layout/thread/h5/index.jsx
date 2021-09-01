@@ -10,7 +10,7 @@ import NoMore from './components/no-more';
 import LoadingTips from '@components/thread-detail-pc/loading-tips';
 
 import styleVar from '@common/styles/theme/default.scss.json';
-import { Icon, Input, Toast } from '@discuzq/design';
+import { Icon, Input, Toast, Alert } from '@discuzq/design';
 import Header from '@components/header';
 import goToLoginPage from '@common/utils/go-to-login-page';
 
@@ -804,7 +804,9 @@ class ThreadH5Page extends React.Component {
           // onScrollCapture={() => throttle(this.handleOnScroll, 3000)}
           onScrollCapture={throttle(() => this.handleOnScroll(), 1000)}
         >
-          <ShowTop showContent={this.state.showContent} setTop={this.state.setTop}></ShowTop>
+          {/* <ShowTop showContent={this.state.showContent} setTop={this.state.setTop}></ShowTop> */}
+          {this.state.setTop && <div className={layout.alertBox}><Alert type="success">{this.state.showContent ? '置顶成功' : '已取消置顶'}</Alert></div>}
+
           {/* 帖子内容 */}
           {isReady ? (
             <RenderThreadContent

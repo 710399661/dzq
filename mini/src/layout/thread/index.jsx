@@ -14,6 +14,8 @@ import Icon from '@discuzq/design/dist/components/icon/index';
 import Input from '@discuzq/design/dist/components/input/index';
 import Toast from '@components/toast';
 import Button from '@discuzq/design/dist/components/button/index';
+import Alert from '@discuzq/design/dist/components/button/index';
+
 import goToLoginPage from '@common/utils/go-to-login-page';
 
 import AboptPopup from './components/abopt-popup';
@@ -1018,7 +1020,10 @@ class ThreadH5Page extends React.Component {
           onScroll={(e) => throttle(this.handleOnScroll(e), 200)}
         >
           <View className={layout['view-inner']}>
-            <ShowTop showContent={this.state.showContent} setTop={this.state.setTop}></ShowTop>
+            {/* <ShowTop showContent={this.state.showContent} setTop={this.state.setTop}></ShowTop> */}
+            {this.state.setTop && <View className={layout.alertBox}><Alert type="success">{this.state.showContent ? '置顶成功' : '已取消置顶'}</Alert></View>}
+
+
             {/* 帖子内容 */}
             {isReady ? (
               <RenderThreadContent
