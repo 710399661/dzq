@@ -463,15 +463,7 @@ class CommentH5Page extends React.Component {
   // 点击复制
   onCopyClick = (data) => {
     const { content } = data || {};
-    // Taro.setClipboardData({
-    //   data: content,
-    //   success: function (res) {
-    //     Toast.success({ content: '复制成功' });
-    //   },
-    //   fail: () => {
-    //     Toast.error({ content: '无法复制' });
-    //   }
-    // })
+
     Taro.setClipboardData({
       data: content,
       success: function (res) {
