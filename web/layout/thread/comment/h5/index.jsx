@@ -252,7 +252,7 @@ class CommentH5Page extends React.Component {
       goToLoginPage({ url: '/user/login' });
       return;
     }
-    if (!this.props.canPublish()) return ;
+    if (!this.props.canPublish()) return;
     this.commentData = comment;
     this.replyData = null;
     this.setState({
@@ -268,7 +268,7 @@ class CommentH5Page extends React.Component {
       goToLoginPage({ url: '/user/login' });
       return;
     }
-    if (!this.props.canPublish()) return ;
+    if (!this.props.canPublish()) return;
     this.commentData = null;
     this.replyData = reply;
     this.replyData.commentId = comment.id;
@@ -406,15 +406,20 @@ class CommentH5Page extends React.Component {
     this.replyClick(this.props.comment.commentDetail);
   }
 
+
+  onGotoThread = () => {
+    const { threadId } = this.props.comment;
+    this.props.router.push(`/thread/${threadId}`);
+  }
   // 点击内容
   onCommentClick = (data) => {
     this.operationData = data || null;
-    this.setState({showOperationPopup: true});
+    this.setState({ showOperationPopup: true });
   }
 
   // 点击内容操作框中的选项
   onOperationClick = (val) => {
-    const commentDetail = this.props.comment.commentDetail;
+    const { commentDetail } = this.props.comment;
     if (!this.props.user.isLogin()) {
       Toast.info({ content: '请先登录!' });
       goToLoginPage({ url: '/user/login' });
@@ -427,7 +432,7 @@ class CommentH5Page extends React.Component {
       } else {
         this.replyClick(commentDetail);
       }
-    };
+    }
     // 复制
     if (val === 'copy') {
       if (this.operationData) {
@@ -435,12 +440,12 @@ class CommentH5Page extends React.Component {
       } else {
         this.onCopyClick(commentDetail);
       }
-    };
+    }
     // 举报
     if (val === 'report') {
       this.setState({ showReportPopup: true });
     }
-    this.setState({showOperationPopup: false});
+    this.setState({ showOperationPopup: false });
   }
 
   // 点击复制
@@ -458,6 +463,7 @@ class CommentH5Page extends React.Component {
   render() {
     const { commentDetail: commentData, isReady } = this.props.comment;
     const { isAnonymous } = this.props.thread?.threadData || '';
+    const { query } = this.props.router;
     // 更多弹窗权限
     const morePermissions = {
       // canEdit: commentData?.canEdit,
@@ -520,6 +526,7 @@ class CommentH5Page extends React.Component {
               postId={this.props.comment.postId}
               positionRef={this.positionRef}
               isAnonymous={isAnonymous}
+              originThread={query.fromMessage ? <div className={styles.originThread} onClick={this.onGotoThread}>查看原帖</div> : false}
             ></CommentList>
           )}
         </div>
