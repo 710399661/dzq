@@ -621,6 +621,14 @@ class ThreadH5Page extends React.Component {
   handleWxShare = () => {
     this.setState({ isShowWeiXinShare: true });
     this.onShareClose();
+        
+    const id = this.props.thread?.threadData?.id;
+    const { success, msg } = await this.props.thread.shareThread(id, this.props.index, this.props.search, this.props.topic);
+    if (!success) {
+      Toast.error({
+        content: msg,
+      });
+    }
   };
   createCard = async () => {
     const data = this.props.thread.threadData;
