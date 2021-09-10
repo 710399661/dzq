@@ -293,7 +293,7 @@ class Index extends React.Component {
   }
 
   render() {
-    const { data, card, className = '', site = {}, showBottomStyle = true, collect = '', unifyOnClick = null, isShowIcon = false, user: users, onTextItemClick = null, extraTag } = this.props;
+    const { data, card, className = '', site = {}, showBottomStyle = true, collect = '', unifyOnClick = null, isShowIcon = false, user: users, onTextItemClick = null, extraTag, extraInfo } = this.props;
     const { platform = 'pc' } = site;
 
     const { onContentHeightChange = noop, onImageReady = noop, onVideoReady = noop } = this.props;
@@ -341,7 +341,9 @@ class Index extends React.Component {
             onClick={unifyOnClick || this.onClickUser}
             unifyOnClick={unifyOnClick}
             extraTag={extraTag}
+            extraInfo={extraInfo}
           />
+          {isShowIcon && <div className={styles.headerIcon} onClick={unifyOnClick || this.onClickHeaderIcon}><Icon name='CollectOutlinedBig' size={20}></Icon></div>}
         </div>
 
         <ThreadCenterView
