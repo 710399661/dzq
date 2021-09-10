@@ -67,32 +67,31 @@ class Index extends React.Component {
     })
   }
 
-    // 评论
-    onComment = async (e) => {
-      e && e.stopPropagation();
+  // 评论
+  onComment = (e) => {
+    e && e.stopPropagation();
 
     if (!this.allowEnter()) {
       return
     }
 
-      const { threadId = '', likeReward } = this.props.data || {};
+    const { threadId = '', likeReward } = this.props.data || {};
 
-      if (threadId !== '') {
-        // 请求评论数据
-        if (this.props.enableCommentList && (likeReward.postCount === 0 || this.state.showCommentList)) {
-          this.setState({
-            showCommentList: !this.state.showCommentList,
-          });
-          return;
-        }
-
-        this.props.thread.positionToComment()
-        Router.push({url: `/indexPages/thread/index?id=${threadId}`})
-      } else {
-        console.log('帖子不存在');
+    if (threadId !== '') {
+      // 请求评论数据
+      if (this.props.enableCommentList && (likeReward.postCount === 0 || this.state.showCommentList)) {
+        this.setState({
+          showCommentList: !this.state.showCommentList,
+        });
+        return;
       }
+
+      this.props.thread.positionToComment()
+      Router.push({ url: `/indexPages/thread/index?id=${threadId}` })
+    } else {
+      console.log('帖子不存在');
     }
-    
+  }
   // 点赞
   onPraise = (e) => {
     e && e.stopPropagation();
@@ -106,7 +105,7 @@ class Index extends React.Component {
     // 对没有登录的先登录
     if (!this.props.user.isLogin()) {
       Toast.info({ content: '请先登录!' });
-      goToLoginPage({ url: '/subPages/user/wx-auth/index' });
+      goToLoginPage({ url: '/userPages/user/wx-auth/index' });
       return;
     }
     const { data = {}, user } = this.props;
@@ -114,7 +113,9 @@ class Index extends React.Component {
     this.setState({ isSendingLike: true });
     this.props.index.updateThreadInfo({ pid: postId, id: threadId, data: { attributes: { isLiked: !isLike } } }).then((result) => {
       if (result.code === 0 && result.data) {
-        updateThreadAssignInfoInLists(threadId, { updateType: 'like', updatedInfo: result.data, user: user.userInfo });
+        this.props.index.updateAssignThreadInfo(threadId, { updateType: 'like', updatedInfo: result.data, user: user.userInfo });
+        this.props.search.updateAssignThreadInfo(threadId, { updateType: 'like', updatedInfo: result.data, user: user.userInfo });
+        this.props.topic.updateAssignThreadInfo(threadId, { updateType: 'like', updatedInfo: result.data, user: user.userInfo });
       }
       this.setState({ isSendingLike: false, minHeight: 0 }, () => {
         // 点赞更新完数据后，重新修正帖子高度
@@ -188,7 +189,7 @@ class Index extends React.Component {
     if (!!isAnonymous) {
       this.onClick()
     } else {
-      Router.push({ url: `/subPages/user/index?id=${user?.userId}` });
+      Router.push({ url: `/userPages/user/index?id=${user?.userId}` });
     }
   }
 
@@ -235,64 +236,63 @@ class Index extends React.Component {
     const threadIdNumber = Number(threadId);
     const viewCount = await updateViewCountInStorage(threadIdNumber);
     if (viewCount) {
-      updateThreadAssignInfoInLists(threadIdNumber, { updateType: 'viewCount', updatedInfo: { viewCount } })
+      this.props.index.updateAssignThreadInfo(threadIdNumber, { updateType: 'viewCount', updatedInfo: { viewCount } })
+      this.props.search.updateAssignThreadInfo(threadIdNumber, { updateType: 'viewCount', updatedInfo: { viewCount } })
+      this.props.topic.updateAssignThreadInfo(threadIdNumber, { updateType: 'viewCount', updatedInfo: { viewCount } })
     }
   }
-      // 删除评论
+
+  // 删除评论
   deleteComment = () => {
-      const postCount = this.props.data?.likeReward?.postCount;
-
-      if (postCount > 0) {
-        this.props.data.likeReward.postCount = postCount - 1;
-
-        if (this.props.data.likeReward.postCount === 0) {
-          this.setState({
-            showCommentList: false,
-          });
-        }
+    const postCount = this.props.data?.likeReward?.postCount;
+    if (postCount > 0) {
+      this.props.data.likeReward.postCount = postCount - 1;
+      if (this.props.data.likeReward.postCount === 0) {
+        this.setState({
+          showCommentList: false,
+        });
       }
+    }
   };
   // 新增评论
   createComment = () => {
     const postCount = this.props.data?.likeReward?.postCount;
     this.props.data.likeReward.postCount = postCount + 1;
   };
-
   canPublish = () => canPublish(this.props.user, this.props.site)
 
-    canPublish = () => canPublish(this.props.user, this.props.site)
-
-    render() {
-      const { data, className = '', site = {}, showBottomStyle = true, isShowIcon = false, unifyOnClick = null, relativeToViewport = true, onTextItemClick = null, extraTag } = this.props;
-      const { platform = 'pc' } = site;
-      if (!data) {
-        return <NoData />;
-      }
-      const {
-        user = {},
-        position = {},
-        likeReward = {},
-        viewCount,
-        group,
-        createdAt,
-        isLike,
-        postId,
-        threadId,
-        displayTag,
-        payType,
-        content,
-        isAnonymous,
-        diffTime,
-        commentList = [],
-      } = data || {};
-      const {text} = content
-      const { isEssence, isPrice, isRedPack, isReward } = displayTag;
-      const {getShareData, getShareContent} = this.props.user
-      const {shareNickname, shareAvatar, shareThreadid, shareContent} = this.props.user
-      const { minHeight, useShowMore, videoH } = this.state
-      return (
-        <View className={`${styles.container} ${className} ${showBottomStyle && styles.containerBottom} ${platform === 'pc' && styles.containerPC}`} style={{ minHeight: `${minHeight}px` }} id={this.threadStyleId}>
-          {
+  render() {
+    const { data, className = '', site = {}, showBottomStyle = true, isShowIcon = false, unifyOnClick = null, relativeToViewport = true, onTextItemClick = null, extraTag } = this.props;
+    const { platform = 'pc' } = site;
+    if (!data) {
+      return <NoData />;
+    }
+    const {
+      user = {},
+      position = {},
+      likeReward = {},
+      viewCount,
+      group,
+      createdAt,
+      isLike,
+      postId,
+      threadId,
+      displayTag,
+      payType,
+      content,
+      isAnonymous,
+      diffTime,
+      commentList = [],
+    } = data || {};
+    const { text } = content
+    const { isEssence, isPrice, isRedPack, isReward } = displayTag;
+    const { getShareData, getShareContent } = this.props.user
+    const { shareNickname, shareAvatar, shareThreadid, shareContent } = this.props.user
+    const { minHeight, useShowMore, videoH } = this.state
+    
+    return (
+      <View className={`${styles.container} ${className} ${showBottomStyle && styles.containerBottom} ${platform === 'pc' && styles.containerPC}`} style={{ minHeight: `${minHeight}px` }} id={this.threadStyleId}>
+        {
           relativeToViewport ? (
             <>
               <View className={styles.header} onClick={unifyOnClick || this.onClick}>
@@ -312,80 +312,79 @@ class Index extends React.Component {
                   platform={platform}
                   extraTag={extraTag}
                   onClick={unifyOnClick || this.onUser}
-                  extraTag={extraTag}
                 />
                 {isShowIcon && <View className={styles.headerIcon} onClick={unifyOnClick || this.onClickHeaderIcon}><Icon name='CollectOutlinedBig' className={styles.collectIcon}></Icon></View>}
-            </View>
+              </View>
 
-            <ThreadCenterView
-              site={site}
-              text={text}
-              data={data}
-              onClick={unifyOnClick || this.onClick}
-              onPay={unifyOnClick || this.onPay}
-              unifyOnClick={unifyOnClick}
-              platform={platform}
-              relativeToViewport={relativeToViewport}
-              changeHeight={this.changeHeight}
-              useShowMore={useShowMore}
-              setUseShowMore={this.setUseShowMore}
-              videoH={videoH}
-              updateViewCount={this.updateViewCount}
-              onTextItemClick={onTextItemClick}
-            />
+              <ThreadCenterView
+                site={site}
+                text={text}
+                data={data}
+                onClick={unifyOnClick || this.onClick}
+                onPay={unifyOnClick || this.onPay}
+                unifyOnClick={unifyOnClick}
+                platform={platform}
+                relativeToViewport={relativeToViewport}
+                changeHeight={this.changeHeight}
+                useShowMore={useShowMore}
+                setUseShowMore={this.setUseShowMore}
+                setUseCloseMore={this.setUseCloseMore}
+                videoH={videoH}
+                updateViewCount={this.updateViewCount}
+                onTextItemClick={onTextItemClick}
+              />
 
-            <BottomEvent
-              userImgs={likeReward.users}
-              wholeNum={likeReward.likePayCount || 0}
-              comment={likeReward.postCount || 0}
-              sharing={likeReward.shareCount || 0}
-              onShare={this.onShare}
-              onComment={this.onComment}
-              onPraise={this.onPraise}
-              unifyOnClick={unifyOnClick}
-              isLiked={isLike}
-              isSendingLike={this.state.isSendingLike}
-              tipData={{ postId, threadId, platform, payType }}
-              platform={platform}
-              index={this.props.index}
-              shareNickname = {shareNickname}
-              shareAvatar = {shareAvatar}
-              shareThreadid = {shareThreadid}
-              getShareData = {getShareData}
-              shareContent = {shareContent}
-              getShareContent = {getShareContent}
-              data={data}
-              user={this.props.user}
-              updateViewCount={this.updateViewCount}
-              isCommented={this.state.showCommentList}
-            />
+              <BottomEvent
+                userImgs={likeReward.users}
+                wholeNum={likeReward.likePayCount || 0}
+                comment={likeReward.postCount || 0}
+                sharing={likeReward.shareCount || 0}
+                onShare={this.onShare}
+                onComment={this.onComment}
+                onPraise={this.onPraise}
+                unifyOnClick={unifyOnClick}
+                isLiked={isLike}
+                isSendingLike={this.state.isSendingLike}
+                tipData={{ postId, threadId, platform, payType }}
+                platform={platform}
+                index={this.props.index}
+                shareNickname={shareNickname}
+                shareAvatar={shareAvatar}
+                shareThreadid={shareThreadid}
+                getShareData={getShareData}
+                shareContent={shareContent}
+                getShareContent={getShareContent}
+                data={data}
+                user={this.props.user}
+                updateViewCount={this.updateViewCount}
+              />
             </>
           ) : <Skeleton style={{ minHeight: `${minHeight}px` }} />
         }
 
         {/* 评论列表 */}
         {this.state.showCommentList && (
-              <Comment
-                thread={{
-                  threadData: {
-                    id: data.threadId,
-                    ...data,
-                  },
-                }}
-                userInfo={this.props.user.userInfo}
-                canPublish={this.canPublish}
-                commentList={commentList}
-                deleteComment={this.deleteComment}
-                createComment={this.createComment}
-                isLoading={data.isLoading}
-                requestError={data.requestError}
-                postCount={data?.likeReward?.postCount}
-                platform={platform}
-              ></Comment>
-          )}
-        </View>
-      );
-    }
+          <Comment
+            thread={{
+              threadData: {
+                id: data.threadId,
+                ...data,
+              },
+            }}
+            userInfo={this.props.user.userInfo}
+            canPublish={this.canPublish}
+            commentList={commentList}
+            deleteComment={this.deleteComment}
+            createComment={this.createComment}
+            isLoading={data.isLoading}
+            requestError={data.requestError}
+            postCount={data?.likeReward?.postCount}
+            platform={platform}
+          ></Comment>
+        )}
+      </View>
+    );
+  }
 }
 
 // eslint-disable-next-line new-cap
