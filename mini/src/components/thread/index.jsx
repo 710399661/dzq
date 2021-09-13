@@ -113,9 +113,7 @@ class Index extends React.Component {
     this.setState({ isSendingLike: true });
     this.props.index.updateThreadInfo({ pid: postId, id: threadId, data: { attributes: { isLiked: !isLike } } }).then((result) => {
       if (result.code === 0 && result.data) {
-        this.props.index.updateAssignThreadInfo(threadId, { updateType: 'like', updatedInfo: result.data, user: user.userInfo });
-        this.props.search.updateAssignThreadInfo(threadId, { updateType: 'like', updatedInfo: result.data, user: user.userInfo });
-        this.props.topic.updateAssignThreadInfo(threadId, { updateType: 'like', updatedInfo: result.data, user: user.userInfo });
+        updateThreadAssignInfoInLists(threadId, { updateType: 'like', updatedInfo: result.data, user: user.userInfo });
       }
       this.setState({ isSendingLike: false, minHeight: 0 }, () => {
         // 点赞更新完数据后，重新修正帖子高度
@@ -147,11 +145,11 @@ class Index extends React.Component {
     const thread = this.props.data;
     const { success } = await threadPay(thread, this.props.user?.userInfo);
 
-      // 支付成功重新请求帖子数据
-      if (success && thread?.threadId) {
-        const { code, data } = await this.props.thread.fetchThreadDetail(thread?.threadId);
-        if (code === 0 && data) {
-          updatePayThreadInfo(thread?.threadId, data);
+    // 支付成功重新请求帖子数据
+    if (success && thread?.threadId) {
+      const { code, data } = await this.props.thread.fetchThreadDetail(thread?.threadId);
+      if (code === 0 && data) {
+        updatePayThreadInfo(thread?.threadId, data);
 
         if (typeof this.props.dispatch === "function") {
           this.props.dispatch(thread?.threadId, data);
@@ -217,6 +215,7 @@ class Index extends React.Component {
     }
     return true
   }
+
   onShare = () => {
     const { threadId = '', user } = this.props.data || {};
     this.props.index.updateThreadShare({ threadId }).then(result => {
@@ -225,6 +224,7 @@ class Index extends React.Component {
       }
     });
   }
+
   updateViewCount = async () => {
     const { data, site } = this.props;
     const { threadId = '' } = data || {};
@@ -236,9 +236,7 @@ class Index extends React.Component {
     const threadIdNumber = Number(threadId);
     const viewCount = await updateViewCountInStorage(threadIdNumber);
     if (viewCount) {
-      this.props.index.updateAssignThreadInfo(threadIdNumber, { updateType: 'viewCount', updatedInfo: { viewCount } })
-      this.props.search.updateAssignThreadInfo(threadIdNumber, { updateType: 'viewCount', updatedInfo: { viewCount } })
-      this.props.topic.updateAssignThreadInfo(threadIdNumber, { updateType: 'viewCount', updatedInfo: { viewCount } })
+      updateThreadAssignInfoInLists(threadIdNumber, { updateType: 'viewCount', updatedInfo: { viewCount } })
     }
   }
 

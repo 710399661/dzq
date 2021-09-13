@@ -55,7 +55,7 @@ class Index extends React.Component {
           user: user.userInfo,
         });
       }
-    });
+    })
   }, 500)
 
   // 评论
@@ -136,8 +136,9 @@ class Index extends React.Component {
     this.updateViewCount();
     this.handlePay();
   }
+
   handlePay = debounce(async () => {
-    // 对没有登录的先做
+      // 对没有登录的先做
     if (!this.props.user.isLogin()) {
       Toast.info({ content: '请先登录!' });
       goToLoginPage({ url: '/user/login' });
@@ -206,14 +207,14 @@ class Index extends React.Component {
   onOpen = () => {
     const { threadId = '' } = this.props.data || {};
 
-    this.props.index.updateOpenMore(threadId, { openedMore: true });
+    updateThreadAssignInfoInLists(threadId, { updateType: 'openedMore', openedMore: true });
 
     const { recomputeRowHeights = noop } = this.props;
     recomputeRowHeights();
   }
   onClose = () => {
     const { threadId = '' } = this.props.data || {};
-    this.props.index.updateOpenMore(threadId, { openedMore: false });
+    updateThreadAssignInfoInLists(threadId, { updateType: 'openedMore', openedMore: false });
     const { recomputeRowHeights = noop } = this.props;
     recomputeRowHeights();
   }
