@@ -79,12 +79,12 @@ class Index extends React.Component {
     const { topic } = this.props;
     const { id = '' } = getCurrentInstance().router.params;
     this.page += 1;
-    const res = await topic.getTopicsDetail({perPage: this.perPage, page: this.page, topicId: id});
+    await topic.getTopicsDetail({perPage: this.perPage, page: this.page, topicId: id});
     return;
   }
 
   render() {
-    return <Page><IndexPage dispatch={this.dispatch} fetchTopicInfoLoading={this.state.fetchTopicInfoLoading} isError={this.state.isError} errorText={this.state.errorText}/></Page>;
+    return <Page><IndexPage dispatch={this.dispatch} /></Page>;
   }
 }
 

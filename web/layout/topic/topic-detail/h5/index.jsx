@@ -33,6 +33,11 @@ class TopicH5Page extends React.Component {
     h5Share({ title: content, path: `/topic/topic-detail/${topicId}` });
   }
 
+  fetchMoreData = () => {
+    const { dispatch } = this.props;
+    return dispatch();
+  };
+
   renderItem = ({ content = '', threadCount = 0, viewCount = 0 }) => {
     const threads = this.props.topic?.topicThreads?.pageData || [];
     return (
@@ -62,7 +67,7 @@ class TopicH5Page extends React.Component {
         noMore={currentPage >= totalPage}
         onRefresh={this.fetchMoreData}
       >
-        { this.renderItem(pageData[0]) }
+        { this.renderItem(pageData[0] || {}) }
       </BaseLayout>
     );
   }

@@ -97,7 +97,7 @@ class IndexPCPage extends React.Component {
           className="topic-detail-page"
           pageName="topicDetail"
         >
-          { this.renderItem(pageData[0]) }
+          {this.renderItem(pageData[0] || {})}
         </BaseLayout>
     // </List>
     );

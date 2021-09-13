@@ -17,15 +17,14 @@ class TopicAction extends TopicStore {
   @action
   setTopicDetail(data) {
     this.topicDetail = data;
-
-    const threads = data?.pageData[0]?.threads;
-    if (this.topicThreads.pageData) {
-      this.topicThreads.pageData.push(...threads);
-    } else {
-      this.topicThreads = {
-        pageData: threads,
-      };
-    }
+    
+    const threads = [];
+    data?.pageData?.map(item => {
+      threads.push(...item?.threads);
+    })
+    this.topicThreads = {
+      pageData: threads,
+    };
   }
 
   /**
@@ -73,13 +72,13 @@ class TopicAction extends TopicStore {
     };
     const result = await readTopicsList({ params: { filter: topicFilter, perPage, page } });
     if (result.code === 0 && result.data) {
-      // if (this.topicDetail && result.data.pageData && page !== 1) {
-      //   this.topicDetail.pageData.push(...result.data.pageData);
-      //   const newPageData = this.topicDetail.pageData.slice();
-      //   this.setTopicDetail({ ...result.data, pageData: newPageData });
-      // } else {
+      if (this.topicDetail && result.data.pageData && page !== 1) {
+        this.topicDetail.pageData.push(...result.data.pageData);
+        const newPageData = this.topicDetail.pageData.slice();
+        this.setTopicDetail({ ...result.data, pageData: newPageData });
+      } else {
         this.setTopicDetail(result.data);
-      // }
+      }
       return result.data;
     }
     return null;

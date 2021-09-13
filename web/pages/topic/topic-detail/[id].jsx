@@ -54,7 +54,7 @@ class Index extends React.Component {
       try {
         await topic.getTopicsDetail({ perPage: this.perPage, page: this.page, topicId: id });
       } catch (errMsg) {
-        consoe.log(errMsg);
+        console.log(errMsg);
       }
     }
   }
@@ -64,7 +64,7 @@ class Index extends React.Component {
     const { topic, router } = this.props;
     const { id = '' } = router.query;
     this.page += 1;
-    topic.getTopicsDetail({perPage: this.perPage, page: this.page, topicId: id});
+    await topic.getTopicsDetail({perPage: this.perPage, page: this.page, topicId: id});
     return;
   }
 
