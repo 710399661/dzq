@@ -72,9 +72,7 @@ export default class ListStore {
     return listArray;
   };
 
-  /**
-   * 强制更新所有列表数据
-   */
+  // 强制刷新
   @action
   forceUpdateList = () => {
     this.lists = { ...this.lists };
@@ -94,6 +92,12 @@ export default class ListStore {
     this.lists[namespace].data = {
       1: list,
     };
+  }
+
+  // 更新list
+  @action
+  updateList = (lists) => {
+    this.lists = { ...lists };
   }
 
   /**
