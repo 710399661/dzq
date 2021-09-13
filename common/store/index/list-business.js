@@ -3,14 +3,6 @@ import { updateThreadStick } from '@server/index';
 /**
  * 更新所有 我的 帖子的头像，用于头像更新时使用
  * @param avatarUrl
- * @param indexStore
- */
-export const updateMyThreadAvatar = ({ avatarUrl, indexStore }) => {
-  indexStore.registerList({ namespace: 'my' });
-
-/**
- * 更新所有 我的 帖子的头像，用于头像更新时使用
- * @param avatarUrl
  * @param listStore
  */
 export const updateMyThreadAvatar = ({ avatarUrl, listStore }) => {
