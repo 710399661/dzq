@@ -67,7 +67,7 @@ const RenderThreadContent = inject('site', 'user')(observer((props) => {
   // 是否打赏帖
   const isBeReward = isFree && threadStore?.threadData?.ability.canBeReward && !isRedPack && !isReward;
   // 是否显示打赏按钮： 免费帖 && 不是自己 && 不是红包 && 不是悬赏 && 允许被打赏
-  const canBeReward = isFree && threadStore?.threadData?.ability.canBeReward && !isRedPack && !isReward;
+  const canBeReward = isFree && !isRedPack && !isReward;
   // 是否已打赏
   const isRewarded = threadStore?.threadData?.isReward;
 
@@ -115,6 +115,11 @@ const RenderThreadContent = inject('site', 'user')(observer((props) => {
       props.setContentImgReady();
     }
   }, [threadStore.contentImgLength]);
+  const {
+    canDownloadAttachment,
+    canViewAttachment,
+    canViewVideo
+  } = threadStore?.threadData?.ability || {};
 
   return (
     <div className={`${styles.container}`}>
@@ -157,6 +162,7 @@ const RenderThreadContent = inject('site', 'user')(observer((props) => {
             v_height={parseContent.VIDEO.height || null}
             v_width={parseContent.VIDEO.width || null}
             status={parseContent.VIDEO.status}
+            canViewVideo={canViewVideo}
           />
         )}
         {/* 外插视频 */}
@@ -251,7 +257,12 @@ const RenderThreadContent = inject('site', 'user')(observer((props) => {
 
         {/* 附件 */}
         {parseContent.VOTE && (
-          <AttachmentView attachments={parseContent.VOTE} threadId={threadStore?.threadData?.threadId} />
+          <AttachmentView
+            attachments={parseContent.VOTE}
+            threadId={threadStore?.threadData?.threadId}
+            canDownloadAttachment={canDownloadAttachment}
+            canViewAttachment={canViewAttachment}
+          />
         )}
 
         {/* 投票 */}
@@ -275,7 +286,7 @@ const RenderThreadContent = inject('site', 'user')(observer((props) => {
                   {render({
                     site: site,
                     renderData: parseContent.plugin
-                  })} 
+                  })}
                 </div>
               )
             })
@@ -356,8 +367,7 @@ const RenderThreadContent = inject('site', 'user')(observer((props) => {
       )}
 
       {
-        hasRedPacket > 0
-        && <PacketOpen onClose={() => threadStore.setRedPacket(0)} money={hasRedPacket} />
+        hasRedPacket > 0 &&  <PacketOpen onClose={() => threadStore.setRedPacket(0)} money={hasRedPacket} />
       }
     </div>
   );

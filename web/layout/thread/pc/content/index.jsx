@@ -75,7 +75,7 @@ export default inject('site', 'user')(observer((props) => {
   // 是否打赏帖
   const isBeReward = isFree && threadStore?.threadData?.ability.canBeReward && !isRedPack && !isReward;
   // 是否显示打赏按钮： 免费帖 && 不是自己 && 不是红包 && 不是悬赏 && 允许被打赏
-  const canBeReward = isFree && threadStore?.threadData?.ability.canBeReward && !isRedPack && !isReward;
+  const canBeReward = isFree && !isRedPack && !isReward;
   // 是否已打赏
   const isRewarded = threadStore?.threadData?.isReward;
 
@@ -124,6 +124,11 @@ export default inject('site', 'user')(observer((props) => {
     e && e.stopPropagation();
     typeof props.onUserClick === 'function' && props.onUserClick();
   };
+  const {
+    canDownloadAttachment,
+    canViewAttachment,
+    canViewVideo
+  } = threadStore?.threadData?.ability || {};
 
 
   return (
@@ -196,7 +201,7 @@ export default inject('site', 'user')(observer((props) => {
         {threadStore?.threadData?.title && <div className={topic.title}>{threadStore?.threadData?.title}</div>}
 
         {/* 文字 */}
-        {text && <PostContent useShowMore={false} content={text || ''} usePointer={false} />}
+        {text && <PostContent needShowMore={false} content={text || ''} usePointer={false} />}
 
         {/* 视频 */}
         {parseContent.VIDEO && (
@@ -206,6 +211,7 @@ export default inject('site', 'user')(observer((props) => {
             v_width={parseContent.VIDEO.width || null}
             v_height={parseContent.VIDEO.height || null}
             status={parseContent.VIDEO.status}
+            canViewVideo={canViewVideo}
           />
         )}
 
@@ -302,7 +308,12 @@ export default inject('site', 'user')(observer((props) => {
 
         {/* 附件 */}
         {parseContent.VOTE && (
-          <AttachmentView attachments={parseContent.VOTE} threadId={threadStore?.threadData?.threadId} />
+          <AttachmentView
+            attachments={parseContent.VOTE}
+            threadId={threadStore?.threadData?.threadId}
+            canViewAttachment={canViewAttachment}
+            canDownloadAttachment={canDownloadAttachment}
+          />
         )}
 
         {/* 投票 */}
@@ -322,16 +333,16 @@ export default inject('site', 'user')(observer((props) => {
         )}
 
         {
-            DZQPluginCenter.injection('plugin_detail', 'thread_extension_display_hook').map(({render, pluginInfo}) => {
-              return (
-                <div key={pluginInfo.name}>
-                  {render({
-                    site: site,
-                    renderData: parseContent.plugin
-                  })} 
-                </div>
-              )
-            })
+          DZQPluginCenter.injection('plugin_detail', 'thread_extension_display_hook').map(({ render, pluginInfo }) => {
+            return (
+              <div key={pluginInfo.name}>
+                {render({
+                  site: site,
+                  renderData: parseContent.plugin
+                })}
+              </div>
+            )
+          })
         }
 
         {/* 标签 */}
@@ -409,8 +420,7 @@ export default inject('site', 'user')(observer((props) => {
           </div>
         )}
       {
-        hasRedPacket > 0
-        && <PacketOpen onClose={() => threadStore.setRedPacket(0)} money={hasRedPacket} />
+        hasRedPacket > 0 && <PacketOpen onClose={() => threadStore.setRedPacket(0)} money={hasRedPacket} />
       }
     </div>
   );
