@@ -406,10 +406,10 @@ class ThreadPostAction extends ThreadPostStore {
         iframe = contentindexes[index].body || { };
       }
       else {
-        const { body } = contentindexes[index];
-        const { _plugin } = body;
+        const { body, _plugin } = contentindexes[index];
+        // const { _plugin } = body;
         if (!_plugin) return;
-        const { name } = _plugin;
+        const { name } = _plugin || {};
         plugin[name] = {
           tomId,
           body
@@ -497,7 +497,7 @@ class ThreadPostAction extends ThreadPostStore {
     return { parent, child };
   }
 
-  @action
+  @action.bound
   getCategoriesCanCreate() {
     const len = this.categories.length;
     if (!len) return;
