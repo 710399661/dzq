@@ -10,7 +10,7 @@ import styles from './index.module.scss';
 import goToLoginPage from '@common/utils/go-to-login-page';
 import threadPay from '@common/pay-bussiness/thread-pay';
 import ThreadCenterView from './ThreadCenterView';
-import { debounce, noop, getElementRect, randomStr } from './utils';
+import { debounce, noop, getElementRect, randomStr ,handleAttachmentData } from './utils';
 import { View, Text } from '@tarojs/components';
 import { getImmutableTypeHeight } from './getHeight';
 import {
@@ -318,6 +318,10 @@ class Index extends React.Component {
     const { shareNickname, shareAvatar, shareThreadid, shareContent } = this.props.user;
     const { minHeight, useShowMore, videoH, shareClickRandom } = this.state;
 
+    const {redPacketData} = handleAttachmentData(data.content);
+
+    const hasCommentHongbao = redPacketData && redPacketData.condition === 0 && redPacketData.remainNumber > 0;
+
     return (
       <View
         className={`${styles.container} ${className} ${showBottomStyle && styles.containerBottom} ${
@@ -345,7 +349,6 @@ class Index extends React.Component {
                 platform={platform}
                 extraTag={extraTag}
                 onClick={unifyOnClick || this.onUser}
-                extraTag={extraTag}
               />
               {isShowIcon && (
                 <View className={styles.headerIcon} onClick={unifyOnClick || this.onClickHeaderIcon}>
@@ -397,6 +400,7 @@ class Index extends React.Component {
               user={this.props.user}
               updateViewCount={this.updateViewCount}
               shareIconClick={() => this.setState({ shareClickRandom: Math.random() })}
+              hasCommentHongbao={hasCommentHongbao}
             />
           </>
         ) : (
