@@ -210,6 +210,13 @@ class Detail extends React.Component {
         this.setState({
           isServerError: true,
         });
+        
+        // 没有权限 返回首页
+        if (res.code === -4002) {
+          setTimeout(() => {
+            Router.redirect({ url: '/' });
+          }, 1000);
+        }
         return;
       }
 
@@ -336,7 +343,7 @@ class Detail extends React.Component {
     }
     return (
       <ViewAdapter
-        h5={<ThreadH5Page />}
+        h5={<ThreadH5Page canPublish={canPublish} />}
         pc={<ThreadPCPage canPublish={canPublish} />}
         title={this.props?.thread?.title || ''}
         showSiteName={showSiteName}
