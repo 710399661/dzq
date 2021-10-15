@@ -57,17 +57,16 @@ export const updateThreadAssignInfoInLists = (threadId, obj = {}) => {
 
       data.likeReward.users = newLikeUsers;
       data.likeReward.likePayCount = likePayCount;
-      if (typeofFn.isFunction(recomputeRowHeights)) recomputeRowHeights(data);
     }
 
     // 更新评论：新增
     if (updateType === 'comment' && data?.likeReward) {
-      data.likeReward.postCount = data.likeReward.postCount + 1;
+      data.likeReward.postCount = data.commentList.length;
     }
 
     // 更新评论：减少
     if (updateType === 'decrement-comment' && data?.likeReward && data.likeReward.postCount > 0) {
-      data.likeReward.postCount = data.likeReward.postCount - 1;
+      data.likeReward.postCount = data.commentList.length;;
     }
 
     // 更新分享
@@ -84,6 +83,7 @@ export const updateThreadAssignInfoInLists = (threadId, obj = {}) => {
       data.openedMore = openedMore;
     }
 
+    if (typeofFn.isFunction(recomputeRowHeights)) recomputeRowHeights(data);
     callback(data);
   };
 
