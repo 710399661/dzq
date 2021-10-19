@@ -118,11 +118,7 @@
   color: $error-color;
 }
 
-.footer{
-  height: rem(69);
-}
-
-.footerInner {
+.footer {
   position: fixed;
   left: 0;
   right: 0;
@@ -140,8 +136,14 @@
     color: $white;
     background-color: $primary-color;
     border: none;
-
     font-weight: normal;
     font-size: rem($font-size-middle);
+    margin-bottom: $margin-3n;
+    &:last-child {
+      margin-bottom: 0;
+    }
   }
+}
+.footer-recharge {
+  height: rem(123);
 }
