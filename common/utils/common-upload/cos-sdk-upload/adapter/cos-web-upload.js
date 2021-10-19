@@ -19,10 +19,12 @@ export default (options) => {
     }
 
     const COS = (await import('cos-js-sdk-v5')).default;
-    const fileName = file.name || 'dzq-cos图片上传.jpg';
+    const fileName = file.name || 'dzq-cos.jpg'; // 图片上传
     const fileSize = file.size;
     const path = `public/attachments/${time.formatDate(new Date(), 'YYYY/MM/DD')}/`;
-    const attachmentId = sha1(new Date().getTime() + fileName) + fileName;
+    const extArr = fileName?.split('.');
+    const extName = extArr[extArr?.length - 1];
+    const attachmentId = `${sha1(new Date().getTime() + fileName)}.${extName}`; //  + fileName
     const key = path + attachmentId;
 
     // 初始化cos实例
