@@ -4,7 +4,6 @@ import styles from './index.module.scss';
 import Router from '@discuzq/sdk/dist/router';
 import { observer, inject } from 'mobx-react';
 import UnreadRedDot from '@components/unread-red-dot';
-import item from '@components/virtual-list/h5/item';
 @inject('user')
 @inject('message')
 @inject('site')
