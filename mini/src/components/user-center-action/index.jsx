@@ -86,9 +86,12 @@ class UserCenterAction extends React.Component {
   }
 
   handleActionItem = (item) => {
-    if (item.url) {
-      Router.push({ url: item.url });
+    if (item.onClick && typeof item.onClick === 'function') {
+      item.onClick(item)
+      return
     }
+
+    item.url && Router.push({ url: item.url })
   }
 
   componentDidMount() {

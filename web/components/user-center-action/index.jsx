@@ -92,9 +92,12 @@ class UserCenterAction extends React.Component {
   }
 
   handleActionItem = (item) => {
-    if (item.url) {
-      Router.push({ url: item.url });
+    if (item.onClick && typeof item.onClick === 'function') {
+      item.onClick(item)
+      return
     }
+
+    item.url && Router.push({ url: item.url })
   }
 
   componentDidMount() {
@@ -142,7 +145,7 @@ class UserCenterAction extends React.Component {
       item.visible && itemEles.push(this.renderActionItem(item, totalUnread))
     })
 
-    // 如果不止一行，最后一个数组补齐元素
+    // 如果不止一行，最后一个行数组补齐元素
     if(itemEles.length > rowActionCount && itemEles.length % rowActionCount) {
       const extraCount = rowActionCount - itemEles.length % rowActionCount
       for (let i = 0; i < extraCount; i++) {
