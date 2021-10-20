@@ -21,7 +21,6 @@ class UserCenterAction extends React.Component {
           name: '我的消息',
           url: '/subPages/message/index',
           iconName: 'MailOutlined',
-          totalUnread: 9,
           visible: true
         },
         {
