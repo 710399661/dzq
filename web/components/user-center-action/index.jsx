@@ -4,6 +4,7 @@ import styles from './index.module.scss';
 import Router from '@discuzq/sdk/dist/router';
 import { observer, inject } from 'mobx-react';
 import UnreadRedDot from '@components/unread-red-dot';
+import item from '@components/virtual-list/h5/item';
 @inject('user')
 @inject('message')
 @inject('site')
@@ -18,73 +19,76 @@ class UserCenterAction extends React.Component {
           name: '我的消息',
           url: '/message',
           iconName: 'MailOutlined',
-          totalUnread: 9
+          visible: true
         },
         {
           cid: 'wallet',
           name: '我的钱包',
           url: '/wallet',
-          iconName: 'PayOutlined'
+          iconName: 'PayOutlined',
+          visible: true
 
         },
         {
           cid: 'collect',
           name: '我的收藏',
           url: '/my/collect',
-          iconName: 'CollectOutlinedBig'
+          iconName: 'CollectOutlinedBig',
+          visible: true
 
         },
         {
           cid: 'like',
           name: '我的点赞',
           url: '/my/like',
-          iconName: 'LikeOutlined'
+          iconName: 'LikeOutlined',
+          visible: this.props.site.platform === 'pc'
 
         },
         {
           cid: 'block',
           name: '我的屏蔽',
           url: '/my/block',
-          iconName: 'ShieldOutlined'
-
+          iconName: 'ShieldOutlined',
+          visible: true
         },
         {
           cid: 'buy',
           name: '我的购买',
           url: '/my/buy',
-          iconName: 'ShoppingCartOutlined'
-
+          iconName: 'ShoppingCartOutlined',
+          visible: true
         },
         {
           cid: 'draft',
           name: '我的草稿箱',
           url: '/my/draft',
-          iconName: 'RetrieveOutlined'
-
+          iconName: 'RetrieveOutlined',
+          visible: true
         },
         {
           cid: 'forum',
           name: '站点信息',
           url: '/forum',
-          iconName: 'NotepadOutlined'
-
+          iconName: 'NotepadOutlined',
+          visible: true
         },
         {
           cid: 'invite',
           name: '推广邀请',
           url: '/invite',
-          iconName: 'NotbookOutlined'
-
+          iconName: 'NotbookOutlined',
+          visible: !this.props.user.isAdmini
         },
         {
           cid: 'shopOutlined',
           name: '商城',
           url: '',
-          iconName: 'ShopOutlined'
-
+          iconName: 'ShopOutlined',
+          visible: true
         }
       ],
-      actionsView: [] // 用于页面渲染
+      rowActionCount: this.props.site.platform === 'pc' ? 9 : 4
     }
   }
 
@@ -96,41 +100,6 @@ class UserCenterAction extends React.Component {
 
   componentDidMount() {
     this.props.message.readUnreadCount();
-    const actions = this.state.actions.slice()
-    const actionsView = [] 
-    const platform = this.props.site.platform
-
-    // 管理员 去除 推广邀请配置
-    if (this.props.user.isAdmini) {
-      const inviteIndex = this.state.actions.findIndex(item => item.cid === 'invite')
-      inviteIndex > -1 && actions.splice(inviteIndex, 1)
-    }
-
-    // h5 去除 我的点赞 配置
-    if(platform !== 'pc') {
-      const likeIndex = this.state.actions.findIndex(item => item.cid === 'like')
-      likeIndex > -1 && actions.splice(likeIndex, 1)
-    }
-
-    const step = platform === 'pc' ? 9 : 4
-    for (let i = 0; i < actions.length; i+=step) {
-      if ((i + step) <= actions.length) {
-        actionsView.push(actions.slice(i, i + step))
-      } else {
-        actionsView.push(actions.slice(i, actions.length))
-      }
-    }
-   
-    // 如果不止一行，最后一个数组补齐元素，用于页面渲染
-    if (actions.length > step && actions.length % step) {
-      const count = step - actions.length % step
-      const lastRowActions =  actionsView[actionsView.length-1]
-      for (let i = 0; i < count; i++) {
-        lastRowActions.push({})
-      }
-    }
-
-    this.setState({actionsView})
   }
 
   renderActionItem = (item, totalUnread) => {
@@ -151,27 +120,49 @@ class UserCenterAction extends React.Component {
     )
   }
 
+  // 补齐元素
   renderExtraActionItem = () => {
     return (
       <div className={styles.userCenterActionItem}></div>
     )
   }
 
+  renderActionRow = (itemEles) => {
+    return (
+      <div className={styles.userCenterActionItemContainer}>{itemEles}</div>
+    )
+  }
+
+  renderActionRows = () => {
+    const { totalUnread } = this.props.message
+    const { actions, rowActionCount } = this.state
+    const itemEles = []
+    const rowEles = []
+    
+    actions.map(item => {
+      item.visible && itemEles.push(this.renderActionItem(item, totalUnread))
+    })
+
+    // 如果不止一行，最后一个数组补齐元素
+    if(itemEles.length > rowActionCount && itemEles.length % rowActionCount) {
+      const extraCount = rowActionCount - itemEles.length % rowActionCount
+      for (let i = 0; i < extraCount; i++) {
+        itemEles.push(this.renderExtraActionItem())
+      }
+    }
+
+    // 按行拼装
+    for (let i = 0; i < itemEles.length; i += rowActionCount) {
+      const end = (i + rowActionCount) <= itemEles.length ? i + rowActionCount : itemEles.length
+      rowEles.push(this.renderActionRow(itemEles.slice(i, end)))
+    }
+    return rowEles
+  }
+
   render() {
-    const { message } = this.props
-    const { totalUnread } = message
-    const { actionsView } = this.state
     return (
       <div className={`${styles.userCenterAction} ${this.props.site.platform === 'pc' ? styles.pc : styles.h5}`}>
-        {
-          actionsView.map((items) => (
-            <div className={styles.userCenterActionItemContainer}>
-              {
-                items.length && items.map(item => item.cid ? this.renderActionItem(item, totalUnread) : this.renderExtraActionItem()) 
-              }
-            </div>
-          ))
-        }
+        { this.renderActionRows() }
       </div>
     );
   }
