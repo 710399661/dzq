@@ -157,8 +157,6 @@ class UserCenterAction extends React.Component {
   }
 
   render() {
-    const { totalUnread } = this.props.message;
-    const { actionsView } = this.state
     return (
       <View className={styles.userCenterAction}>
         { this.renderActionRows() }
