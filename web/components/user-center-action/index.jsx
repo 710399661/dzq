@@ -5,10 +5,7 @@ import styles from './index.module.scss';
 import Router from '@discuzq/sdk/dist/router';
 import { observer, inject } from 'mobx-react';
 import UnreadRedDot from '@components/unread-red-dot';
-import DZQPluginCenterInjectionPolyfill from '../../utils/DZQPluginCenterInjectionPolyfill';
-
-// 插件引入
-/**DZQ->plugin->register<plugin_user@user_extension_action_hook>**/
+import UserCenterActionMinishop from '@components/user-center-action-minishop-pc'
 
 @inject('user')
 @inject('message')
@@ -85,13 +82,15 @@ class UserCenterAction extends React.Component {
         {
           cid: 'shopOutlined',
           name: '商城',
-          url: '',
           iconName: 'ShopOutlined',
           visible: true,
+          onClick: this.renderMiniShopPlugin
         },
       ],
+      showPcMiniShop: false,
       rowActionCount: this.props.site.platform === 'pc' ? 9 : 4,
     };
+    this.handleHideMiniShop = this.handleHideMiniShop.bind(this)
   }
 
   handleActionItem = (item) => {
@@ -105,6 +104,21 @@ class UserCenterAction extends React.Component {
 
   componentDidMount() {
     this.props.message.readUnreadCount();
+  }
+
+  renderMiniShopPlugin = () => {
+    if (this.props.site.platform === 'pc') {
+      this.setState({
+        showPcMiniShop: true
+      })
+    } else {
+      Router.push({ url: 'my/minishop' });
+    }
+  }
+  handleHideMiniShop () {
+    this.setState({
+      showPcMiniShop: false
+    })
   }
 
   renderActionItem = (item, totalUnread) => {
@@ -145,7 +159,7 @@ class UserCenterAction extends React.Component {
   };
 
   render() {
-    const { actions, rowActionCount } = this.state;
+    const { actions, rowActionCount, showPcMiniShop } = this.state;
 
     return (
       <div
@@ -154,11 +168,15 @@ class UserCenterAction extends React.Component {
         }`}
       >
         {this.renderActionItems()}
-        <DZQPluginCenterInjectionPolyfill
-          className={styles.userCenterActionItem}
-          target="plugin_user"
-          hookName="user_extension_action_hook"
-        />
+
+        {
+          showPcMiniShop &&
+          // <DZQPluginCenterInjectionPolyfill
+          //   target='plugin_system' 
+          //   hookName='add_page_hook'
+          // />
+          <UserCenterActionMinishop handleHideMiniShop={this.handleHideMiniShop}/>
+        }
       </div>
     );
   }

@@ -7,6 +7,9 @@ import styles from './index.module.scss';
 import Router from '@discuzq/sdk/dist/router';
 import UnreadRedDot from '@components/unread-red-dot';
 
+// 插件插槽埋入
+/**DZQ->plugin->register<plugin_system@add_page_hook>**/
+
 @inject('user')
 @inject('site')
 @inject('message')
@@ -78,7 +81,8 @@ class UserCenterAction extends React.Component {
           name: '商城',
           url: '',
           iconName: 'ShopOutlined',
-          visible: true
+          visible: true,
+          toClick: this.enterMiniShop
         }
       ],
       rowActionCount: this.props.site.platform === 'pc' ? 9 : 4
@@ -96,6 +100,13 @@ class UserCenterAction extends React.Component {
 
   componentDidMount() {
     this.props.message.readUnreadCount();
+  }
+
+  enterMiniShop () {
+    <DZQPluginCenterInjectionPolyfill
+      target='plugin_system'
+      hookName='add_page_hook'
+    />
   }
 
   renderActionItem = (item, totalUnread) => {

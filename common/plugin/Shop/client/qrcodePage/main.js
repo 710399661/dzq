@@ -8,6 +8,8 @@ export default class QrCodePage {
   static hookName = config.hookName // 钩子名称
   static platform = config.platform;
   static component = <Component/> // 需要渲染的组件
-  static options = {} // 需要在注入时提供的额外数据
+  static options = {
+    tomId: '61540fef8f4de8',
+  } // 需要在注入时提供的额外数据
   static path = config.path;
 }
