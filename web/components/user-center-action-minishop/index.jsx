@@ -5,9 +5,6 @@ import Header from '@components/header';
 import styles from './index.module.scss';
 import DZQPluginCenterInjectionPolyfill from '../../utils/DZQPluginCenterInjectionPolyfill';
 
-// 插件插槽埋入
-/**DZQ->plugin->register<plugin_system@add_page_hook>**/
-
 @inject('site')
 @observer
 
@@ -18,20 +15,7 @@ class UserCenterActionMinishop extends React.Component {
 	}
 
 	render() {
-		return (
-			<div id={styles.miniShopQrCodeContent}>
-				<Header />
-				<div className={styles.qrCodeContent}>
-					<DZQPluginCenterInjectionPolyfill
-						target='plugin_system'
-						hookName='add_page_hook'
-						pluginProps={{
-							platform: this.props.site.platform
-						}}
-					/>
-				</div>
-			</div>
-		)
+		return <></>
 	}
 }
 

@@ -3,10 +3,10 @@ import React from 'react';
 import { Icon } from '@discuzq/design';
 import styles from './index.module.scss';
 import Router from '@discuzq/sdk/dist/router';
+import browser from '@common/utils/browser';
 import { observer, inject } from 'mobx-react';
 import UnreadRedDot from '@components/unread-red-dot';
 import UserCenterActionMinishop from '@components/user-center-action-minishop-pc'
-
 @inject('user')
 @inject('message')
 @inject('site')
@@ -84,11 +84,42 @@ class UserCenterAction extends React.Component {
           name: '商城',
           iconName: 'ShopOutlined',
           visible: true,
-          onClick: this.renderMiniShopPlugin
+          onClick: () => {
+            this.renderMiniShopPlugin()
+          }
         },
       ],
       showPcMiniShop: false,
       rowActionCount: this.props.site.platform === 'pc' ? 9 : 4,
+      miniShopConfig: {
+        "name_cn": "商店商品",
+        "name_en": "shop",
+        "description": "帖子类型里添加商店商品的插件",
+        "type": 1,
+        "app_id": "61540fef8f4de8",
+        "version": "v1.0.1",
+        "status": 1,
+        "icon": "https://discuz.chat/dzq-img/active.png",
+        "filter_enable": false,
+        "author": {
+            "name": "腾讯科技（深圳）有限公司",
+            "email": "simongguo@tencent.com"
+        },
+        "authority": {
+            "title": "插入商店商品",
+            "permission": "canInsert",
+            "canUsePlugin": true
+        },
+        "plugin_files": [
+            "http://txdev.wentguo.com/plugin/shop/6154200b82d804.css",
+            "http://txdev.wentguo.com/plugin/shop/6154201fb377d1.js"
+        ],
+        "setting": {
+            "wxAppId": "wx4fa036c724187cd1",
+            "wxQrcode": "http://txdev.wentguo.com/storage/plugin/d6bed5f5aa0f40568535f7c9207b51d41634904165.jpg",
+            "isOpen": 1
+        }
+      }
     };
     this.handleHideMiniShop = this.handleHideMiniShop.bind(this)
   }
@@ -104,17 +135,41 @@ class UserCenterAction extends React.Component {
 
   componentDidMount() {
     this.props.message.readUnreadCount();
+    // this.getMiniShopPluginConfig()
   }
 
-  renderMiniShopPlugin = () => {
+  async getMiniShopPluginConfig() {
+    const { site } = this.props
+    const pluginConfig = site?.pluginConfig || []
+    if (!pluginConfig || !pluginConfig.length) {
+      pluginConfig = await site.getPluginConfig();
+      if (pluginConfig.code === 0) site.setPluginConfig(pluginConfig.data);
+    }
+    const miniShopConfig = pluginConfig.find(config => config.app_id === '61540fef8f4de8') || this.miniShopConfig
+    console.log('>>> miniShopConfig', miniShopConfig)
+    return miniShopConfig
+  }
+
+  async renderMiniShopPlugin () {
+    console.log(666, this)
+    const miniShopConfig = await this.getMiniShopPluginConfig()
     if (this.props.site.platform === 'pc') {
       this.setState({
         showPcMiniShop: true
       })
     } else {
-      Router.push({ url: 'my/minishop' });
+      console.log('>>> browser.env',browser.env('weixin'))
+      if (browser.env('weixin')) {
+        // 拉取商城小程序
+
+      } else {
+        // Taro.navigateTo({ url: '/plugin/minishop/qrcode' });
+        Router.push({ url: '/plugin/minishop/qrcode' });
+        // Router.push({ url: 'minishop/qrcode' });
+      }
     }
   }
+
   handleHideMiniShop () {
     this.setState({
       showPcMiniShop: false
@@ -170,12 +225,11 @@ class UserCenterAction extends React.Component {
         {this.renderActionItems()}
 
         {
-          showPcMiniShop &&
-          // <DZQPluginCenterInjectionPolyfill
-          //   target='plugin_system' 
-          //   hookName='add_page_hook'
-          // />
-          <UserCenterActionMinishop handleHideMiniShop={this.handleHideMiniShop}/>
+          <DZQPluginCenterInjectionPolyfill
+            target='plugin_system' 
+            hookName='add_page_hook'
+          />
+          // <UserCenterActionMinishop handleHideMiniShop={this.handleHideMiniShop}/>
         }
       </div>
     );

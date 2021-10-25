@@ -33,7 +33,6 @@
     "@discuzq/discuz-babel-plugin-import": "0.0.1",
     "@discuzq/discuz-plugin-loader": "1.1.2",
     "@discuzq/plugin": "1.1.4",
-    "@discuzq/plugin-center": "1.1.4",
     "@discuzq/sdk": "1.0.47",
     "@discuzq/theme": "1.0.25",
     "@discuzq/vditor": "1.0.26",

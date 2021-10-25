@@ -1,5 +1,6 @@
 TITLE: Discuz! Q
 HOST: http://txdev.wentguo.com
-APPID: wx7f778478f6f501fa
+# APPID: wx7f778478f6f501fa
+APPID: wxd0ea257fe7f7c35e
 VERSION: v3.0.211021
 # PLUGIN: '/Users/lamho/Desktop/plugin'

@@ -14,7 +14,7 @@ export default class CustomIfram extends React.PureComponent {
   }
 
   async getPluginConfig() {
-    const { dzqRequest, _pluginInfo } = this.props;
+    const { dzqRequest, _pluginInfo, miniShopConfig } = this.props;
 
     try {
       const options = {
