@@ -15,7 +15,7 @@ export default class QrcodePage extends React.PureComponent {
   }
 
   render() {
-    const { dzqRequest, _pluginInfo, siteData } = this.props;
+    const { dzqRequest, _pluginInfo, siteData} = this.props;
 
     return (
       <div>

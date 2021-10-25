@@ -124,6 +124,7 @@ class UserCenterAction extends React.Component {
         }
       }
     };
+    this.userCenterEntry = React.createRef();
   }
 
   handleActionItem = (item) => {
@@ -171,18 +172,11 @@ class UserCenterAction extends React.Component {
     } else {
       if (browser.env('weixin')) {
         // 拉起商城小程序
-
       } else {
         Router.push({ url: '/plugin/minishop/qrcode' });
       }
     }
   }
-  hideMiniShop() {
-    this.setState({
-      showPcMiniShop: false
-    })
-  }
-
   renderActionItem = (item, totalUnread) => {
     if (item.render) {
       return item.render();
@@ -230,22 +224,13 @@ class UserCenterAction extends React.Component {
         }`}
       >
         {this.renderActionItems()}
-
-        
-        {
-          showPcMiniShop &&
-          <DZQPluginCenterInjectionPolyfill
-            target="plugin_user"
-            hookName="user_extension_action_hook"
-            pluginProps={{
-              showPcMiniShop: showPcMiniShop,
-              hideMiniShop: ()=>{
-                this.setState({showPcMiniShop: false})
-              }
-            }}
-          />
-        }
-        
+        <DZQPluginCenterInjectionPolyfill
+          target='plugin_user' 
+          hookName='user_extension_action_hook' 
+          pluginProps={{
+            visible: showPcMiniShop,
+            dialogClose: () => this.setState({visible: false})
+        }}/>
       </div>
     );
   }

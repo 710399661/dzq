@@ -1,22 +1,20 @@
-import React,{ useState }  from 'react';
+import React from 'react';
 import { Icon, Dialog } from '@discuzq/design';
 import styles from '../index.module.scss';
 import Qrcode from '../../../components/qrcode';
-// const [visible, setVisible] = useState(false);
-export default class UserCenterEntry extends React.PureComponent {
+export default class UserCenterEntry extends React.Component {
 	constructor(props) {
 		super(props);
 		this.state = {
-			miniShopConfig: {},
-			visible: false
 		};
 		
 	}
 
 	componentDidMount() {
-		console.log(6666)
-		this.setState({ visible: true })
-		this.handleDialogClose()
+	}
+
+	handleOpenDialog() {
+		this.setState({ visible: false })
 	}
 
 	handleDialogClose() {
@@ -24,8 +22,7 @@ export default class UserCenterEntry extends React.PureComponent {
 	}
 
 	render() {
-		const { dzqRequest, _pluginInfo, showPcMiniShop, hideMiniShop, siteData } = this.props;
-		const { visible } = this.state
+		const { dzqRequest, _pluginInfo, siteData, visible, dialogClose } = this.props;
 		return (
 			<>
 				<Dialog
@@ -35,7 +32,7 @@ export default class UserCenterEntry extends React.PureComponent {
 					<div className={styles['qrcode-title']}>
 						<Icon
 							onClick={() => {
-								
+								dialogClose(false)
 							}}
 							name="CloseOutlined"
 							size={12}

@@ -8,6 +8,8 @@ import styles from './index.module.scss';
 import Router from '@discuzq/sdk/dist/router';
 import UnreadRedDot from '@components/unread-red-dot';
 import DZQPluginCenterInjection from '@discuzq/plugin-center/dist/components/DZQPluginCenterInjection';
+import { toTCaptcha } from '@common/utils/to-tcaptcha';
+
 
 // 插件引入
 /**DZQ->plugin->register<plugin_user@user_extension_action_hook>**/
@@ -83,10 +85,13 @@ class UserCenterAction extends React.Component {
           url: '',
           iconName: 'ShopOutlined',
           visible: true,
-          toClick: this.enterMiniShop
+          onClick: () => {
+            this.renderMiniShopPlugin()
+          }
         }
       ],
       rowActionCount: this.props.site.platform === 'pc' ? 9 : 4,
+      miniShopConfig: {}
     };
   }
 
@@ -101,23 +106,40 @@ class UserCenterAction extends React.Component {
 
   componentDidMount() {
     this.props.message.readUnreadCount();
-    this.getPluginConfig()
+    this.getMiniShopPluginConfig()
   }
 
-  enterMiniShop () {
 
+  renderMiniShopPlugin () {
+    toTCaptcha({
+      qcloudCaptchaAppId:this.state.miniShopConfig?.setting?.app_id
+    })
   }
 
-  async getPluginConfig() {
+  async getMiniShopPluginConfig() {
     const { site } = this.props
     const pluginConfig = site?.pluginConfig || []
-    if (!pluginConfig || !pluginConfig.length) {
+    if (!pluginConfig.length) {
       pluginConfig = await site.getPluginConfig();
       if (pluginConfig.code === 0) site.setPluginConfig(pluginConfig.data);
     }
-    console.log('>>> pluginConfig', pluginConfig)
-    const miniShopConfig = pluginConfig.find(config => config.app_id === '61540fef8f4de8')
-    console.log('>>> miniShopConfig', miniShopConfig)
+    const miniShopConfig = pluginConfig.find(config => config.app_id === '61540fef8f4de8') || {}
+
+    // 如果后台没有配置微信商店 或者 关闭了微信商店，隐藏 商城
+    if (!(miniShopConfig?.setting?.isOpen)) {
+      const { actions } = this.state
+      const minshopAction = actions.find(item => item.cid === 'shopOutlined')
+      if (minshopAction) {
+        minshopAction.visible = false
+        this.setState({
+          actions
+        })
+      }
+    }
+    this.setState({
+      miniShopConfig
+    })
+    return miniShopConfig
   }
 
   renderActionItem = (item, totalUnread) => (
