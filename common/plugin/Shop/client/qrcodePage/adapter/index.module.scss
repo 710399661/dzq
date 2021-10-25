@@ -1,36 +1,5 @@
 @import '@common/styles/index.scss';
 
-.dzq-qrcode-close {
-  position: absolute;
-  right: rem(24);
-  top: rem(29);
-}
-
-.dzq-qrcode-box {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  height: rem(306);
-  justify-content: center;
-
-  .dzq-qrcode-img {
-    margin-bottom: rem(25);
-  }
-
-  .dzq-qrcode-msg {
-    display: flex;
-    align-items: center;
-    font-size: rem(16);
-
-		.dzq-qrcode-scan-icon {
-			margin-right: rem(8);
-		}
-    &.pc {
-      flex-direction: row;
-    }
-    &.h5 {
-      flex-direction: column;
-      line-height: rem(24);
-    }
-  }
+.qrcode-content {
+  padding-top: rem(46);
 }

@@ -6,7 +6,10 @@ import Router from '@discuzq/sdk/dist/router';
 import browser from '@common/utils/browser';
 import { observer, inject } from 'mobx-react';
 import UnreadRedDot from '@components/unread-red-dot';
-import UserCenterActionMinishop from '@components/user-center-action-minishop-pc'
+import DZQPluginCenterInjectionPolyfill from '../../utils/DZQPluginCenterInjectionPolyfill';
+
+// 插件引入
+/**DZQ->plugin->register<plugin_user@user_extension_action_hook>**/
 @inject('user')
 @inject('message')
 @inject('site')
@@ -121,7 +124,6 @@ class UserCenterAction extends React.Component {
         }
       }
     };
-    this.handleHideMiniShop = this.handleHideMiniShop.bind(this)
   }
 
   handleActionItem = (item) => {
@@ -135,42 +137,47 @@ class UserCenterAction extends React.Component {
 
   componentDidMount() {
     this.props.message.readUnreadCount();
-    // this.getMiniShopPluginConfig()
+    this.getMiniShopPluginConfig()
   }
 
   async getMiniShopPluginConfig() {
     const { site } = this.props
     const pluginConfig = site?.pluginConfig || []
-    if (!pluginConfig || !pluginConfig.length) {
+    if (!pluginConfig.length) {
       pluginConfig = await site.getPluginConfig();
       if (pluginConfig.code === 0) site.setPluginConfig(pluginConfig.data);
     }
     const miniShopConfig = pluginConfig.find(config => config.app_id === '61540fef8f4de8') || this.miniShopConfig
-    console.log('>>> miniShopConfig', miniShopConfig)
+
+    // 如果后台没有配置微信商店 或者 关闭了微信商店，隐藏 商城
+    if (!miniShopConfig || !(miniShopConfig?.setting?.isOpen)) {
+      const { actions } = this.state
+      const minshopAction = actions.find(item => item.cid === 'shopOutlined')
+      if (minshopAction) {
+        minshopAction.visible = false
+        this.setState({
+          actions
+        })
+      }
+    }
     return miniShopConfig
   }
 
   async renderMiniShopPlugin () {
-    console.log(666, this)
-    const miniShopConfig = await this.getMiniShopPluginConfig()
     if (this.props.site.platform === 'pc') {
       this.setState({
         showPcMiniShop: true
       })
     } else {
-      console.log('>>> browser.env',browser.env('weixin'))
       if (browser.env('weixin')) {
-        // 拉取商城小程序
+        // 拉起商城小程序
 
       } else {
-        // Taro.navigateTo({ url: '/plugin/minishop/qrcode' });
         Router.push({ url: '/plugin/minishop/qrcode' });
-        // Router.push({ url: 'minishop/qrcode' });
       }
     }
   }
-
-  handleHideMiniShop () {
+  hideMiniShop() {
     this.setState({
       showPcMiniShop: false
     })
@@ -224,13 +231,21 @@ class UserCenterAction extends React.Component {
       >
         {this.renderActionItems()}
 
+        
         {
+          showPcMiniShop &&
           <DZQPluginCenterInjectionPolyfill
-            target='plugin_system' 
-            hookName='add_page_hook'
+            target="plugin_user"
+            hookName="user_extension_action_hook"
+            pluginProps={{
+              showPcMiniShop: showPcMiniShop,
+              hideMiniShop: ()=>{
+                this.setState({showPcMiniShop: false})
+              }
+            }}
           />
-          // <UserCenterActionMinishop handleHideMiniShop={this.handleHideMiniShop}/>
         }
+        
       </div>
     );
   }
