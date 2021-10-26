@@ -3,13 +3,13 @@ import React from 'react';
 import { Icon } from '@discuzq/design';
 import styles from './index.module.scss';
 import Router from '@discuzq/sdk/dist/router';
-import browser from '@common/utils/browser';
 import { observer, inject } from 'mobx-react';
 import UnreadRedDot from '@components/unread-red-dot';
 import DZQPluginCenterInjectionPolyfill from '../../utils/DZQPluginCenterInjectionPolyfill';
 
 // 插件引入
 /**DZQ->plugin->register<plugin_user@user_extension_action_hook>**/
+
 @inject('user')
 @inject('message')
 @inject('site')
@@ -81,50 +81,10 @@ class UserCenterAction extends React.Component {
           url: '/invite',
           iconName: 'NotbookOutlined',
           visible: !this.props.user.isAdmini,
-        },
-        {
-          cid: 'shopOutlined',
-          name: '商城',
-          iconName: 'ShopOutlined',
-          visible: true,
-          onClick: () => {
-            this.renderMiniShopPlugin()
-          }
-        },
-      ],
-      showPcMiniShop: false,
-      rowActionCount: this.props.site.platform === 'pc' ? 9 : 4,
-      miniShopConfig: {
-        "name_cn": "商店商品",
-        "name_en": "shop",
-        "description": "帖子类型里添加商店商品的插件",
-        "type": 1,
-        "app_id": "61540fef8f4de8",
-        "version": "v1.0.1",
-        "status": 1,
-        "icon": "https://discuz.chat/dzq-img/active.png",
-        "filter_enable": false,
-        "author": {
-            "name": "腾讯科技（深圳）有限公司",
-            "email": "simongguo@tencent.com"
-        },
-        "authority": {
-            "title": "插入商店商品",
-            "permission": "canInsert",
-            "canUsePlugin": true
-        },
-        "plugin_files": [
-            "http://txdev.wentguo.com/plugin/shop/6154200b82d804.css",
-            "http://txdev.wentguo.com/plugin/shop/6154201fb377d1.js"
-        ],
-        "setting": {
-            "wxAppId": "wx4fa036c724187cd1",
-            "wxQrcode": "http://txdev.wentguo.com/storage/plugin/d6bed5f5aa0f40568535f7c9207b51d41634904165.jpg",
-            "isOpen": 1
         }
-      }
+      ],
+      rowActionCount: this.props.site.platform === 'pc' ? 9 : 4,
     };
-    this.userCenterEntry = React.createRef();
   }
 
   handleActionItem = (item) => {
@@ -138,45 +98,8 @@ class UserCenterAction extends React.Component {
 
   componentDidMount() {
     this.props.message.readUnreadCount();
-    this.getMiniShopPluginConfig()
   }
 
-  async getMiniShopPluginConfig() {
-    const { site } = this.props
-    const pluginConfig = site?.pluginConfig || []
-    if (!pluginConfig.length) {
-      pluginConfig = await site.getPluginConfig();
-      if (pluginConfig.code === 0) site.setPluginConfig(pluginConfig.data);
-    }
-    const miniShopConfig = pluginConfig.find(config => config.app_id === '61540fef8f4de8') || this.miniShopConfig
-
-    // 如果后台没有配置微信商店 或者 关闭了微信商店，隐藏 商城
-    if (!miniShopConfig || !(miniShopConfig?.setting?.isOpen)) {
-      const { actions } = this.state
-      const minshopAction = actions.find(item => item.cid === 'shopOutlined')
-      if (minshopAction) {
-        minshopAction.visible = false
-        this.setState({
-          actions
-        })
-      }
-    }
-    return miniShopConfig
-  }
-
-  async renderMiniShopPlugin () {
-    if (this.props.site.platform === 'pc') {
-      this.setState({
-        showPcMiniShop: true
-      })
-    } else {
-      if (browser.env('weixin')) {
-        // 拉起商城小程序
-      } else {
-        Router.push({ url: '/plugin/minishop/qrcode' });
-      }
-    }
-  }
   renderActionItem = (item, totalUnread) => {
     if (item.render) {
       return item.render();
@@ -215,7 +138,7 @@ class UserCenterAction extends React.Component {
   };
 
   render() {
-    const { actions, rowActionCount, showPcMiniShop } = this.state;
+    const { actions, rowActionCount } = this.state;
 
     return (
       <div
@@ -225,12 +148,10 @@ class UserCenterAction extends React.Component {
       >
         {this.renderActionItems()}
         <DZQPluginCenterInjectionPolyfill
-          target='plugin_user' 
-          hookName='user_extension_action_hook' 
-          pluginProps={{
-            visible: showPcMiniShop,
-            dialogClose: () => this.setState({visible: false})
-        }}/>
+          className={styles.userCenterActionItem}
+          target="plugin_user"
+          hookName="user_extension_action_hook"
+        />
       </div>
     );
   }

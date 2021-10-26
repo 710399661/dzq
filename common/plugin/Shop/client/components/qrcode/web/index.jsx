@@ -6,42 +6,54 @@ export default class Qrcode extends React.PureComponent {
   constructor(props) {
     super(props);
     this.state = {
-      visible: false,
-      platform: ''
+      miniShopConfig: {},
     };
   }
 
   componentDidMount() {
-    this.getPluginConfig()
+    this.getMiniShopPluginConfig()
   }
 
   async getPluginConfig() {
-    const { dzqRequest, _pluginInfo } = this.props;
+		const { dzqRequest, siteData } = this.props;
+		try {
+			const options = {
+				url: '/api/v3/plugin/list',
+				method: 'GET'
+			};
+			const { code, data, msg } = await dzqRequest.dispatcher(options);
 
-    try {
-      const options = {
-        url: '/api/v3/plugin/list',
-        method: 'GET'
-      };
-      const { code, data, msg } = await dzqRequest.dispatcher(options);
+			if (code !== 0) {
+				Toast.error({
+					content: msg,
+				});
+			}
+			siteData.setPluginConfig(data)
+			return { code, data, msg }
+		} catch (error) {
+			return this.props.dzqRequestHandleError(error);
+		}
+	}
 
-      if (code !== 0) {
-        Toast.error({
-          content: msg,
-        });
-      }
-      const miniShopConfig = data.find(config => config.app_id === _pluginInfo.options.tomId)
+	async getMiniShopPluginConfig() {
+		const { _pluginInfo, siteData } = this.props;
+		let pluginConfig = siteData?.pluginConfig || []
+		if(!pluginConfig.length) {
+			const result = await this.getPluginConfig()
+			result.code === 0 && (pluginConfig = [].concat(result.data))
+		}
+		const miniShopConfig = pluginConfig.find(config => config.app_id === _pluginInfo.options.tomId)
 
-      this.setState({
-        miniShopConfig
-      })
-    } catch (error) {
-      return this.props.dzqRequestHandleError(error);
-    }
-  }
+		// 后台没有配置并且开启了微信商店，才显示商城
+		if (miniShopConfig?.setting?.isOpen) {
+			this.setState({
+				miniShopConfig
+			})
+		}
+	}
 
   render() {
-    const { miniShopConfig, visible } = this.state
+    const { miniShopConfig } = this.state
     const { siteData } = this.props
     return (
       <div className={styles['dzq-qrcode-box']}>

@@ -8,8 +8,6 @@ import styles from './index.module.scss';
 import Router from '@discuzq/sdk/dist/router';
 import UnreadRedDot from '@components/unread-red-dot';
 import DZQPluginCenterInjection from '@discuzq/plugin-center/dist/components/DZQPluginCenterInjection';
-import { toTCaptcha } from '@common/utils/to-tcaptcha';
-
 
 // 插件引入
 /**DZQ->plugin->register<plugin_user@user_extension_action_hook>**/
@@ -78,20 +76,9 @@ class UserCenterAction extends React.Component {
           url: '/subPages/invite/index',
           iconName: 'NotbookOutlined',
           visible: !this.props.user.isAdmini,
-        },
-        {
-          cid: 'shopOutlined',
-          name: '商城',
-          url: '',
-          iconName: 'ShopOutlined',
-          visible: true,
-          onClick: () => {
-            this.renderMiniShopPlugin()
-          }
         }
       ],
       rowActionCount: this.props.site.platform === 'pc' ? 9 : 4,
-      miniShopConfig: {}
     };
   }
 
@@ -106,40 +93,6 @@ class UserCenterAction extends React.Component {
 
   componentDidMount() {
     this.props.message.readUnreadCount();
-    this.getMiniShopPluginConfig()
-  }
-
-
-  renderMiniShopPlugin () {
-    toTCaptcha({
-      qcloudCaptchaAppId:this.state.miniShopConfig?.setting?.app_id
-    })
-  }
-
-  async getMiniShopPluginConfig() {
-    const { site } = this.props
-    const pluginConfig = site?.pluginConfig || []
-    if (!pluginConfig.length) {
-      pluginConfig = await site.getPluginConfig();
-      if (pluginConfig.code === 0) site.setPluginConfig(pluginConfig.data);
-    }
-    const miniShopConfig = pluginConfig.find(config => config.app_id === '61540fef8f4de8') || {}
-
-    // 如果后台没有配置微信商店 或者 关闭了微信商店，隐藏 商城
-    if (!(miniShopConfig?.setting?.isOpen)) {
-      const { actions } = this.state
-      const minshopAction = actions.find(item => item.cid === 'shopOutlined')
-      if (minshopAction) {
-        minshopAction.visible = false
-        this.setState({
-          actions
-        })
-      }
-    }
-    this.setState({
-      miniShopConfig
-    })
-    return miniShopConfig
   }
 
   renderActionItem = (item, totalUnread) => (
@@ -181,7 +134,11 @@ class UserCenterAction extends React.Component {
     return (
       <View className={`${styles.userCenterAction} ${actions.length < rowActionCount && styles.userCenterColumnStyle}`}>
         {this.renderActionItems()}
-        <DZQPluginCenterInjection target="plugin_user" hookName="user_extension_action_hook" />
+        <DZQPluginCenterInjection
+          className={styles.userCenterActionItem}
+          target="plugin_user"
+          hookName="user_extension_action_hook"
+        />
       </View>
     );
   }
