@@ -134,7 +134,7 @@ const VoteDisplay = (props = {}) => {
                   className={!isFold ? styles.foldbtn : styles.expandbtn}
                   onClick={() => setIsFold(!isFold)}
                 >
-                  <Text className={styles['fold-expand']}>{!isFold ? '展开' : '收起'}投票66666</Text>
+                  <Text className={styles['fold-expand']}>{!isFold ? '展开' : '收起'}投票</Text>
                   <Icon name="RightOutlined" size="10"></Icon>
                 </Button>
               }

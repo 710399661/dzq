@@ -1,8 +1,5 @@
 TITLE: Discuz! Q
-# HOST: https://www.techo.chat
-# APPID: wx7f778478f6f501fa
-
 HOST: http://txdev.wentguo.com
-APPID: wxd0ea257fe7f7c35e
+APPID: wx7f778478f6f501fa
 VERSION: v3.0.211021
 # PLUGIN: '/Users/lamho/Desktop/plugin'
