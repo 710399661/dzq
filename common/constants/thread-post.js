@@ -57,6 +57,7 @@ export const THREAD_TYPE = {
   anonymity: 10001, // 匿名
   vote: 109, // 投票贴
   iframe: 10002, // 插件
+  apply: 110, // 报名
 };
 
 // 图片类型
