@@ -2,7 +2,8 @@ import React from 'react';
 import { View, Text } from '@tarojs/components';
 import { Icon, Dialog, Toast } from '@discuzq/design';
 import CustomApplyEntryContent from './content';
-import { getPostData } from '@common/plugin/custom-apply/View/src/common';
+import { getPostData } from '@common/plugin/custom-apply/client/common';
+import { ONE_DAY } from '@common/constants/thread-post';
 import classNames from 'classnames';
 import styles from '../index.module.scss';
 
@@ -50,7 +51,7 @@ export default class CustomApplyEntry extends React.Component {
 
   getTimestamp = time => new Date(time).getTime();
 
-  handleDialogConfirm = () => {
+  handleDialogConfirm = async () => {
     const { body } = this.state;
     if (!body.activityStartTime || !body.activityEndTime) {
       Toast.info({ content: '活动开始时间和结束时间必填' });
@@ -60,11 +61,16 @@ export default class CustomApplyEntry extends React.Component {
       Toast.info({ content: '活动结束时间必须大于当前时间' });
       return false;
     }
+    if (this.getTimestamp(body.activityEndTime) - this.getTimestamp(body.activityStartTime) < ONE_DAY) {
+      Toast.info({ content: '活动结束时间必须大于活动开始时间1天' });
+      return false;
+    }
     const { renderData, _pluginInfo } = this.props;
     const postData = getPostData(body, _pluginInfo.options.tomId) || {};
     if (renderData?.body?.activityId) postData.body.activityId = renderData?.body?.activityId;
     this.props.onConfirm({ postData, _pluginInfo });
     Dialog.hide();
+    return true;
   };
 
   isShowApplyIcon = () => {

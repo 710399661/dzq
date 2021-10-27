@@ -8,7 +8,8 @@ import { zhCN } from 'date-fns/locale';
 import { getHours, setHours, getMinutes, setMinutes, format } from 'date-fns';
 import classNames from 'classnames';
 import { formatDate } from '@common/utils/format-date';
-import { getPostData, formatPostData } from '@common/plugin/custom-apply/View/src/common';
+import { getPostData, formatPostData } from '@common/plugin/custom-apply/client/common';
+import { ONE_DAY } from '@common/constants/thread-post';
 import styles from '../index.module.scss';
 registerLocale('zh-CN', zhCN);
 
@@ -22,9 +23,8 @@ export default class CustomApplyEntry extends React.Component {
   constructor(props) {
     super(props);
 
-    const oneDay = 3600 * 1000 * 24;
     const nowTime = new Date();
-    const time = new Date().getTime() + oneDay;
+    const time = new Date().getTime() + ONE_DAY;
     this.state = {
       visible: false,
       showMore: false,
@@ -218,10 +218,17 @@ export default class CustomApplyEntry extends React.Component {
       Toast.info({ content: '活动开始时间和结束时间必填' });
       return false;
     }
+
     if (this.getTimestamp(body.activityEndTime) <= this.getTimestamp(new Date())) {
       Toast.info({ content: '活动结束时间必须大于当前时间' });
       return false;
     }
+
+    if (this.getTimestamp(body.activityEndTime) - this.getTimestamp(body.activityStartTime) < ONE_DAY) {
+      Toast.info({ content: '活动结束时间必须大于活动开始时间1天' });
+      return false;
+    }
+
     const { renderData, _pluginInfo } = this.props;
     const postData = getPostData(body, _pluginInfo.options.tomId) || {};
     if (renderData?.body?.activityId) postData.body.activityId = renderData?.body?.activityId;
@@ -311,7 +318,7 @@ export default class CustomApplyEntry extends React.Component {
                     showTimeSelect
                     dateFormat="yyyy/MM/dd HH:mm:ss"
                   />
-                : <span>{ formatDate(body.activityStartTime, 'yyyy/MM/dd hh:mm:ss') }</span>
+                : <span>{formatDate(body.activityStartTime, 'yyyy/MM/dd hh:mm:ss')}</span>
               }
               <Icon name="RightOutlined" size="8" />
             </div>
@@ -323,12 +330,12 @@ export default class CustomApplyEntry extends React.Component {
                 ? <DatePicker
                     locale="zh-CN"
                     selected={body.activityEndTime}
-                    minDate={body.activityStartTime}
+                    minDate={this.getTimestamp(body.activityStartTime) + ONE_DAY}
                     onChange={date => this.handleTimeChange(date, TimeType.actEnd)}
                     showTimeSelect
                     dateFormat="yyyy/MM/dd HH:mm:ss"
                   />
-                : <span>{ formatDate(body.activityEndTime, 'yyyy/MM/dd hh:mm:ss') }</span>
+                : <span>{formatDate(body.activityEndTime, 'yyyy/MM/dd hh:mm:ss')}</span>
               }
               <Icon name="RightOutlined" size="8" />
             </div>
@@ -376,7 +383,7 @@ export default class CustomApplyEntry extends React.Component {
                         showTimeSelect
                         dateFormat="yyyy/MM/dd HH:mm:ss"
                       />
-                    : <span>{ body.registerStartTime && formatDate(body.registerStartTime, 'yyyy/MM/dd hh:mm:ss') }</span>
+                    : <span>{body.registerStartTime && formatDate(body.registerStartTime, 'yyyy/MM/dd hh:mm:ss')}</span>
                   }
                   <Icon name="RightOutlined" size="8" />
                 </div>
@@ -396,7 +403,7 @@ export default class CustomApplyEntry extends React.Component {
                         showTimeSelect
                         dateFormat="yyyy/MM/dd HH:mm:ss"
                       />
-                    : <span>{ body.registerEndTime && formatDate(body.registerEndTime, 'yyyy/MM/dd hh:mm:ss') }</span>
+                    : <span>{body.registerEndTime && formatDate(body.registerEndTime, 'yyyy/MM/dd hh:mm:ss')}</span>
                   }
                   <Icon name="RightOutlined" size="8" />
                 </div>

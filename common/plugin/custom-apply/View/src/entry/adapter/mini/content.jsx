@@ -6,6 +6,7 @@ import classNames from 'classnames';
 import { formatDate } from '@common/utils/format-date';
 import { formatPostData } from '@common/plugin/custom-apply/View/src/common';
 import { debounce } from '@common/utils/throttle-debounce';
+import { ONE_DAY } from '@common/constants/thread-post';
 import styles from '../index.module.scss';
 
 const TimeType = {
@@ -17,14 +18,13 @@ const TimeType = {
 export default class CustomApplyEntryContent extends React.Component {
   constructor(props) {
     super(props);
-    const oneHour = 3600 * 1000 * 24;
 
     this.state = {
       showMore: false,
       showMobileDatePicker: false,
       body: {
         activityStartTime: new Date(), // 活动开始时间
-        activityEndTime: new Date().getTime() + oneHour, // 活动结束时间
+        activityEndTime: new Date().getTime() + ONE_DAY, // 活动结束时间
         title: '', // 活动名称
         content: '', // 活动详情
         registerStartTime: '', // 报名开始时间
