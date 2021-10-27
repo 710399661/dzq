@@ -76,14 +76,7 @@ class UserCenterAction extends React.Component {
           url: '/subPages/invite/index',
           iconName: 'NotbookOutlined',
           visible: !this.props.user.isAdmini,
-        },
-        {
-          cid: 'shopOutlined',
-          name: '商城',
-          url: '',
-          iconName: 'ShopOutlined',
-          visible: true,
-        },
+        }
       ],
       rowActionCount: this.props.site.platform === 'pc' ? 9 : 4,
     };
@@ -141,7 +134,11 @@ class UserCenterAction extends React.Component {
     return (
       <View className={`${styles.userCenterAction} ${actions.length < rowActionCount && styles.userCenterColumnStyle}`}>
         {this.renderActionItems()}
-        <DZQPluginCenterInjection target="plugin_user" hookName="user_extension_action_hook" />
+        <DZQPluginCenterInjection
+          className={styles.userCenterActionItem}
+          target="plugin_user"
+          hookName="user_extension_action_hook"
+        />
       </View>
     );
   }

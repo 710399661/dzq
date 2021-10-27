@@ -1,19 +1,17 @@
 import React from 'react';
-import { Icon, Dialog, Button, Input } from '@discuzq/design';
-
-export default class CustomIfram extends React.PureComponent {
+export default class QrcodePage extends React.PureComponent {
   constructor(props) {
     super(props);
-    this.state = {
-      visible: false,
-    };
+    this.state = {};
   }
 
+  componentDidMount() {
+  }
   render() {
     return (
-          <>
-            plugin 2
-        </>
+      <>
+        plugin 2
+      </>
     );
   }
 }
