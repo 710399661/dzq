@@ -4,6 +4,8 @@ import styles from '../index.module.scss';
 import Qrcode from '../../../components/qrcode';
 import browser from '@common/utils/browser';
 import Router from '@discuzq/sdk/dist/router';
+import { get } from '@common/utils/get';
+import { genMiniScheme } from '@common/server';
 export default class UserCenterEntry extends React.PureComponent {
 	constructor(props) {
 		super(props);
@@ -47,7 +49,6 @@ export default class UserCenterEntry extends React.PureComponent {
 			result.code === 0 && (pluginConfig = [].concat(result.data))
 		}
 		const miniShopConfig = pluginConfig.find(config => config.app_id === _pluginInfo.options.tomId)
-		console.log('>>> miniShopConfig', miniShopConfig)
 
 		// 后台没有配置并且开启了微信商店，才显示商城
 		if (miniShopConfig?.setting?.isOpen) {
@@ -64,11 +65,7 @@ export default class UserCenterEntry extends React.PureComponent {
 				showPcMiniShop: true
 			})
 		} else {
-			if (browser.env('weixin')) {
-				// 拉起商城小程序
-			} else {
-				Router.push({ url: '/plugin/minishop/qrcode' });
-			}
+			Router.push({ url: '/plugin/minishop/qrcode' });
 		}
 	}
 
@@ -88,18 +85,13 @@ export default class UserCenterEntry extends React.PureComponent {
 				{
 					visible &&
 					<div
-						// onClick={this.handleMiniShopOpen}
+						onClick={this.handleMiniShopOpen}
 						className={styles.userCenterActionItem}
 					>
-						{/* <div className={styles.userCenterActionItemIcon}>
+						<div className={styles.userCenterActionItemIcon}>
 							<Icon name="ShopOutlined" size={20} />
 						</div>
-						<div className={styles.userCenterActionItemDesc}>商城</div> */}
-						<wx-open-launch-weapp
-							id="wx4fa036c724187cd1"
-							username="wx4fa036c724187cd1"
-							path="/pages/index/index.html"
-						>点击进入小程序</wx-open-launch-weapp>
+						<div className={styles.userCenterActionItemDesc}>商城</div>
 					</div>
 				}
 				<Dialog

@@ -1,10 +1,9 @@
 import React from 'react';
 import { View } from '@tarojs/components';
-import { toTCaptcha } from '@common/utils/to-tcaptcha';
-import { Icon } from '@discuzq/design';
+import { Icon, Toast } from '@discuzq/design';
 import Badge from '@discuzq/design/dist/components/badge/index';
 import styles from '../index.module.scss';
-
+import { toTCaptcha } from '@common/utils/to-tcaptcha';
 export default class UserCenterEntry extends React.Component {
   constructor(props) {
     super(props);
@@ -40,7 +39,6 @@ export default class UserCenterEntry extends React.Component {
 	}
 
 	async getMiniShopPluginConfig() {
-    console.log(6666)
 		const { _pluginInfo, siteData } = this.props;
 		let pluginConfig = siteData?.pluginConfig || []
 		if(!pluginConfig.length) {
@@ -59,11 +57,9 @@ export default class UserCenterEntry extends React.Component {
 	}
 
   handleMiniShopOpen = () => {
-    toTCaptcha({
-      qcloudCaptchaAppId:this.state.miniShopConfig?.setting?.app_id
-    })
+		const miniShopAppid = this.state.miniShopConfig?.setting?.wxAppId
+		miniShopAppid && toTCaptcha(miniShopAppid);
   }
-
 
   render() {
     const { visible } = this.state;

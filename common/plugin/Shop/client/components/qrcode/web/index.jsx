@@ -50,6 +50,7 @@ export default class Qrcode extends React.PureComponent {
 				miniShopConfig
 			})
 		}
+    console.log('>>> miniShopConfig', JSON.stringify(miniShopConfig))
 	}
 
   render() {
