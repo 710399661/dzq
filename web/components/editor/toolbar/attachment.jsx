@@ -222,7 +222,6 @@ function AttachmentToolbar(props) {
     return defaultEntryList;
   };
 
-
   if (props.pc) return (
     <>
       {icons()}
@@ -232,10 +231,8 @@ function AttachmentToolbar(props) {
         hookName='post_extension_entry_hook'
         pluginProps={{
           onConfirm: props.onPluginSetPostData,
-          renderData: props.postData.plugin,
-          postData: {
-            navInfo: props.threadPost.navInfo,
-          },
+          renderData: props.threadPost.postData.plugin,
+          postData: props.threadPost.postData,
         }}/>
     </>
   );
@@ -266,10 +263,8 @@ function AttachmentToolbar(props) {
             hookName='post_extension_entry_hook'
             pluginProps={{
               onConfirm: props.onPluginSetPostData,
-              renderData: props.postData.plugin,
-              postData: {
-                navInfo: props.threadPost.navInfo,
-              },
+              renderData: props.threadPost.postData.plugin,
+              postData: props.threadPost.postData,
             }}/>
         </div>
         <div
