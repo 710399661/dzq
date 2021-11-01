@@ -170,8 +170,7 @@ function AttachmentToolbar(props) {
     if (item.type === THREAD_TYPE.image && Object.values(postData?.images || []).length > 0) return activeCls;
     if (item.type === THREAD_TYPE.anonymity && postData?.anonymous) return activeCls;
     if (item.type === THREAD_TYPE.vote && postData?.vote?.voteTitle) return activeCls;
-    const plugin = (postData?.plugin && postData?.plugin[item.type]) || {};
-    if (plugin?.tomId) return activeCls;
+    if (item.type === THREAD_TYPE.apply && postData?.plugin?.CustomActApply?.tomId) return activeCls;
     return cls;
   };
 
@@ -235,8 +234,8 @@ function AttachmentToolbar(props) {
           renderData: props.postData.plugin,
           postData: {
             navInfo: props.threadPost.navInfo
-        }
-      }}/>
+          }
+        }} />
     </>
   );
   const styl = !showAll ? { display: 'none' } : {};
@@ -269,8 +268,8 @@ function AttachmentToolbar(props) {
               renderData: props.postData.plugin,
               postData: {
                 navInfo: props.threadPost.navInfo
-            }
-          }}/>
+              }
+            }} />
         </div>
         <div
           className={classNames(styles['dvditor-attachment-toolbar__right'], styles.show)}
