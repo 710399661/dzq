@@ -24,7 +24,7 @@ export default class CustomApplyEntry extends React.Component {
     super(props);
 
     const nowTime = new Date();
-    const time = new Date().getTime() + ONE_DAY;
+    const time = new Date(nowTime.getTime() + ONE_DAY);
     this.state = {
       visible: false,
       showMore: false,
@@ -34,26 +34,32 @@ export default class CustomApplyEntry extends React.Component {
         activityEndTime: time, // 活动结束时间
         title: '', // 活动名称
         content: '', // 活动详情
-        registerStartTime: '', // 报名开始时间
-        registerEndTime: '', // 报名结束时间
+        registerStartTime: nowTime, // 报名开始时间
+        registerEndTime: time, // 报名结束时间
         actPlace: '', // 活动地点
         actPeopleLimitType: 0, // 0 不限制；1 限制
         totalNumber: '',
       },
       curClickTime: TimeType.actStart,
-      minTime: setHours(setMinutes(new Date(), getMinutes(nowTime)), getHours(nowTime)),
-      maxTime: setHours(setMinutes(new Date(), 30), 23),
+      minTime: setHours(setMinutes(nowTime, getMinutes(nowTime)), getHours(nowTime)),
+      maxTime: setHours(setMinutes(nowTime, 30), 23),
     };
   }
 
-  componentDidUpdate(prevProps) {
-    if ((this.props?.renderData?.body?.activityStartTime !== prevProps?.renderData?.body?.activityStartTime)
-      && this.props?.renderData?.body.activityStartTime) {
-      this.setState({ body: formatPostData(this.props?.renderData?.body) }, () => {
-        const { activityStartTime, activityEndTime } = this.props?.renderData?.body;
-        this.getMinTime(activityStartTime);
-        this.getMaxTime(activityEndTime);
-      });
+  // update
+  componentDidUpdate(prevProps, prevState) {
+    const { renderData } = this.props;
+    // 弹框弹起时，准备同步state和renderData
+    if ((this.state.visible && !renderData?.isShow && prevState.visible !== this.state.visible)
+      || (renderData?.isShow && prevProps?.renderData?.isShow !== renderData.isShow)
+    ) {
+      if (renderData?.body?.activityStartTime) {
+        this.setState({ body: formatPostData(renderData.body), visible: true }, () => {
+          const { activityStartTime, activityEndTime } = renderData.body;
+          this.getMinTime(activityStartTime);
+          this.getMaxTime(activityEndTime);
+        });
+      }
     }
   }
 
@@ -62,23 +68,21 @@ export default class CustomApplyEntry extends React.Component {
     const time = date;
     switch (type) {
       case TimeType.actStart:
-        this.setState({ body: { ...body, activityStartTime: time } }, () => {
-          this.getMinTime(date);
-        });
+        if (this.checkActStartTime(time)) {
+          this.setState({ body: { ...body, activityStartTime: time } }, () => {
+            this.getMinTime(date);
+          });
+        }
         break;
       case TimeType.actEnd:
-        if (!this.checkActEndTime(time)) {
-          Toast.info({ content: '请选择正确的活动结束时间' });
-        } else {
+        if (this.checkActEndTime(time)) {
           this.setState({ body: { ...body, activityEndTime: time } }, () => {
             this.getMaxTime(date);
           });
         }
         break;
       case TimeType.applyStart:
-        if (!this.checkApplyStartTime(time)) {
-          Toast.info({ content: '请选择正确的活动报名开始时间' });
-        } else {
+        if (this.checkApplyStartTime(time)) {
           this.setState({ body: { ...body, registerStartTime: time } });
         }
         break;
@@ -87,9 +91,7 @@ export default class CustomApplyEntry extends React.Component {
           this.getMinTime(date);
           this.getMaxTime(date);
         }
-        if (!this.checkApplyEndTime(time)) {
-          Toast.info({ content: '请选择正确的活动报名结束时间' });
-        } else {
+        if (this.checkApplyEndTime(time)) {
           this.setState({ body: { ...body, registerEndTime: time } });
         }
         break;
@@ -152,42 +154,55 @@ export default class CustomApplyEntry extends React.Component {
 
   getTimestamp = time => new Date(time).getTime();
 
+  checkActStartTime = (time) => {
+    if (this.getTimestamp(time) < Date.now()) {
+      Toast.info({ content: '活动开始时间不能小于当前时间' });
+      return false;
+    }
+    return true;
+  };
+
   checkActEndTime = (time) => {
     const { activityStartTime } = this.state.body || {};
-    if (this.getTimestamp(activityStartTime) > this.getTimestamp(time)
-      || this.getTimestamp(time) < this.getTimestamp(new Date().getTime())) {
+    if (this.getTimestamp(time) <= this.getTimestamp(activityStartTime)) {
+      Toast.info({ content: '活动结束时间必须大于活动开始时间' });
       return false;
     }
     return true;
   };
 
   checkApplyStartTime = (time) => {
-    const { body } = this.state;
-    const { activityEndTime, registerEndTime } = body || {};
-    if (this.getTimestamp(time) > this.getTimestamp(activityEndTime)
-      || (registerEndTime && this.getTimestamp(time) > this.getTimestamp(registerEndTime))) {
+    const { activityEndTime } = this.state.body || {};
+    if (this.getTimestamp(time) < Date.now()) {
+      Toast.info({ content: '报名开始时间不能小于当前时间' });
+      return false;
+    }
+    if (this.getTimestamp(time) >= this.getTimestamp(activityEndTime)) {
+      Toast.info({ content: '报名开始时间必须小于活动结束时间' });
       return false;
     }
     return true;
   };
 
   checkApplyEndTime = (time) => {
-    const { body } = this.state;
-    const { activityStartTime, registerStartTime, activityEndTime } = body || {};
-    if ((!registerStartTime && this.getTimestamp(time) < this.getTimestamp(activityStartTime))
-      || this.getTimestamp(time) > this.getTimestamp(activityEndTime)
-      || (registerStartTime && this.getTimestamp(time) < this.getTimestamp(registerStartTime))) {
+    const { registerStartTime, activityEndTime } = this.state.body || {};
+    if (this.getTimestamp(time) <= this.getTimestamp(registerStartTime)) {
+      Toast.info({ content: '报名结束时间必须大于报名开始时间' });
+      return false;
+    }
+    if (this.getTimestamp(time) > this.getTimestamp(activityEndTime)) {
+      Toast.info({ content: '报名结束时间不能大于活动结束时间' });
       return false;
     }
     return true;
   };
 
-  handletitleChange = (e) => {
+  handleTitleChange = (e) => {
     const { body } = this.state;
     this.setState({ body: { ...body, title: e.target.value } });
   };
 
-  handlecontentChange = (e) => {
+  handleContentChange = (e) => {
     const { body } = this.state;
     this.setState({ body: { ...body, content: e.target.value } });
   }
@@ -204,7 +219,7 @@ export default class CustomApplyEntry extends React.Component {
   handleDialogClose = () => {
     this.setState({ visible: false });
     const { renderData, _pluginInfo } = this.props;
-    if (!renderData) return;
+    if (!renderData?.isShow) return;
     this.props.onConfirm({ postData: renderData, _pluginInfo });
   };
 
@@ -214,26 +229,17 @@ export default class CustomApplyEntry extends React.Component {
 
   handleDialogConfirm = () => {
     const { body } = this.state;
-    if (!body.activityStartTime || !body.activityEndTime) {
-      Toast.info({ content: '活动开始时间和结束时间必填' });
-      return false;
-    }
-
-    if (this.getTimestamp(body.activityEndTime) <= this.getTimestamp(new Date())) {
-      Toast.info({ content: '活动结束时间必须大于当前时间' });
-      return false;
-    }
-
-    if (this.getTimestamp(body.activityEndTime) - this.getTimestamp(body.activityStartTime) < ONE_DAY) {
-      Toast.info({ content: '活动结束时间必须大于活动开始时间1天' });
-      return false;
-    }
+    const { activityStartTime, activityEndTime, registerStartTime, registerEndTime } = body;
+    if (!this.checkActStartTime(activityStartTime)) return false;
+    if (!this.checkActEndTime(activityEndTime)) return false;
+    if (!this.checkApplyStartTime(registerStartTime)) return false;
+    if (!this.checkApplyEndTime(registerEndTime)) return false;
 
     const { renderData, _pluginInfo } = this.props;
     const postData = getPostData(body, _pluginInfo.options.tomId) || {};
     if (renderData?.body?.activityId) postData.body.activityId = renderData?.body?.activityId;
     this.props.onConfirm({ postData, _pluginInfo });
-    this.handleDialogClose();
+    this.setState({ visible: false });
   };
 
   handleLimitChange = (val) => {
@@ -287,7 +293,6 @@ export default class CustomApplyEntry extends React.Component {
       ? classNames(styles['dzqp-act--more'], styles.fold) : classNames(styles['dzqp-act--more'], styles.expand);
 
     if (!this.isShowApplyIcon()) return null;
-    const { renderData } = this.props;
 
     return (
       <>
@@ -297,7 +302,8 @@ export default class CustomApplyEntry extends React.Component {
           size="20"
         />
         <Dialog
-          visible={visible || renderData?.isShow}
+          visible={visible}
+          maskClosable={false}
           onCancel={this.handleDialogClose}
           onClose={this.handleDialogClose}
           onConfirm={this.handleDialogConfirm}
@@ -330,7 +336,7 @@ export default class CustomApplyEntry extends React.Component {
                 ? <DatePicker
                     locale="zh-CN"
                     selected={body.activityEndTime}
-                    minDate={this.getTimestamp(body.activityStartTime) + ONE_DAY}
+                    minDate={this.getTimestamp(body.activityStartTime)}
                     onChange={date => this.handleTimeChange(date, TimeType.actEnd)}
                     showTimeSelect
                     dateFormat="yyyy/MM/dd HH:mm:ss"
@@ -355,7 +361,7 @@ export default class CustomApplyEntry extends React.Component {
                   placeholder="最多支持50个字符"
                   maxLength={50}
                   value={body.title}
-                  onChange={this.handletitleChange}
+                  onChange={this.handleTitleChange}
                 />
               </div>
               <div className={classNames(styles['dzqp-act--item'], styles['act-detail'])}>
@@ -368,7 +374,7 @@ export default class CustomApplyEntry extends React.Component {
                   rows={4}
                   maxLength={200}
                   value={body.content}
-                  onChange={this.handlecontentChange}
+                  onChange={this.handleContentChange}
                 />
               </div>
               <div className={styles['dzqp-act--item']}>
@@ -378,7 +384,10 @@ export default class CustomApplyEntry extends React.Component {
                     ? <DatePicker
                         locale="zh-CN"
                         selected={body.registerStartTime}
+                        minDate={Date.now()}
                         maxDate={body.activityEndTime}
+                        minTime={Date.now()}
+                        maxTime={body.activityEndTime}
                         onChange={date => this.handleTimeChange(date, TimeType.applyStart)}
                         showTimeSelect
                         dateFormat="yyyy/MM/dd HH:mm:ss"

@@ -18,7 +18,7 @@ export default class CustomApplyEntry extends React.Component {
 
   componentDidUpdate(prevProps) {
     const { renderData } = this.props;
-    if (renderData?.isShow && !prevProps?.renderData.isShow) {
+    if (renderData?.isShow && !prevProps?.renderData?.isShow) {
       this.handleDialogOpen();
     }
   }
@@ -57,14 +57,31 @@ export default class CustomApplyEntry extends React.Component {
       Toast.info({ content: '活动开始时间和结束时间必填' });
       return false;
     }
-    if (this.getTimestamp(body.activityEndTime) <= this.getTimestamp(new Date())) {
-      Toast.info({ content: '活动结束时间必须大于当前时间' });
+    if (this.getTimestamp(body.activityStartTime ) < Date.now()) {
+      Toast.info({ content: '活动开始时间不能小于当前时间' });
       return false;
     }
-    if (this.getTimestamp(body.activityEndTime) - this.getTimestamp(body.activityStartTime) < ONE_DAY) {
-      Toast.info({ content: '活动结束时间必须大于活动开始时间1天' });
+    if (this.getTimestamp(body.activityEndTime) <= this.getTimestamp(body.activityStartTime)) {
+      Toast.info({ content: '活动结束时间必须大于活动开始时间' });
       return false;
     }
+    if (this.getTimestamp(body.registerStartTime) < Date.now()) {
+      Toast.info({ content: '报名开始时间不能小于当前时间' });
+      return false;
+    }
+    if (this.getTimestamp(body.registerStartTime) > this.getTimestamp(body.activityEndTime)) {
+      Toast.info({ content: '报名开始时间必须小于活动结束时间' });
+      return false;
+    }
+    if (this.getTimestamp(body.registerEndTime) <= this.getTimestamp(body.registerStartTime)) {
+      Toast.info({ content: '报名结束时间必须大于报名开始时间' });
+      return false;
+    }
+    if (this.getTimestamp(body.registerEndTime) > this.getTimestamp(body.activityEndTime)) {
+      Toast.info({ content: '报名结束时间不能大于活动结束时间' });
+      return false;
+    }
+
     const { renderData, _pluginInfo } = this.props;
     const postData = getPostData(body, _pluginInfo.options.tomId) || {};
     if (renderData?.body?.activityId) postData.body.activityId = renderData?.body?.activityId;
