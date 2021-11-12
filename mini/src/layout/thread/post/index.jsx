@@ -188,6 +188,7 @@ class Index extends Component {
       const status = isDraft ? THREAD_STATUS.draft : THREAD_STATUS.edit;
       threadPost.setThreadStatus(status);
       threadPost.formatThreadDetailToPostData(ret.data, true);
+
       this.setCategory(categoryId);
       // isDraft && this.openSaveDraft(); // 现阶段，自动保存功能关闭
     } else {
@@ -765,7 +766,7 @@ class Index extends Component {
     // const { categories } = this.props.threadPost;
     const categories = this.props.threadPost?.getCurrentCategories();
     const { postData, setPostData, setCursorPosition, navInfo, cursorPosition } = this.props.threadPost;
-    const { rewardQa, redpacket, video, product, position, contentText = '' } = postData;
+    const { rewardQa, redpacket, video, product, position, contentText = '', title } = postData;
     const {
       postType,
       isShowTitle,
@@ -802,7 +803,7 @@ class Index extends Component {
           <View className={styles.content}>
             <View id="thread-post-content">
               <Title
-                value={postData.title}
+                value={title}
                 show={isShowTitle}
                 onChange={this.onTitleChange}
                 onFocus={() => {
@@ -905,7 +906,7 @@ class Index extends Component {
                     <Units
                       type='tag'
                       style={{ marginTop: 0, paddingRight: '8px' }}
-                      tagContent={`付费总额${(postData.price || postData.attachmentPrice).toFixed(2)}元`}
+                      tagContent={`付费总额${(Number(postData.price) || Number(postData.attachmentPrice) || Number(0)).toFixed(2)}元`}
                       onTagClick={() => {
                         if (postData.price) {
                           this.handlePluginClick({ type: THREAD_TYPE.paidPost })
@@ -1012,7 +1013,7 @@ class Index extends Component {
           onClick={(item) => {
             if ((item.type === THREAD_TYPE.paidPost && postData.attachmentPrice) || (item.type === THREAD_TYPE.paidAttachment && postData.price)) {
               Toast.error({
-                content: '帖子付费和附件付费不能同时设置',
+                content: '全贴付费和部分付费不能同时设置',
               });
             } else {
               this.handlePluginClick(item);
