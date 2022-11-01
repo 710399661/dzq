@@ -232,63 +232,81 @@ class Header extends React.Component {
           <div className={styles.headerContent}>
             <div className={styles.left}>
               {this.renderHeaderLogo()}
-              <div className={styles.inputBox}>
-                <Input
-                  // 增加 name ，避免错误的自动补全
-                  name="homeSearch"
-                  placeholder="搜索"
-                  icon="SearchOutlined"
-                  value={this.state.value}
-                  onEnter={this.handleSearch}
-                  onChange={(e) => this.onChangeInput(e.target.value)}
-                  onIconClick={this.handleSearch}
-                />
-              </div>
+              
             </div>
+			<div className={styles.center}>
+			  <div className={styles.inputBox}>
+			    <Input
+			      // 增加 name ，避免错误的自动补全
+			      name="homeSearch"
+			      placeholder="搜索"
+			      icon="SearchOutlined"
+			      value={this.state.value}
+			      onEnter={this.handleSearch}
+			      onChange={(e) => this.onChangeInput(e.target.value)}
+			      onIconClick={this.handleSearch}
+			    />
+			  </div>
+			  {/**/}
+			  <div className={styles.iconList}>
+			    <div className={styles.iconItem} onClick={() => LoginHelper.gotoIndex()}>
+			      <SiteMapLink href="/" text="首页" />
+			      <Icon
+			        onClick={() => {
+			          this.iconClickHandle('home');
+			        }}
+			        name="HomeOutlined"
+			        size={15}
+			      />
+			      <p className={styles.iconText}>首页</p>
+			    </div>
+				
+			    
+			    {!otherPermissions?.canViewThreads ? (
+			      <></>
+			    ) : (
+			      <div className={styles.iconItem} onClick={() => this.handleClickSearchIcon()}>
+			        <SiteMapLink href="/search" text="发现" />
+			        <Icon
+			          onClick={() => {
+			            this.iconClickHandle('home');
+			          }}
+			          name="FindOutlined"
+			          size={17}
+			        />
+			        <p className={styles.iconText}>发现</p>
+			      </div>
+			    )}
+				<div className={styles.iconItem} onClick={() => this.handleRouter('/message')}>
+				  <UnreadRedDot unreadCount={totalUnread}>
+				    <div className={styles.message}>
+				      <SiteMapLink href="/message" text="消息" />
+				      <Icon
+				        onClick={() => {
+				          this.iconClickHandle('home');
+				        }}
+				        name="MailOutlined"
+				        size={17}
+				      />
+				      <p className={styles.iconText}>消息</p>
+				    </div>
+				  </UnreadRedDot>
+				</div>
+				<div className={styles.iconItem} onClick={() => LoginHelper.gotoIndex()}>
+				  <SiteMapLink href="/" text="发布" />
+				  <Icon
+				    onClick={() => {
+				      this.iconClickHandle('home');
+				    }}
+				    name="IncreaseOutlined"
+				    size={15}
+				  />
+				  <p className={styles.iconText}>发布</p>
+				</div>
+			  </div>
+			</div>
             <div className={styles.right}>
-              <div className={styles.iconList}>
-                <div className={styles.iconItem} onClick={() => LoginHelper.gotoIndex()}>
-                  <SiteMapLink href="/" text="首页" />
-                  <Icon
-                    onClick={() => {
-                      this.iconClickHandle('home');
-                    }}
-                    name="HomeOutlined"
-                    size={15}
-                  />
-                  <p className={styles.iconText}>首页</p>
-                </div>
-                <div className={styles.iconItem} onClick={() => this.handleRouter('/message')}>
-                  <UnreadRedDot unreadCount={totalUnread}>
-                    <div className={styles.message}>
-                      <SiteMapLink href="/message" text="消息" />
-                      <Icon
-                        onClick={() => {
-                          this.iconClickHandle('home');
-                        }}
-                        name="MailOutlined"
-                        size={17}
-                      />
-                      <p className={styles.iconText}>消息</p>
-                    </div>
-                  </UnreadRedDot>
-                </div>
-                {!otherPermissions?.canViewThreads ? (
-                  <></>
-                ) : (
-                  <div className={styles.iconItem} onClick={() => this.handleClickSearchIcon()}>
-                    <SiteMapLink href="/search" text="发现" />
-                    <Icon
-                      onClick={() => {
-                        this.iconClickHandle('home');
-                      }}
-                      name="FindOutlined"
-                      size={17}
-                    />
-                    <p className={styles.iconText}>发现</p>
-                  </div>
-                )}
-              </div>
+              
               <div className={styles.border}></div>
               {this.renderUserInfo()}
             </div>

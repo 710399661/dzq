@@ -57,7 +57,7 @@
   }
 
   @include media('xl-pc') {
-    padding-top: rem($padding-5n);
+    padding-top: rem(10);
 
     &.col-1 {
       .center {
@@ -94,7 +94,7 @@
   }
 
   @include media('l-pc') {
-    padding-top: rem($padding-5n);
+    padding-top: rem(10);
 
     &.col-1 {
       .center {

@@ -14,11 +14,11 @@ const TopFilterView = ({ onFilterClick, isShowDefault, onPostThread, ishide, sit
   const component = (
     <div className={styles.topBox}>
       <TopMenu onSubmit={onFilterClick} isShowDefault={isShowDefault} />
-      <div className={styles.PostTheme}>
+      {/*<div className={styles.PostTheme}>
         <Button type="primary" className={styles.publishBtn} onClick={onPostThread}>
           发布
         </Button>
-      </div>
+      </div>*/}
     </div>
   );
 
