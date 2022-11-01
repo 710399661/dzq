@@ -8,6 +8,8 @@ import PayBoxProvider from '../components/payBox/payBoxProvider';
 import isServer from '@common/utils/is-server';
 import csrRouterRedirect from '@common/utils/csr-router-redirect';
 import Router from '@discuzq/sdk/dist/router';
+// 引入antdesgin
+import 'antd/dist/antd.css';
 // import sentry from '@common/utils/sentry';
 import '../styles/index.scss';
 import CustomHead from '@components/custom-head';

@@ -2,7 +2,9 @@ import React, { createRef, Fragment } from 'react';
 import { inject, observer, Observer } from 'mobx-react';
 import { Icon, Tabs, Spin } from '@discuzq/design';
 // import ThreadContent from '@components/thread';
-import HomeHeader from '@components/home-header';
+//引入头部
+import QHomeHeader from '@components/q-home-header';
+//import HomeHeader from '@components/home-header';
 import styles from './index.module.scss';
 import TopNew from './components/top-news';
 import FilterView from './components/filter-view';
@@ -57,9 +59,10 @@ class IndexH5Page extends React.Component {
     loading: (res) => (
       <div>
         {/* 顶部插件hooks */}
-        <div ref={this.headerRef}>
+		<QHomeHeader ref={this.headerRef} />
+        {/*<div ref={this.headerRef}>
           <IndexHeaderHooks  component={<HomeHeader />}></IndexHeaderHooks>
-        </div>
+        </div>*/}
         <DynamicLoading
           data={res}
           style={{ padding: '0 0 20px' }}
@@ -239,7 +242,7 @@ class IndexH5Page extends React.Component {
 
       return (
         <div className="ssr-box" style={{ display: 'none' }}>
-          <IndexHeaderHooks site={this.props.site} component={<HomeHeader />}></IndexHeaderHooks>
+          {/*<IndexHeaderHooks site={this.props.site} component={<HomeHeader />}></IndexHeaderHooks>*/}
           {this.renderTabs()}
           {this.renderHeaderContent()}
           <div>
@@ -304,9 +307,9 @@ class IndexH5Page extends React.Component {
             platform={'h5'}
           >
             {/* 头部插件hooks */}
-            <div ref={this.headerRef}>
+            {/*<div ref={this.headerRef}>
               <IndexHeaderHooks component={<HomeHeader />}></IndexHeaderHooks>
-            </div>
+            </div>*/}
 
             <Observer>{() => this.renderTabs()}</Observer>
             <Observer>{() => this.renderHeaderContent()}</Observer>
