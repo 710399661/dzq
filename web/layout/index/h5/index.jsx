@@ -310,6 +310,7 @@ class IndexH5Page extends React.Component {
             {/*<div ref={this.headerRef}>
               <IndexHeaderHooks component={<HomeHeader />}></IndexHeaderHooks>
             </div>*/}
+			<QHomeHeader ref={this.headerRef} onClickTab={this.onClickTab}/>
 
             <Observer>{() => this.renderTabs()}</Observer>
             <Observer>{() => this.renderHeaderContent()}</Observer>

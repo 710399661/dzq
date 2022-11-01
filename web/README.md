@@ -3,7 +3,7 @@
 Discuz! Q web站点项目工程
 
 ## 构建命令
-npm run install
+npm i
 ```bash
 // 本地开发
 npm run dev
