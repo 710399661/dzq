@@ -43,7 +43,7 @@ class CopyRight extends React.Component {
           </a>
         </div>
         <div className={styles.text}>
-          <a href="https://discuz.chat" title="Discuz! Q">{`Powered By Discuz! Q (${setSite.version})`}</a>
+          <a href="https://discuzq.cc" title="Discuz! Q">{`Powered By Discuz! Q (${setSite.version})`}</a>
         </div>
         {
           setSite.siteRecord && (
