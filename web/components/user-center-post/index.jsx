@@ -112,37 +112,39 @@ class UserCenterPost extends React.Component {
     const { isPC } = site;
 
     return (
-      <div className={classNames(styles.userCenterPost, isPC && styles.pc)}>
-        <div className={styles.userCenterPostTitle}>发帖</div>
-        <div className={styles.userCenterPostContent}>
-          <div className={styles.userCenterPostAvatar}>
-            <Avatar image={user.avatarUrl} name={user.nickname} circle />
-          </div>
-          <div style={{ width: '100%' }}>
-            <div className={styles.userCenterPostInfo}>
-              <div className={styles.userCenterPostInput}>
-                <Input
-                  style={{ width: '100%' }}
-                  className={styles.postInput}
-                  placeholder={'分享新鲜事'}
-                  onChange={this.handleChange}
-                  value={this.props.threadPost?.postData?.contentText}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className={styles.userCenterPostBtn}>
-          <Button
-            type="primary"
-            className={styles.btn}
-            disabled={this.state.isPostDisabled}
-            onClick={this.handleClick}
-          >
-            发布
-          </Button>
-        </div>
-      </div>
+		<>
+		  {/*去除快速发帖<div className={classNames(styles.userCenterPost, isPC && styles.pc)}>
+			<div className={styles.userCenterPostTitle}>发帖</div>
+			<div className={styles.userCenterPostContent}>
+			  <div className={styles.userCenterPostAvatar}>
+				<Avatar image={user.avatarUrl} name={user.nickname} circle />
+			  </div>
+			  <div style={{ width: '100%' }}>
+				<div className={styles.userCenterPostInfo}>
+				  <div className={styles.userCenterPostInput}>
+					<Input
+					  style={{ width: '100%' }}
+					  className={styles.postInput}
+					  placeholder={'分享新鲜事'}
+					  onChange={this.handleChange}
+					  value={this.props.threadPost?.postData?.contentText}
+					/>
+				  </div>
+				</div>
+			  </div>
+			</div>
+			<div className={styles.userCenterPostBtn}>
+			  <Button
+				type="primary"
+				className={styles.btn}
+				disabled={this.state.isPostDisabled}
+				onClick={this.handleClick}
+			  >
+				发布
+			  </Button>
+			</div>
+		  </div>*/}
+	  </>
     );
   }
 }
