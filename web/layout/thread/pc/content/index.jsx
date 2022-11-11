@@ -50,13 +50,15 @@ const RenderThreadContent = (inject('index', 'site', 'user', 'thread', 'plugin')
 
   // 是否加精
   const isEssence = threadStore?.threadData?.displayTag?.isEssence || false;
+  // 是否海报
+  const isPoster = threadStore?.threadData?.displayTag?.isPoster || false;
   // 是否置顶
   const isStick = threadStore?.threadData?.isStick;
-
   // 更多弹窗权限
   const canEdit = threadStore?.threadData?.ability?.canEdit;
   const canDelete = threadStore?.threadData?.ability?.canDelete;
   const canEssence = threadStore?.threadData?.ability?.canEssence;
+  const canPoster = threadStore?.threadData?.ability?.canPoster;
   const canStick = threadStore?.threadData?.ability?.canStick;
 
   // 是否作者自己
@@ -151,6 +153,7 @@ const RenderThreadContent = (inject('index', 'site', 'user', 'thread', 'plugin')
             time={`${threadStore?.threadData?.diffTime}` || ''}
             userId={threadStore?.threadData?.user?.userId}
             isEssence={isEssence}
+			isPoster={isPoster}
             isPay={!isFree}
             isReward={isReward}
             isRed={isRedPack}
@@ -162,11 +165,11 @@ const RenderThreadContent = (inject('index', 'site', 'user', 'thread', 'plugin')
         {props?.user?.isLogin() && (
           <div className={topic.more}>
             {/* 当存在任一标签时，显示分割线 */}
-            {(isEssence || !isFree || isReward || isRedPack) && (
+            {(isEssence || isPoster || !isFree || isReward || isRedPack) && (
               <Divider mode="vertical" className={topic.moreDivider}></Divider>
             )}
 
-            {isApproved && (canEdit || canStick || canEssence || canDelete) && (
+            {isApproved && (canEdit || canStick || canEssence || canPoster || canDelete) && (
               <div className={topic.iconText}>
                 <Dropdown
                   menu={
@@ -174,6 +177,8 @@ const RenderThreadContent = (inject('index', 'site', 'user', 'thread', 'plugin')
                       {canEdit && <Dropdown.Item id="edit">编辑</Dropdown.Item>}
                       {canStick && <Dropdown.Item id="stick">{isStick ? '取消置顶' : '置顶'}</Dropdown.Item>}
                       {canEssence && <Dropdown.Item id="essence"> {isEssence ? '取消精华' : '精华'}</Dropdown.Item>}
+					  {/* 海报设置 */}
+					  {canPoster && <Dropdown.Item id="essence"> {isPoster ? '取消海报' : '海报'}</Dropdown.Item>}
                       {canDelete && <Dropdown.Item id="delete">删除</Dropdown.Item>}
                     </Dropdown.Menu>
                   }

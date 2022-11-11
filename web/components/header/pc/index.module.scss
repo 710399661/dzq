@@ -63,11 +63,21 @@
 		      }
 		    }
 		  }
-		  .iconList {
-		    display: flex;
+		  .you {
+		  	float: flex;
 			margin-top: rem(10);
+			margin-right: rem(30);
+		  }
+		  .you10 {
+			margin-right: rem(10);
+		  }
+		  .iconList {
+		    float: left;
+		    display: flex;
+			margin-top: rem(15);
 		    align-items: center;
 		    justify-content: flex-start;
+			
 		    .iconItem {
 		      display: flex;
 		      align-items: center;
@@ -139,6 +149,7 @@
           width: rem(1);
           background-color: $border-color;
           margin: 0 rem(24);
+		  float: left;
         }
 
         .userInfo {

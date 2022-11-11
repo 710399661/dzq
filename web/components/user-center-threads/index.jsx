@@ -42,7 +42,7 @@ const COMMON_MENUS = (
   <>
     <Dropdown.Item id="edit">
       <Icon name="CompileOutlined" size="14px" />
-      编辑
+      编辑1
     </Dropdown.Item>
     <Dropdown.Item id="delete">
       <Icon name="DeleteOutlined" size="14px" />

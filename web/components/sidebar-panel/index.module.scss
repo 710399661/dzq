@@ -29,7 +29,7 @@
 .containerPlane {
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
-  max-width: rem(750);
+  max-width: rem(1100);
   padding: 0 rem($padding-6n);
   background-color: $white;
 }
@@ -51,7 +51,7 @@
 }
 
 .normal {
-  max-width: rem(750);
+  max-width: rem(1100);
   padding: 0 rem($padding-6n);
   .header {
     height: rem(70);

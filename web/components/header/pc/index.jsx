@@ -156,46 +156,77 @@ class Header extends React.Component {
 
   renderUserInfo() {
     // todo 跳转
-    const { user, site } = this.props;
+    const { user, site, forum, message: { totalUnread } } = this.props;
     if (user && user.userInfo && user.userInfo.id) {
       return (
-        <Dropdown
-          style={{ display: 'inline-block' }}
-          menu={
-            <Dropdown.Menu>
-              <Dropdown.Item id="userCenter">
-                <span className={styles.headerDropMenuIcon}>
-                  <Icon name="PersonalOutlined" size={15} />
-                </span>
-                个人中心
-              </Dropdown.Item>
-              <Dropdown.Item id="logout">
-                <span className={styles.headerDropMenuIcon}>
-                  <Icon name="SignOutOutlined" size={15} />
-                </span>
-                退出登录
-              </Dropdown.Item>
-            </Dropdown.Menu>
-          }
-          placement="right"
-          hideOnClick={true}
-          trigger="hover"
-          onChange={this.dropdownActionImpl}
-        >
-          <div className={styles.userInfo}>
-            {/* onClick={this.handleUserInfoClick} */}
-            <Avatar
-              className={styles.avatar}
-              name={user.userInfo.nickname}
-              circle={true}
-              image={user.userInfo?.avatarUrl}
-              onClick={() => {}}
-            ></Avatar>
-            <p title={user.userInfo.nickname || ''} className={styles.userName}>
-              {user.userInfo.nickname || ''}
-            </p>
-          </div>
-        </Dropdown>
+		  <>
+		    <div
+				className={`${styles.iconItem} ${styles.you}`}
+				onClick={() => this.handleRouter('/thread/post')}
+				>
+				<SiteMapLink href="/thread/post" text="发布" />
+				
+				{/*<p className={`${styles.iconText} ${styles.you}`}>发布</p>*/}
+				<Button type="primary" circle={true}><Icon name="IncreaseOutlined"></Icon></Button>
+		    </div>
+		    
+		    <div className={styles.border}></div>
+			<Dropdown
+			  style={{ display: 'inline-block' }}
+			  menu={
+				<Dropdown.Menu>
+				  <Dropdown.Item id="userCenter">
+					<span className={styles.headerDropMenuIcon}>
+					  <Icon name="PersonalOutlined" size={15} />
+					</span>
+					个人中心
+				  </Dropdown.Item>
+				  <Dropdown.Item id="logout">
+					<span className={styles.headerDropMenuIcon}>
+					  <Icon name="SignOutOutlined" size={15} />
+					</span>
+					退出登录
+				  </Dropdown.Item>
+				</Dropdown.Menu>
+			  }
+			  placement="right"
+			  hideOnClick={true}
+			  trigger="hover"
+			  onChange={this.dropdownActionImpl}
+			>
+			  
+			  <div className={styles.userInfo}>
+				{/* onClick={this.handleUserInfoClick} */}
+				<Avatar
+				  className={styles.avatar}
+				  name={user.userInfo.nickname}
+				  circle={true}
+				  image={user.userInfo?.avatarUrl}
+				  onClick={() => {}}
+				></Avatar>
+				<p title={user.userInfo.nickname || ''} className={styles.userName}>
+				  {user.userInfo.nickname || ''}
+				</p>
+			  </div>
+			  
+			</Dropdown>
+			<div className={styles.border}></div>
+			<div className={styles.iconItem} onClick={() => this.handleRouter('/message')}>
+				<UnreadRedDot unreadCount={totalUnread}>
+				  <div className={styles.message}>
+					<SiteMapLink href="/message" text="消息" />
+					<Icon
+					  onClick={() => {
+						this.iconClickHandle('home');
+					  }}
+					  name="MailOutlined"
+					  size={17}
+					/>
+					{/*<p className={styles.iconText}>消息</p>*/}
+				  </div>
+				</UnreadRedDot>
+			</div>
+		</>
       );
     }
 
@@ -277,38 +308,16 @@ class Header extends React.Component {
 			        <p className={styles.iconText}>发现</p>
 			      </div>
 			    )}
-				<div className={styles.iconItem} onClick={() => this.handleRouter('/message')}>
-				  <UnreadRedDot unreadCount={totalUnread}>
-				    <div className={styles.message}>
-				      <SiteMapLink href="/message" text="消息" />
-				      <Icon
-				        onClick={() => {
-				          this.iconClickHandle('home');
-				        }}
-				        name="MailOutlined"
-				        size={17}
-				      />
-				      <p className={styles.iconText}>消息</p>
-				    </div>
-				  </UnreadRedDot>
-				</div>
-				<div className={styles.iconItem} onClick={() => LoginHelper.gotoIndex()}>
-				  <SiteMapLink href="/" text="发布" />
-				  <Icon
-				    onClick={() => {
-				      this.iconClickHandle('home');
-				    }}
-				    name="IncreaseOutlined"
-				    size={15}
-				  />
-				  <p className={styles.iconText}>发布</p>
-				</div>
+				
+				
 			  </div>
+			  
 			</div>
+			
             <div className={styles.right}>
-              
-              <div className={styles.border}></div>
+			  
               {this.renderUserInfo()}
+			  
             </div>
           </div>
         </div>

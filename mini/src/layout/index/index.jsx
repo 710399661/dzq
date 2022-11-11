@@ -13,7 +13,7 @@ import PacketOpen from '@components/red-packet-animation';
 import IndexTabs from './components/tabs';
 import TopNew from './components/top-news';
 import FilterView from './components/filter-view';
-
+import QHomeHeader from '@components/q-home-header';
 import IndexHeaderHooks from '@common/plugin-hooks/plugin_index@header';
 import IndexToppingHooks from '@common/plugin-hooks/plugin_index@topping';
 import IndexTabsHook from '@common/plugin-hooks/plugin_index@tabs';
@@ -162,7 +162,8 @@ class IndexH5Page extends React.Component {
         onClickTabBar={this.handleClickTabBar}
       >
         {/* 顶部插件hooks */}
-        <IndexHeaderHooks site={this.props.site} component={<HomeHeader />}></IndexHeaderHooks>
+        {/*<IndexHeaderHooks site={this.props.site} component={<HomeHeader />}></IndexHeaderHooks>*/}
+        <QHomeHeader />
 
         <IndexTabsHook
           component={<IndexTabs onClickTab={this.onClickTab} searchClick={this.searchClick} ref={this.tabsRef} />}
