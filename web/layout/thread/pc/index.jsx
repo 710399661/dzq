@@ -212,6 +212,11 @@ class ThreadPCPage extends React.Component {
     if (type === 'essence') {
       this.updateEssence();
     }
+	
+	// 海报
+	if (type === 'poster') {
+	  this.updatePoster();
+	}
 
     // 删除
     if (type === 'delete') {
@@ -334,6 +339,30 @@ class ThreadPCPage extends React.Component {
       return;
     }
 
+    Toast.error({
+      content: msg,
+    });
+  }
+  
+  // 海报接口
+  async updatePoster() {
+    const id = this.props.thread?.threadData?.id;
+    const params = {
+      id,
+      isPoster: !this.props.thread?.threadData?.displayTag?.isPoster,
+    };
+    const { success, msg } = await this.props.thread.updatePoster(params);
+  
+    // 更新列表store数据
+    this.props.thread.updateListStore();
+  
+    if (success) {
+      Toast.success({
+        content: '操作成功',
+      });
+      return;
+    }
+  
     Toast.error({
       content: msg,
     });

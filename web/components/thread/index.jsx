@@ -315,7 +315,7 @@ class Index extends React.Component {
       diffTime,
       commentList,
     } = data || {};
-    const { isEssence, isPrice, isRedPack, isReward } = displayTag || {};
+    const { isEssence, isPoster, isPrice, isRedPack, isReward } = displayTag || {};
 
     const {redPacketData} = handleAttachmentData(data.content);
 
@@ -332,6 +332,7 @@ class Index extends React.Component {
             groupLevel={group?.level}
             time={diffTime}
             isEssence={isEssence}
+			isPoster={isPoster}
             isPay={isPrice}
             isRed={isRedPack}
             isReward={isReward}

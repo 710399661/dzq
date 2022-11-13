@@ -207,6 +207,11 @@ class ThreadAction extends ThreadStore {
   setThreadDetailEssence(data) {
     this.threadData.displayTag.isEssence = data;
   }
+  
+  @action
+  setThreadDetailPoster(data) {
+    this.threadData.displayTag.isPoster = data;
+  }
 
   @action
   setThreadDetailField(key, data) {
@@ -404,6 +409,45 @@ class ThreadAction extends ThreadStore {
       };
     }
 
+    return {
+      msg: res.msg,
+      success: false,
+    };
+  }
+  
+  /**
+   * 帖子海报
+   * @param {object} parmas * 参数
+   * @param {number} parmas.id * 帖子id
+   * @param {boolean} params.isPoster 是否海报
+   * @returns {object} 处理结果
+   */
+  @action
+  async updatePoster(params) {
+    const { id, isPoster } = params;
+    if (!id) {
+      return {
+        msg: '参数不完整',
+        success: false,
+      };
+    }
+  
+    const requestParams = {
+      id,
+      isPoster: !!isPoster,
+    };
+  
+    const res = await operateThread({ data: requestParams });
+  
+    if (res?.data && res.code === 0) {
+      this.setThreadDetailPoster(!!isPoster);
+  
+      return {
+        msg: '操作成功',
+        success: true,
+      };
+    }
+  
     return {
       msg: res.msg,
       success: false,

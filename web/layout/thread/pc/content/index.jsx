@@ -178,7 +178,7 @@ const RenderThreadContent = (inject('index', 'site', 'user', 'thread', 'plugin')
                       {canStick && <Dropdown.Item id="stick">{isStick ? '取消置顶' : '置顶'}</Dropdown.Item>}
                       {canEssence && <Dropdown.Item id="essence"> {isEssence ? '取消精华' : '精华'}</Dropdown.Item>}
 					  {/* 海报设置 */}
-					  {canPoster && <Dropdown.Item id="essence"> {isPoster ? '取消海报' : '海报'}</Dropdown.Item>}
+					  {canPoster && <Dropdown.Item id="poster"> {isPoster ? '取消海报' : '海报'}</Dropdown.Item>}
                       {canDelete && <Dropdown.Item id="delete">删除</Dropdown.Item>}
                     </Dropdown.Menu>
                   }

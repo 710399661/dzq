@@ -175,6 +175,10 @@ export const PERMISSION_PLATE = [
     value: '加精'
   },
   {
+    type: 'thread.poster',
+    value: '海报'
+  },
+  {
     type: 'thread.edit',
     value: '编辑主题'
   },

@@ -20,6 +20,7 @@ UserInfo.propTypes = {
   view: PropTypes.string, // 浏览量
   onClick: PropTypes.func,
   isEssence: PropTypes.bool, // 是否精华
+  isPoster: PropTypes.bool, // 是否海报
   isPay: PropTypes.bool, // 是否付费
   isReward: PropTypes.bool, // 是否悬赏
   isRed: PropTypes.bool, // 是否红包
