@@ -175,19 +175,27 @@ class H5MyPage extends React.Component {
             <UserCenterHeaderImage />
           </div>
           <UserCenterHead platform={platform} />
-          <div className={styles.unit}>
-            <UserCenterAction />
-          </div>
-          <div className={styles.unit}>
-            <UserCenterPost />
-          </div>
+		  
+		  <div className={styles.qzuoyou10}>
+			  <div className={styles.unit2}>
+				<UserCenterAction />
+			  </div>
+		  </div>
+
+		  <div className={styles.unit}>
+			<UserCenterPost />
+		  </div>
+
 
           <div id="my-thread"></div>
-          <div className={styles.unit}>
-            <div className={styles.threadUnit}>
-              <div className={styles.threadTitle}>主题</div>
-              <div className={styles.threadCount}>{totalCount !== undefined ? `${totalCount}个主题` : ''}</div>
-            </div>
+          <div className={styles.unit1}>
+		    <div className={styles.qzuoyou10}>
+			  <div className={styles.threadUnit}>
+			    <div className={styles.threadTitle}>主题</div>
+			    <div className={styles.threadCount}>{totalCount !== undefined ? `${totalCount}个主题` : ''}</div>
+			  </div>
+			</div>
+            
 
             <div className={styles.dividerContainer}>
               <Divider className={styles.divider} />

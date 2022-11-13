@@ -1,7 +1,7 @@
 @import '@common/styles/index.scss';
 
 .mobileLayout {
-  background: $white;
+  /*background: $white;*/
   width: 100%;
 }
 
@@ -13,7 +13,9 @@
     background: $spacer-bg-color;
   }
 }
-
+.unit2 {
+	margin-top: rem(10);
+}
 .dividerContainer {
   padding-left: rem($padding-4n);
   padding-right: rem($padding-4n);
@@ -27,7 +29,14 @@
 .divider {
   margin: rem($margin-2n) 0;
 }
-
+.qzuoyou10 {
+	@media only screen and (max-width: 780px) {
+	  margin-left: rem(10);
+	  margin-right: rem(10);
+	}
+	border-radius: 6px;
+	background-color: #ffffff;
+}
 .threadUnit {
   padding: rem($padding-4n);
   display: flex;
@@ -35,6 +44,11 @@
   flex-wrap: wrap;
   height: rem(52);
   box-sizing: border-box;
+  /*@media only screen and (max-width: 780px) {
+    margin-left: rem(10);
+    margin-right: rem(10);
+
+  }*/
 
   .threadTitle {
     font-weight: 600;

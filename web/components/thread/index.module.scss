@@ -10,6 +10,16 @@
   padding: 0 rem($padding-4n);
   padding-bottom: 0;
   background: $white;
+  @media only screen and (max-width: 780px) {
+    margin-bottom: rem(10);
+    margin-left: rem(10);
+    margin-right: rem(10);
+    border-radius: 6px;
+  }
+  /*margin-bottom: rem(10);
+  margin-left: rem(10);
+  margin-right: rem(10);
+  border-radius: 6px;*/
 }
 // &:hover {
 //   background: rgba(229, 242, 255, 0.3);
@@ -97,6 +107,12 @@
 
 .containerBottom {
   margin-bottom: rem(10);
+  @media only screen and (max-width: 780px) {
+    margin-left: rem(10);
+    margin-right: rem(10);
+    border-radius: 6px;
+  }
+  /**/
 }
 
 .containerPC {

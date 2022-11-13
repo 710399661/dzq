@@ -15,7 +15,9 @@
 .homeContentTop {
   padding: 0 rem($padding-4n);
   background: $white;
-  margin-bottom: rem(10);
+  margin: 0 10px 10px 10px;
+  border-radius: 6px;
+  
 }
 .tabsBox {
   height: rem(52);
