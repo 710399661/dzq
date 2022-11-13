@@ -4,6 +4,8 @@ import { Icon, Tabs, Spin } from '@discuzq/design';
 // import ThreadContent from '@components/thread';
 //引入头部
 import QHomeHeader from '@components/q-home-header';
+//引入海报
+import QPosters from '@components/q-poster-s';
 //import HomeHeader from '@components/home-header';
 import styles from './index.module.scss';
 import TopNew from './components/top-news';
@@ -313,6 +315,7 @@ class IndexH5Page extends React.Component {
 			<QHomeHeader ref={this.headerRef} onClickTab={this.onClickTab}/>
 
             <Observer>{() => this.renderTabs()}</Observer>
+			<QPosters />
             <Observer>{() => this.renderHeaderContent()}</Observer>
           </this.DynamicVListLoading>
         </Fragment>

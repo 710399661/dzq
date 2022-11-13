@@ -2,15 +2,25 @@ import React, { useEffect }  from 'react';
 import styles from './index.module.scss';
 import Router from '@discuzq/sdk/dist/router';
 import { Flex, Spin, Divider, Toast, Icon, Button, ImagePreviewer } from '@discuzq/design';
-import { readThreadList } from '@server';
-//import { Carousel } from 'antd';
-import { Carousel } from '@arco-design/web-react';
+import { readThreadPoster } from '@server';
+import { Carousel } from '@arco-design/mobile-react';
+
+import '@arco-design/mobile-react/dist/style.min.css';
+//import '@arco-design/mobile-react/esm/button/style';
+//import '@arco-design/mobile-react/esm/style';
+//import { Carousel } from '@arco-design/web-react';
+
+//import { Swiper } from 'tdesign-mobile-react';
+//import 'tdesign-mobile-react/es/style/index.css'; // 少量公共样式
+// 引入
+//import '@arco-design/web-react/dist/css/arco.css';
 // 引入antdesgin
 //import 'antd/dist/antd.css';
 //import 'antd/lib/carousel/style/index.css';
 //import { Carousel } from '@arco-design/web-react';
 // 引入
-import '@arco-design/web-react/dist/css/arco.css';
+//import { Carousel } from 'antd';
+//import '@arco-design/web-react/dist/css/arco.css';
 /**
 
  */
@@ -24,7 +34,7 @@ class Index extends React.Component {
 	}
   componentWillMount() {
   	
-  	readThreadList({
+  	readThreadPoster({
   		params: {
   			perPage: 20,
   			page: 1,
@@ -39,7 +49,7 @@ class Index extends React.Component {
   			list:res.data.pageData
   		})
   	});
-  	console.log('readThreadList')
+  	console.log('readThreadPoster')
   	console.log(this.state.list)
   }
   gothead = (tid) => {
@@ -48,10 +58,13 @@ class Index extends React.Component {
   render() {
 	  return (
 		<div className={styles.list}>
-		  <Carousel>
+		  <Carousel 
+		    indicatorType="circle" 
+			lazyloadCount={1}
+		  >
 			{
 				this.state.list && this.state.list.map((item, index) => (
-					(item.displayTag?.isEssence && item.content?.indexes[101]?.body[0].url) &&
+					(item.displayTag?.isPoster && item.content?.indexes[101]?.body[0].url) &&
 						(index < 4) &&
 							<div className={styles.bodyimg}  key={index} onClick={()=>this.gothead(item.threadId)}>
 								<img src={item.content?.indexes[101]?.body[0].url} />
