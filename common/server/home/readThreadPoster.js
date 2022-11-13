@@ -1,10 +1,10 @@
-import { readThreadList } from '@discuzq/sdk/dist/api/home/read-thread-list';
+import { readThreadPoster } from '@discuzq/sdk/dist/api/home/read-thread-poster';
 
-/** 首页列表/热门内容
+/** 海报列表
  * @param {object} params
  * @returns object
  */
-export default async function _readThreadList(opts, ctx = null) {
+export default async function _readThreadPoster(opts, ctx = null) {
   // 2021-07-28 后台接口字段调整，将scope替换sequence
   if (opts?.params) {
     const keys = Object.keys(opts.params)
@@ -14,6 +14,7 @@ export default async function _readThreadList(opts, ctx = null) {
       delete opts.params.sequence;
     }
   }
-  const res = await readThreadList({ ...opts, __context: ctx, isValidate: false });
+  const res = await readThreadPoster({ ...opts, __context: ctx, isValidate: false });
   return res;
 }
+
