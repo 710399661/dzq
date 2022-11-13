@@ -2,7 +2,7 @@ import React, { useEffect }  from 'react';
 import styles from './index.module.scss';
 import Router from '@discuzq/sdk/dist/router';
 import { Flex, Spin, Divider, Toast, Icon, Button, ImagePreviewer } from '@discuzq/design';
-import { readThreadList } from '@server';
+import { readThreadPoster } from '@server';
 import { Carousel } from '@arco-design/web-react';
 // 引入
 import '@arco-design/web-react/dist/css/arco.css';
@@ -19,7 +19,7 @@ class Index extends React.Component {
 	}
   componentWillMount() {
   	
-  	readThreadList({
+  	readThreadPoster({
   		params: {
   			perPage: 20,
   			page: 1,
@@ -34,7 +34,7 @@ class Index extends React.Component {
   			list:res.data.pageData
   		})
   	});
-  	console.log('readThreadList')
+  	console.log('readThreadPoster')
   	console.log(this.state.list)
   }
   gothead = (tid) => {

@@ -3,13 +3,14 @@ import styles from './index.module.scss';
 import Router from '@discuzq/sdk/dist/router';
 import { Flex, Spin, Divider, Toast, Icon, Button, ImagePreviewer } from '@discuzq/design';
 import { readThreadList } from '@server';
-import { Carousel } from 'antd';
+//import { Carousel } from 'antd';
+import { Carousel } from '@arco-design/web-react';
 // 引入antdesgin
 //import 'antd/dist/antd.css';
-import 'antd/lib/carousel/style/index.css';
+//import 'antd/lib/carousel/style/index.css';
 //import { Carousel } from '@arco-design/web-react';
 // 引入
-//import '@arco-design/web-react/dist/css/arco.css';
+import '@arco-design/web-react/dist/css/arco.css';
 /**
 
  */

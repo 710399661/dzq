@@ -26,6 +26,7 @@ export { default as readTopicsList } from './search/readTopicsList';
 export { default as readUsersList } from './search/readUsersList';
 export { default as readCategories } from './home/readCategories';
 export { default as readThreadList } from './home/readThreadList';
+export { default as readThreadPoster } from './home/readThreadPoster';
 export { default as readStickList } from './home/readStickList';
 export { default as updatePosts } from './home/updatePosts';
 export { default as getViewCount } from './home/getViewCount';

@@ -9,6 +9,8 @@ import styles from './index.module.scss';
 
 import IndexToppingHooks from '@common/plugin-hooks/plugin_index@topping';
 import IndexTabsHook from '@common/plugin-hooks/plugin_index@tabs';
+// 引入海报
+import QPosters from '@components/q-poster-s';
 
 const TopFilterView = ({ onFilterClick, isShowDefault, onPostThread, ishide, site }) => {
   const component = (
@@ -154,7 +156,7 @@ export default class DynamicVList extends React.Component {
         errorText={errorText}
         left={renderLeft(countThreads)}
         right={renderRight()}
-        top={this.renderTop()}
+        //top={this.renderTop()}
         visible={visible}
         canPublish={canPublish}
         renderItem={(item, index, recomputeRowHeights, onContentHeightChange, measure) => {
@@ -171,12 +173,14 @@ export default class DynamicVList extends React.Component {
           );
         }}
       >
+	    {/*幻灯海报组件*/}
+	    <QPosters platform="pc"isShowBorder={false} />
         <div className={styles.indexContent}>
           <TopFilterView
             onFilterClick={onFilterClick}
             onPostThread={onPostThread}
             isShowDefault={isShowDefault}
-            ishide={true}
+            //ishide={true}
             site={this.props.siteStore}
           />
 
