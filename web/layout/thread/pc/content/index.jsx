@@ -374,12 +374,14 @@ const RenderThreadContent = (inject('index', 'site', 'user', 'thread', 'plugin')
         )}
 
         {/* 打赏 产品说web端全部放开，直接显示 */}
-        <Button onClick={onRewardClick} className={topic.rewardButton} type="primary" size="large">
-          <div className={topic.buttonIconText}>
-            <Icon className={topic.buttonIcon} name="HeartOutlined" size={19}></Icon>
-            <span className={topic.buttonText}>打赏</span>
-          </div>
-        </Button>
+		<div className={topic.rewardButton}>
+			<Button onClick={onRewardClick} className={topic.rewardButton} type="primary" size="large">
+			  <div className={topic.buttonIconText}>
+				<Icon className={topic.buttonIcon} name="HeartOutlined" size={19}></Icon>
+				<span className={topic.buttonText}>打赏</span>
+			  </div>
+			</Button>
+		</div>
 
         {/* 打赏人员列表 */}
         {
