@@ -36,11 +36,7 @@ class Index extends React.Component {
   	
   	readThreadPoster({
   		params: {
-  			perPage: 20,
-  			page: 1,
-  			filter: { essence: 1, attention: 0 },
-  			// filter: { toUserId: 0, complex: 5,categoryids:[1] },
-  			scope: 0,
+  			page: 1
   		},
   	}).then((res) => {
   		console.log(res)

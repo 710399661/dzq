@@ -21,12 +21,8 @@ class Index extends React.Component {
   	
   	readThreadPoster({
   		params: {
-  			perPage: 20,
-  			page: 1,
-  			filter: { essence: 1, attention: 0 },
-  			// filter: { toUserId: 0, complex: 5,categoryids:[1] },
-  			scope: 0,
-  		},
+			page: 1
+		},
   	}).then((res) => {
   		console.log(res)
   		this.setState({
@@ -51,7 +47,7 @@ class Index extends React.Component {
 		  >
 			{
 				this.state.list && this.state.list.map((item, index) => (
-					(item.displayTag?.isEssence && item.content?.indexes[101]?.body[0].url) &&
+					(item.displayTag?.isPoster && item.content?.indexes[101]?.body[0].url) &&
 						(index < 4) &&
 							<div key={index} onClick={()=>this.gothead(item.threadId)}>
 								<img src={item.content?.indexes[101]?.body[0].url} 
