@@ -134,7 +134,7 @@ class HomeHeader extends React.Component {
 		    <img
 		        className={styles.logo}
 		        mode="aspectFit"
-		        src='/dzq-img/default-favicon.png'
+		        src={site?.webConfig?.setSite?.siteFavicon}
 		    />
 		  </div>
 		  <div className={styles.zhongbu}>
