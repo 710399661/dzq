@@ -99,4 +99,4 @@ $ npm run dev:weapp
     - 1）移动端：h5 和小程序共用
     - 2）PC
 - 工具函数（`common/utils`）
-3. [样式规范](./docs/css.md)
+3. [样式规范](./css.md)
