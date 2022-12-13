@@ -250,6 +250,7 @@ class index extends Component {
       <View id={styles.accountPwdContent}>
         <View className={styles.content}>
           {this.props.user?.hasPassword ? this.renderHasPassword() : this.renderHasNoPassword()}
+          {/*this.renderHasPassword()*/}
         </View>
         <View
           className={classNames(styles.bottom, {

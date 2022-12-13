@@ -7,7 +7,7 @@ import Avatar from '@components/avatar';
 import styles from './index.module.scss';
 
 import { Icon, Button } from '@discuzq/design';
-
+@inject('site')
 @inject('user')
 @observer
 class WalletInfo extends React.Component {
@@ -26,7 +26,7 @@ class WalletInfo extends React.Component {
 
   render() {
     const isShowRecharge = this.props.isShowRecharge;
-
+    const { site } = this.props;
     return (
         <div className={`${this.props.webPageType === 'h5' ? styles.containerH5 : styles.containerPC}`}>
             {
@@ -43,6 +43,7 @@ class WalletInfo extends React.Component {
                     <div className={styles.name}><span title={this.props.user?.nickname}>{this.props.user?.nickname}</span></div>
                 </div> : ''
             }
+			
             <div className={`${this.props.webPageType === 'h5' ? styles.totalAmountH5 : styles.totalAmountPC}`}>
                 <div className={styles.moneyTitle}>当前总金额</div>
                 {
@@ -52,32 +53,42 @@ class WalletInfo extends React.Component {
                   </div> : <div className={styles.moneyNum}></div>
                 }
             </div>
-            <div className={`${this.props.webPageType === 'h5' ? styles.amountStatusH5 : styles.amountStatusPC}`}>
-                <div className={styles.frozenAmount} onClick={this.props.onFrozenAmountClick}>
-                    <div className={styles.statusTitleFreeze}>
-                        <span>冻结金额</span>
-                        <div className={styles.statusNum}>{this.props.walletData?.freezeAmount}</div>
-                    </div>
-                    <div className={styles.frozenIcon}>
-                      {
-                        this.props.webPageType === 'PC' ? <Icon name={'RightOutlined'} size={12} className={styles.icon}></Icon> : ''
-                      }
-                    </div>
-                </div>
-                <div className={styles.withdrawalAmount}>
-                    <div className={styles.statusTitle}>可提现金额</div>
-                    <div className={styles.statusNum}>{this.props.walletData?.availableAmount}</div>
-                </div>
-            </div>
-            {
-                this.props.webPageType === 'PC'
-                  ? <div className={styles.footer}>
-                      <div className={styles.buttonBox}>
-                          <Button type={'text'} className={styles.button} onClick={() => this.operateWallet('withdrawal')}>提现</Button>
-                          {isShowRecharge && <Button type={'text'} className={styles.button} onClick={() => this.operateWallet('recharge')}>充值</Button>}
-                      </div>
-                    </div> : ''
-            }
+			{ site.webConfig.setSite.siteWithdrawal[0].value && (
+			  <div className={`${this.props.webPageType === 'h5' ? styles.amountStatusH5 : styles.amountStatusPC}`}>
+			      <div className={styles.frozenAmount} onClick={this.props.onFrozenAmountClick}>
+			          <div className={styles.statusTitleFreeze}>
+			              <span>冻结金额</span>
+			              <div className={styles.statusNum}>{this.props.walletData?.freezeAmount}</div>
+			          </div>
+			          <div className={styles.frozenIcon}>
+			            {
+			              this.props.webPageType === 'PC' ? <Icon name={'RightOutlined'} size={12} className={styles.icon}></Icon> : ''
+			            }
+			          </div>
+			      </div>
+			      <div className={styles.withdrawalAmount}>
+			          <div className={styles.statusTitle}>可提现金额</div>
+			          <div className={styles.statusNum}>{this.props.walletData?.availableAmount}</div>
+			      </div>
+			  </div>
+			)}
+            
+			  
+			{
+				this.props.webPageType === 'PC'
+				  ? <div className={styles.footer}>
+					  <div className={styles.buttonBox}>
+					        { site.webConfig.setSite.siteWithdrawal[0].value && (
+							    <Button type={'text'} className={styles.button} onClick={() => this.operateWallet('withdrawal')}>提现</Button>
+							)}
+							    {isShowRecharge && <Button type={'text'} className={styles.button} onClick={() => this.operateWallet('recharge')}>充值</Button>}
+			
+					  </div>
+					</div> : ''
+			}
+			
+			
+            
         </div>
     );
   }

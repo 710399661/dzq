@@ -44,11 +44,12 @@ class MyDocument extends Document {
         var dzqjs = document.createElement('script');
         dzqjs.type = 'text/javascript';
         dzqjs.async = true;
-        dzqjs.src = 'https://dl.discuz.chat/dzq.js';
+        dzqjs.src = '../dzq.js';
         document.getElementsByTagName('body')[0].appendChild(dzqjs);
       }, 2000);
     `;
   }
+  // dzqjs.src = 'https://dl.discuz.chat/dzq.js';
 
   render() {
     return (

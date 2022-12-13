@@ -17,6 +17,7 @@ import QHomeHeader from '@components/q-home-header';
 import IndexHeaderHooks from '@common/plugin-hooks/plugin_index@header';
 import IndexToppingHooks from '@common/plugin-hooks/plugin_index@topping';
 import IndexTabsHook from '@common/plugin-hooks/plugin_index@tabs';
+import QPoster from '@components/q-poster';
 
 @inject('site')
 @inject('user')
@@ -140,7 +141,7 @@ class IndexH5Page extends React.Component {
     const { hasRedPacket } = thread;
 
     const { isFinished, isClickTab } = this.state;
-    const { threads = {}, TwoDThreads, currentCategories, filter, threadError } = index;
+    const { threads = {}, TwoDThreads, activeCategoryId, currentCategories, filter, threadError } = index;
     const { currentPage = 1, totalPage, pageData } = threads || {};
 
     hasRedPacket && index.setHiddenTabBar(true);
@@ -172,6 +173,7 @@ class IndexH5Page extends React.Component {
             categories: index.categories,
           }}
         ></IndexTabsHook>
+        {activeCategoryId === 'all' && <QPoster />}
 
         <View style={{ display: isClickTab ? 'none' : 'block' }}>
           {this.renderHeaderContent()}

@@ -246,75 +246,86 @@ const RenderThreadContent = (inject('index', 'site', 'user', 'thread', 'plugin')
         {(parseContent.RED_PACKET || parseContent.REWARD) && (
           <div className={topic.reward} style={{ width: '100%' }} >
             {/* 悬赏 */}
-            {parseContent.REWARD && (
-              <div className={topic.rewardBody} style={{ width: '100%' }}>
-                {/* <PostRewardProgressBar
-                  type={POST_TYPE.BOUNTY}
-                  remaining={Number(parseContent.REWARD.remainMoney || 0)}
-                  received={minus(
-                    Number(parseContent.REWARD.money || 0),
-                    Number(parseContent.REWARD.remainMoney || 0),
-                  )}
-                /> */}
-                <Packet
-                  type={1}
-                  money={parseContent.REWARD.money}
-                  remainMoney={parseContent.REWARD.remainMoney}
-                />
-                <div className={topic.rewardMoney}>
-                  本帖向所有人悬赏
-                  <span className={topic.rewardNumber}>{parseContent.REWARD.money || 0}</span>元
-                </div>
-                <div className={topic.rewardTime}>{parseContent.REWARD.expiredAt}截止悬赏</div>
-              </div>
+			{site.webConfig.setSite.siteAreward[0].value && (
+			    <>
+					{parseContent.REWARD && (
+					  <div className={topic.rewardBody} style={{ width: '100%' }}>
+						{/* <PostRewardProgressBar
+						  type={POST_TYPE.BOUNTY}
+						  remaining={Number(parseContent.REWARD.remainMoney || 0)}
+						  received={minus(
+							Number(parseContent.REWARD.money || 0),
+							Number(parseContent.REWARD.remainMoney || 0),
+						  )}
+						/> */}
+						<Packet
+						  type={1}
+						  money={parseContent.REWARD.money}
+						  remainMoney={parseContent.REWARD.remainMoney}
+						/>
+						<div className={topic.rewardMoney}>
+						  本帖向所有人悬赏
+						  <span className={topic.rewardNumber}>{parseContent.REWARD.money || 0}</span>元
+						</div>
+						<div className={topic.rewardTime}>{parseContent.REWARD.expiredAt}截止悬赏</div>
+					  </div>
 
-            )}
-
+					)}
+				</>
+			)}
             {/* 红包 */}
-            {parseContent.RED_PACKET && (
-              <div style={{ width: '100%' }}>
-                {/* <PostRewardProgressBar
-                  remaining={Number(parseContent.RED_PACKET.remainNumber || 0)}
-                  received={
-                    Number(parseContent.RED_PACKET.number || 0) - Number(parseContent.RED_PACKET.remainNumber || 0)
-                  }
-                  condition={parseContent.RED_PACKET.condition}
-                /> */}
-                <Packet
-                  number={parseContent.RED_PACKET.number}
-                  remainNumber={parseContent.RED_PACKET.remainNumber}
-                  condition={parseContent.RED_PACKET.condition}
-                />
-                {!!parseContent.RED_PACKET.condition && (
-                  <div className={topic.redPacketLikeNum}>评论集{parseContent.RED_PACKET.likenum}赞领红包</div>
-                )}
-              </div>
-            )}
+			
+			{site.webConfig.setSite.siteRedpacket[0].value && (
+			    <>
+					{parseContent.RED_PACKET && (
+					  <div style={{ width: '100%' }}>
+						{/* <PostRewardProgressBar
+						  remaining={Number(parseContent.RED_PACKET.remainNumber || 0)}
+						  received={
+							Number(parseContent.RED_PACKET.number || 0) - Number(parseContent.RED_PACKET.remainNumber || 0)
+						  }
+						  condition={parseContent.RED_PACKET.condition}
+						/> */}
+						<Packet
+						  number={parseContent.RED_PACKET.number}
+						  remainNumber={parseContent.RED_PACKET.remainNumber}
+						  condition={parseContent.RED_PACKET.condition}
+						/>
+						{!!parseContent.RED_PACKET.condition && (
+						  <div className={topic.redPacketLikeNum}>评论集{parseContent.RED_PACKET.likenum}赞领红包</div>
+						)}
+					  </div>
+					)}
+				</>
+			)}
           </div>
         )}
 
         {/* 商品 */}
-        {parseContent.GOODS && (
-          <div className={topic.goods}>
-            <ProductItem
-              image={parseContent?.GOODS?.imagePath}
-              amount={parseContent?.GOODS?.price}
-              title={parseContent?.GOODS?.title}
-              onClick={() => onBuyClick(parseContent.GOODS.detailContent)}
-            />
-            <Button
-              className={topic.buyBtn}
-              type="danger"
-              onClick={() => onBuyClick(parseContent.GOODS.detailContent)}
-            >
-              <div className={topic.buyContent}>
-                <Icon className={topic.buyIcon} name="ShoppingCartOutlined" size={20}></Icon>
-                <span className={topic.buyText}>购买商品</span>
-              </div>
-            </Button>
-          </div>
-        )}
-
+		{site.webConfig.setSite.siteShop[0].value && (
+		    <>
+				{parseContent.GOODS && (
+				  <div className={topic.goods}>
+					<ProductItem
+					  image={parseContent?.GOODS?.imagePath}
+					  amount={parseContent?.GOODS?.price}
+					  title={parseContent?.GOODS?.title}
+					  onClick={() => onBuyClick(parseContent.GOODS.detailContent)}
+					/>
+					<Button
+					  className={topic.buyBtn}
+					  type="danger"
+					  onClick={() => onBuyClick(parseContent.GOODS.detailContent)}
+					>
+					  <div className={topic.buyContent}>
+						<Icon className={topic.buyIcon} name="ShoppingCartOutlined" size={20}></Icon>
+						<span className={topic.buyText}>购买商品</span>
+					  </div>
+					</Button>
+				  </div>
+				)}
+		    </>
+		)}
         {/* 音频 */}
         {parseContent.VOICE && <AudioPlay url={parseContent.VOICE.mediaUrl} />}
 
@@ -343,16 +354,20 @@ const RenderThreadContent = (inject('index', 'site', 'user', 'thread', 'plugin')
           }}/>
 
         {/* 付费附件：不能免费查看付费帖 && 需要付费 && 不是作者 && 没有付费 */}
-        {needAttachmentPay && (
-          <div style={{ textAlign: 'center' }} onClick={onContentClick}>
-            <Button className={topic.payButton} type="primary" size="large">
-              <div className={topic.pay}>
-                <Icon className={topic.payIcon} name="GoldCoinOutlined" size={18}></Icon>
-                支付{attachmentPrice}元查看付费内容
-              </div>
-            </Button>
-          </div>
-        )}
+		{site.webConfig.setSite.sitePay[0].value && (
+		    <>
+				{needAttachmentPay && (
+				  <div style={{ textAlign: 'center' }} onClick={onContentClick}>
+					<Button className={topic.payButton} type="primary" size="large">
+					  <div className={topic.pay}>
+						<Icon className={topic.payIcon} name="GoldCoinOutlined" size={18}></Icon>
+						支付{attachmentPrice}元查看付费内容
+					  </div>
+					</Button>
+				  </div>
+				)}
+		    </>
+		)}
 
         {/* 标签 */}
         {(parentCategoryName || categoryName) && (
@@ -362,26 +377,33 @@ const RenderThreadContent = (inject('index', 'site', 'user', 'thread', 'plugin')
         )}
 
         {/* 帖子付费：不能免费查看付费帖 && 需要付费 && 不是作者 && 没有付费 */}
-        {!canFreeViewPost && isThreadPay && !isSelf && !isPayed && (
-          <div style={{ textAlign: 'center' }} onClick={onContentClick}>
-            <Button className={topic.payButton} type="primary" size="large">
-              <div className={topic.pay}>
-                <Icon className={topic.payIcon} name="GoldCoinOutlined" size={18}></Icon>
-                支付{threadPrice}元查看剩余内容
-              </div>
-            </Button>
-          </div>
-        )}
+		{site.webConfig.setSite.sitePay[0].value && (
+		    <>
+				{!canFreeViewPost && isThreadPay && !isSelf && !isPayed && (
+				  <div style={{ textAlign: 'center' }} onClick={onContentClick}>
+					<Button className={topic.payButton} type="primary" size="large">
+					  <div className={topic.pay}>
+						<Icon className={topic.payIcon} name="GoldCoinOutlined" size={18}></Icon>
+						支付{threadPrice}元查看剩余内容
+					  </div>
+					</Button>
+				  </div>
+				)}
+			</>
+		)}
+		{/* 打赏 产品说web端全部放开，直接显示 */}
+		{site.webConfig.setSite.siteRewards[0].value && (
+		  <div className={topic.rewardButton}>
+		  	<Button onClick={onRewardClick} className={topic.rewardButton} type="primary" size="large">
+		  	  <div className={topic.buttonIconText}>
+		  		<Icon className={topic.buttonIcon} name="HeartOutlined" size={19}></Icon>
+		  		<span className={topic.buttonText}>打赏</span>
+		  	  </div>
+		  	</Button>
+		  </div>
+		)}
 
-        {/* 打赏 产品说web端全部放开，直接显示 */}
-		<div className={topic.rewardButton}>
-			<Button onClick={onRewardClick} className={topic.rewardButton} type="primary" size="large">
-			  <div className={topic.buttonIconText}>
-				<Icon className={topic.buttonIcon} name="HeartOutlined" size={19}></Icon>
-				<span className={topic.buttonText}>打赏</span>
-			  </div>
-			</Button>
-		</div>
+        
 
         {/* 打赏人员列表 */}
         {

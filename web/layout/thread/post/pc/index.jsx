@@ -125,11 +125,13 @@ class ThreadPCPage extends React.Component {
         <Header />
         <div className={styles.wrapper}>
           <div className={styles['wrapper-inner']}>
-            <Title pc
-              title={postData.title}
-              isDisplay={true}
-              onChange={title => this.props.setPostData({ title })}
-            />
+            { webConfig.setSite.siteTitle === 1 && (
+			  <Title pc
+			    title={postData.title}
+			    isDisplay={true}
+			    onChange={title => this.props.setPostData({ title })}
+			  />
+			)}
             <div className={styles.editor} onClick={this.props.handleVditorFocus}>
               <div className={styles['editor-inner']} id="post-inner" onScroll={() => {
                 this.hintHide();

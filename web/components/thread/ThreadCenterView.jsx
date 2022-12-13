@@ -44,8 +44,9 @@ const Index = (props) => {
     onClose,
     platform,
     updateViewCount,
-    onTextItemClick
-  } = props
+    onTextItemClick,
+	site
+  } = props;
 
   const {
     canDownloadAttachment,
@@ -77,6 +78,7 @@ const Index = (props) => {
       iframeData,
       plugin
     } = handleAttachmentData(data);
+	//const { site } = this.props;
 
     return (
       <>
@@ -168,7 +170,7 @@ const Index = (props) => {
       </>
     );
   };
-
+  //const { site } = this.props;
   return (
     <>
       <SiteMapLink href={`/thread/${threadId}`} text={newTitle && newTitle !== '' ? newTitle : props.data?.content?.text}/>
@@ -178,12 +180,16 @@ const Index = (props) => {
       </div>
       {
         needPay && (
-          <div className={styles.pay}>
-            <Button className={styles.button} type="primary" onClick={onPay}>
-              <Icon className={styles.payIcon} name="GoldCoinOutlined" size={16}></Icon>
-              {payType === 1 ? <p className={styles.payText}>{`支付${price}元查看剩余内容`}</p> : <p className={styles.payText}>{`支付${attachmentPrice}元查看付费内容`}</p>}
-            </Button>
-          </div>
+		  <>
+		    {site.webConfig.setSite.sitePay[0].value && (
+			  <div className={styles.pay}>
+				<Button className={styles.button} type="primary" onClick={onPay}>
+				  <Icon className={styles.payIcon} name="GoldCoinOutlined" size={16}></Icon>
+				  {payType === 1 ? <p className={styles.payText}>{`支付${price}元查看剩余内容`}</p> : <p className={styles.payText}>{`支付${attachmentPrice}元查看付费内容`}</p>}
+				</Button>
+			  </div>
+			)}
+		  </>
 
         )
       }

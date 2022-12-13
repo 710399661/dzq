@@ -267,7 +267,8 @@ http.interceptors.response.use((res) => {
     }
     case SITE_NO_INSTALL: {
       if (process.env.DISCUZ_ENV === 'web') {
-        url = '/no-install';
+        //url = '/no-install';
+		url = '/install'; //未安装路径
       } else {
         url = '/subPages/no-install/index'
       }

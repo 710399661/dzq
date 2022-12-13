@@ -1077,19 +1077,21 @@ class ThreadH5Page extends React.Component {
                 <View className={classNames(layout.footerContainer, this.state.showCommentInput && layout.zindex)}>
                   <View className={classNames(layout.footer, this.state.showCommentInput && layout.zindex)}>
                     {/* 评论区触发 */}
-                    <View
-                      className={classNames(footer.inputClick, hasHongbao && footer.hasHongbao)}
-                      onClick={() => this.onInputClick()}
-                    >
-                      {hasHongbao && <Image className={footer.hongbaoMini} src={hongbaoMini}></Image>}
-                      <Input
-                        className={footer.input}
-                        placeholder="写评论"
-                        disabled
-                        prefixIcon="EditOutlined"
-                        placeholderClass={footer.inputPlaceholder}
-                      ></Input>
-                    </View>
+                    {webConfig.setSite.siteComment[2].value && (
+                      <View
+                        className={classNames(footer.inputClick, hasHongbao && footer.hasHongbao)}
+                        onClick={() => this.onInputClick()}
+                      >
+                        {hasHongbao && <Image className={footer.hongbaoMini} src={hongbaoMini}></Image>}
+                        <Input
+                          className={footer.input}
+                          placeholder="写评论"
+                          disabled
+                          prefixIcon="EditOutlined"
+                          placeholderClass={footer.inputPlaceholder}
+                        ></Input>
+                      </View>
+                    )}
 
                     {/* 操作区 */}
                     <View className={footer.operate}>

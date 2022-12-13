@@ -21,7 +21,7 @@ import MemberBadge from '@components/member-badge';
 
 const coin = `${IMG_SRC_HOST}/assets/coin.e66d1d9205f2d6a18b38fe29b733eb109e168504.png`;
 const redPacketMini = `${IMG_SRC_HOST}/assets/redpacket-mini.10b46eefd630a5d5d322d6bbc07690ac4536ee2d.png`;
-
+@inject('site')
 @inject('user')
 @observer
 class CommentList extends React.Component {
@@ -128,41 +128,53 @@ class CommentList extends React.Component {
           <View className={styles.showGet}>
             <View></View>
             <View className={styles.headerRigth}>
-              {
-                isCommenter && remainHongbaoLike * 1 > 0 && curLikeNum < needLikeNum && !this.props.data?.redPacketAmount && (
-                  <View className={styles.hongbaoLikeNum}>
-                    <Icon className={styles.iconzan} size={12} name="PraiseOutlined"></Icon>
-                    再集 <View className={styles.redfont}>&nbsp;{needLikeNum - curLikeNum}&nbsp;</View> 赞可领红包
+            {site.webConfig.setSite.siteRedpacket[2].value && (
+              <>
+                  {
+                    isCommenter && remainHongbaoLike * 1 > 0 && curLikeNum < needLikeNum && !this.props.data?.redPacketAmount && (
+                      <View className={styles.hongbaoLikeNum}>
+                        <Icon className={styles.iconzan} size={12} name="PraiseOutlined"></Icon>
+                        再集 <View className={styles.redfont}>&nbsp;{needLikeNum - curLikeNum}&nbsp;</View> 赞可领红包
+                      </View>
+                    )
+                  }
+	            </>
+			      )}
+            {site.webConfig.setSite.siteAreward[2].value && (
+              <>
+                {this.props.data?.rewards ? (
+                  <View className={styles.imageNumber}>
+                    <Image className={styles.rewardImage} src={coin} alt="悬赏图标" />
+                    <View className={styles.showMoneyNum}>
+                      获得<Text className={styles.moneyNumber}>&nbsp;{this.props.data.rewards}&nbsp;</Text>元悬赏金
+                    </View>
                   </View>
-                )
-              }
-              {this.props.data?.rewards ? (
-                <View className={styles.imageNumber}>
-                  <Image className={styles.rewardImage} src={coin} alt="悬赏图标" />
-                  <View className={styles.showMoneyNum}>
-                    获得<Text className={styles.moneyNumber}>&nbsp;{this.props.data.rewards}&nbsp;</Text>元悬赏金
+                ) : (
+                  ''
+                )}
+              </>
+            )}
+            {site.webConfig.setSite.siteRedpacket[2].value && (
+              <>
+                {this.props.data?.redPacketAmount ? (
+                  <View className={`${styles.redpacket} ${styles.imageNumber}`}>
+                    <Image className={styles.image} src={redPacketMini} alt="红包图标" />
+                    <View className={styles.showMoneyNum}>
+                      获得<Text className={styles.moneyNumber}>&nbsp;{this.props.data.redPacketAmount}&nbsp;</Text>元红包
+                    </View>
                   </View>
-                </View>
-              ) : (
-                ''
-              )}
-              {this.props.data?.redPacketAmount ? (
-                <View className={`${styles.redpacket} ${styles.imageNumber}`}>
-                  <Image className={styles.image} src={redPacketMini} alt="红包图标" />
-                  <View className={styles.showMoneyNum}>
-                    获得<Text className={styles.moneyNumber}>&nbsp;{this.props.data.redPacketAmount}&nbsp;</Text>元红包
+                ) : (
+                  ''
+                )}
+                {!this.state.isShowOne ? (
+                  <View className={styles.more} onClick={this.props.onMoreClick}>
+                    <Icon size={20} color="#8590A6" name="MoreVOutlined" className={styles.moreIcon}></Icon>
                   </View>
-                </View>
-              ) : (
-                ''
-              )}
-              {!this.state.isShowOne ? (
-                <View className={styles.more} onClick={this.props.onMoreClick}>
-                  <Icon size={20} color="#8590A6" name="MoreVOutlined" className={styles.moreIcon}></Icon>
-                </View>
-              ) : (
-                ''
-              )}
+                ) : (
+                  ''
+                )}
+              </>
+            )}
             </View>
           </View>
         </View>
@@ -207,14 +219,18 @@ class CommentList extends React.Component {
                 {!isApproved ? <View className={styles.isApproved}>审核中</View> : <View></View>}
               </View>
               {/* 评论内容 */}
-              <View className={classNames(styles.commentListText)}>
-                <PostContent
-                  onRedirectToDetail={() => this.toCommentDetail()}
-                  useShowMore={!!this.state.isShowOne}
-                  content={this.props?.data?.content}
-                  customHoverBg
-                ></PostContent>
-              </View>
+              {site.webConfig.setSite.siteComment[2].value && (
+                <>
+                  <View className={classNames(styles.commentListText)}>
+                    <PostContent
+                      onRedirectToDetail={() => this.toCommentDetail()}
+                      useShowMore={!!this.state.isShowOne}
+                      content={this.props?.data?.content}
+                      customHoverBg
+                    ></PostContent>
+                  </View>
+                </>
+              )}
               {/* <RichText
                 className={classNames(styles.commentListText, this.state.isShowOne && styles.isShowOne)}
                 content={this.filterContent()}

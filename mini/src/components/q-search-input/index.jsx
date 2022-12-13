@@ -4,7 +4,7 @@ import { View, Input } from '@tarojs/components';
 import { debounce, throttle } from '@common/utils/throttle-debounce.js';
 
 import styles from './index.module.scss';
-import { useEffect } from 'react';
+//import { useEffect } from 'react';
 
 /**
  * 搜索输入框
@@ -72,6 +72,16 @@ const SearchInput = ({
         <Input
           value={value}
           placeholder='请输入关键词...'
+
+          className={styles.input}
+          confirmType='search'
+          onConfirm={e => onEnter(e)}
+          placeholderClass={styles.placeholder}
+          ref={inputRef}
+        />
+        {/*<Input
+          value={value}
+          placeholder='请输入关键词...'
           onEnter={debounce(e => onEnter(e))}
           onInput={debounce(e => inputChange(e))}
           className={styles.input}
@@ -79,7 +89,7 @@ const SearchInput = ({
           onConfirm={e => onEnter(e)}
           placeholderClass={styles.placeholder}
           ref={inputRef}
-        />
+        />*/}
         {/*
           isShow && (
               <Icon className={styles.deleteIcon} name="WrongOutlined" size={16} onClick={clearInput}/>

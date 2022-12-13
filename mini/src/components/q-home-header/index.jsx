@@ -228,8 +228,16 @@ class HomeHeader extends React.Component {
               />
             </View>
           )*/}
+          
           <View className={styles.gao}>
-            <KujueSearchInput
+            <View className={styles.logoimg}>
+              <Image
+                  className={styles.logo}
+                  mode="aspectFit"
+                  src={site?.webConfig?.setSite?.siteFavicon}
+                />
+            </View>
+            <QSearchInput
               onSearch={this.onSearch}
               onCancel={this.onCancel}
               defaultValue={keyword}

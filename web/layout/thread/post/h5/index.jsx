@@ -262,12 +262,14 @@ class ThreadCreate extends React.Component {
         <Header allowJump={false} customJum={this.handlePageJump} />
         <div className={styles['post-inner']} id="post-inner" onClick={this.props.handleVditorFocus}>
           {/* 标题 */}
-          <Title
-            onClick={e => e.stopPropagation() }
-            isDisplay={this.props.isTitleShow}
-            title={postData.title}
-            onChange={title => this.props.setPostData({ title })}
-          />
+          {  webConfig.setSite.siteTitle === 1 && (
+		    <Title
+		      onClick={e => e.stopPropagation() }
+		      isDisplay={this.props.isTitleShow}
+		      title={postData.title}
+		      onChange={title => this.props.setPostData({ title })}
+		    />
+		  )}
           {/* 编辑器 */}
           <DVditor
             value={postData.contentText}

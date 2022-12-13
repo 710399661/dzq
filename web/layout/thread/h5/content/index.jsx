@@ -192,73 +192,84 @@ const RenderThreadContent = (inject('index', 'site', 'user', 'thread', 'plugin')
         {(parseContent.RED_PACKET || parseContent.REWARD) && (
           <div className={styles.reward}>
             {/* 悬赏 */}
-            {parseContent.REWARD && (
-              <div className={styles.rewardBody} style={{ width: '100%' }}>
-                {/* <PostRewardProgressBar
-                  type={POST_TYPE.BOUNTY}
-                  remaining={Number(parseContent.REWARD.remainMoney || 0)}
-                  received={minus(
-                    Number(parseContent.REWARD.money || 0),
-                    Number(parseContent.REWARD.remainMoney || 0),
-                  )}
-                /> */}
-                <Packet
-                  type={1}
-                  money={parseContent.REWARD.money}
-                  remainMoney={parseContent.REWARD.remainMoney}
-                />
-                <div className={styles.rewardText}>
-                  <div className={styles.rewardMoney}>
-                    本帖向所有人悬赏
-                    <span className={styles.rewardNumber}>{parseContent.REWARD.money || 0}</span>元
-                  </div>
-                  <div className={styles.rewardTime}>{parseContent.REWARD.expiredAt}截止悬赏</div>
-                </div>
-              </div>
-            )}
+			{site.webConfig.setSite.siteAreward[1].value && (
+			    <>
+					{parseContent.REWARD && (
+					  <div className={styles.rewardBody} style={{ width: '100%' }}>
+						{/* <PostRewardProgressBar
+						  type={POST_TYPE.BOUNTY}
+						  remaining={Number(parseContent.REWARD.remainMoney || 0)}
+						  received={minus(
+							Number(parseContent.REWARD.money || 0),
+							Number(parseContent.REWARD.remainMoney || 0),
+						  )}
+						/> */}
+						<Packet
+						  type={1}
+						  money={parseContent.REWARD.money}
+						  remainMoney={parseContent.REWARD.remainMoney}
+						/>
+						<div className={styles.rewardText}>
+						  <div className={styles.rewardMoney}>
+							本帖向所有人悬赏
+							<span className={styles.rewardNumber}>{parseContent.REWARD.money || 0}</span>元
+						  </div>
+						  <div className={styles.rewardTime}>{parseContent.REWARD.expiredAt}截止悬赏</div>
+						</div>
+					  </div>
+					)}
+				</>
+			)}
             {/* 红包 */}
-            {parseContent.RED_PACKET && (
-              <div style={{ width: '100%' }}>
-                {/* <PostRewardProgressBar
-                    remaining={Number(parseContent.RED_PACKET.remainNumber || 0)}
-                    received={
-                      Number(parseContent.RED_PACKET.number || 0) - Number(parseContent.RED_PACKET.remainNumber || 0)
-                    }
-                    condition={parseContent.RED_PACKET.condition}
-                  /> */}
-                <Packet
-                  number={parseContent.RED_PACKET.number}
-                  remainNumber={parseContent.RED_PACKET.remainNumber}
-                  condition={parseContent.RED_PACKET.condition}
-                />
-                {!!parseContent.RED_PACKET.condition && (
-                  <div className={styles.redPacketLikeNum}>评论集{parseContent.RED_PACKET.likenum}赞领红包</div>
-                )}
-              </div>
-            )}
+			{site.webConfig.setSite.siteRedpacket[1].value && (
+			    <>
+					{parseContent.RED_PACKET && (
+					  <div style={{ width: '100%' }}>
+						{/* <PostRewardProgressBar
+							remaining={Number(parseContent.RED_PACKET.remainNumber || 0)}
+							received={
+							  Number(parseContent.RED_PACKET.number || 0) - Number(parseContent.RED_PACKET.remainNumber || 0)
+							}
+							condition={parseContent.RED_PACKET.condition}
+						  /> */}
+						<Packet
+						  number={parseContent.RED_PACKET.number}
+						  remainNumber={parseContent.RED_PACKET.remainNumber}
+						  condition={parseContent.RED_PACKET.condition}
+						/>
+						{!!parseContent.RED_PACKET.condition && (
+						  <div className={styles.redPacketLikeNum}>评论集{parseContent.RED_PACKET.likenum}赞领红包</div>
+						)}
+					  </div>
+					)}
+				</>
+			)}
           </div>
         )}
 
         {/* 商品 */}
-        {parseContent.GOODS && (
-          <div>
-            <ProductItem
-              image={parseContent.GOODS.imagePath}
-              amount={parseContent.GOODS.price}
-              title={parseContent.GOODS.title}
-              className={styles.product}
-            />
-            <Button
-              className={styles.buyBtn}
-              type="danger"
-              onClick={() => onBuyClick(parseContent.GOODS.detailContent)}
-            >
-              <Icon className={styles.payIcon} name="ShoppingCartOutlined" size={20}></Icon>
-              <span className={styles.buyText}>购买商品</span>
-            </Button>
-          </div>
-        )}
-
+		{site.webConfig.setSite.siteShop[1].value && (
+		    <>
+				{parseContent.GOODS && (
+				  <div>
+					<ProductItem
+					  image={parseContent.GOODS.imagePath}
+					  amount={parseContent.GOODS.price}
+					  title={parseContent.GOODS.title}
+					  className={styles.product}
+					/>
+					<Button
+					  className={styles.buyBtn}
+					  type="danger"
+					  onClick={() => onBuyClick(parseContent.GOODS.detailContent)}
+					>
+					  <Icon className={styles.payIcon} name="ShoppingCartOutlined" size={20}></Icon>
+					  <span className={styles.buyText}>购买商品</span>
+					</Button>
+				  </div>
+				)}
+		    </>
+		)}
         {/* 音频 */}
         {parseContent.VOICE && <AudioPlay url={parseContent.VOICE.mediaUrl} />}
 
@@ -287,15 +298,18 @@ const RenderThreadContent = (inject('index', 'site', 'user', 'thread', 'plugin')
         }}/>
 
         {/* 付费附件 */}
-        {needAttachmentPay && (
-          <div style={{ textAlign: 'center' }} onClick={onContentClick}>
-            <Button className={styles.payButton} type="primary">
-              <Icon className={styles.payIcon} name="GoldCoinOutlined" size={16}></Icon>
-              <p>支付{attachmentPrice}元查看付费内容</p>
-            </Button>
-          </div>
-        )}
-
+		{site.webConfig.setSite.sitePay[1].value && (
+		    <>
+				{needAttachmentPay && (
+				  <div style={{ textAlign: 'center' }} onClick={onContentClick}>
+					<Button className={styles.payButton} type="primary">
+					  <Icon className={styles.payIcon} name="GoldCoinOutlined" size={16}></Icon>
+					  <p>支付{attachmentPrice}元查看付费内容</p>
+					</Button>
+				  </div>
+				)}
+		    </>
+		)}
 
 
           {/* 标签 */}
@@ -306,42 +320,48 @@ const RenderThreadContent = (inject('index', 'site', 'user', 'thread', 'plugin')
           )}
 
         {/* 帖子付费 */}
-        {!canFreeViewPost && isThreadPay && !isSelf && !isPayed && (
-          <div style={{ textAlign: 'center' }} onClick={onContentClick}>
-            <Button className={styles.payButton} type="primary">
-              <Icon className={styles.payIcon} name="GoldCoinOutlined" size={16}></Icon>
-              支付{threadPrice}元查看剩余内容
-            </Button>
-          </div>
-        )}
-
+		{site.webConfig.setSite.sitePay[1].value && (
+		    <>
+				{!canFreeViewPost && isThreadPay && !isSelf && !isPayed && (
+				  <div style={{ textAlign: 'center' }} onClick={onContentClick}>
+					<Button className={styles.payButton} type="primary">
+					  <Icon className={styles.payIcon} name="GoldCoinOutlined" size={16}></Icon>
+					  支付{threadPrice}元查看剩余内容
+					</Button>
+				  </div>
+				)}
+		    </>
+		)}
         {/* 打赏 产品说web端全部放开，直接显示  */}
-        <div className={styles.rewardContianer}>
-          <Button onClick={onRewardClick} className={styles.rewardButton} type="primary">
-            <Icon className={styles.payIcon} name="HeartOutlined" size={20}></Icon>
-            <span className={styles.rewardext}>打赏</span>
-          </Button>
-        </div>
-
+		{site.webConfig.setSite.siteRewards[1].value && (
+			<div className={styles.rewardContianer}>
+			  <Button onClick={onRewardClick} className={styles.rewardButton} type="primary">
+				<Icon className={styles.payIcon} name="HeartOutlined" size={20}></Icon>
+				<span className={styles.rewardext}>打赏</span>
+			  </Button>
+			</div>
+		)}
         {/* 打赏人员列表 */}
-        {
-          tipList && tipList.length > 0 && (
-            <div className={styles.moneyList}>
-              <div className={styles.top}>{tipList.length}人打赏</div>
-              <div className={styles.itemList}>
-                {tipList.map(i=>(
-                  <div key={i.userId} onClick={()=>Router.push({ url: `/user/${i.userId}` })} className={styles.itemAvatar}>
-                      <Avatar
-                        image={i.avatar}
-                        name={i.nickname}
-                        size='small'
-                      />
-                  </div>
-                ))}
-              </div>
-          </div>
-          )
-        }
+		
+		{
+		  tipList && tipList.length > 0 && (
+			<div className={styles.moneyList}>
+			  <div className={styles.top}>{tipList.length}人打赏</div>
+			  <div className={styles.itemList}>
+				{tipList.map(i=>(
+				  <div key={i.userId} onClick={()=>Router.push({ url: `/user/${i.userId}` })} className={styles.itemAvatar}>
+					  <Avatar
+						image={i.avatar}
+						name={i.nickname}
+						size='small'
+					  />
+				  </div>
+				))}
+			  </div>
+		  </div>
+		  )
+		}
+		
       </div>
 
       {isApproved && (

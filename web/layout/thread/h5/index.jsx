@@ -826,6 +826,7 @@ class ThreadH5Page extends React.Component {
 
     // 定位评论相关
     const { isShowCommentList, isNoMore: isCommentPositionNoMore } = this.props.commentPosition;
+	const { webConfig } = this.props.site;
 
     return (
       <div className={layout.container}>
@@ -866,51 +867,55 @@ class ThreadH5Page extends React.Component {
           )}
 
           {/* 评论列表 */}
-          {isReady && isApproved && (
-            <div className={`${layout.bottom}`} ref={this.commentDataRef}>
-              {isCommentReady ? (
-                <Fragment>
-                  {/* 第一段列表 */}
-                  {isCommentReady && isShowCommentList && (
-                    <Fragment>
-                      <RenderCommentList
-                        isPositionComment={true}
-                        sort={flag => this.onSortChange(flag)}
-                        replyAvatarClick={(comment, reply, floor) => this.replyAvatarClick(comment, reply, floor)}
-                      ></RenderCommentList>
-                      {!isCommentPositionNoMore && (
-                      // <BottomView
-                      //   onClick={() => this.onLoadMoreClick()}
-                      //   noMoreType="line"
-                      //   loadingText="点击加载更多"
-                      //   isError={isCommentListError}
-                      //   noMore={isCommentPositionNoMore}
-                      // ></BottomView>
+		  {webConfig.setSite.siteComment[1].value && (
+			<>
+				  {isReady && isApproved && (
+					<div className={`${layout.bottom}`} ref={this.commentDataRef}>
+					  {isCommentReady ? (
+						<Fragment>
+						  {/* 第一段列表 */}
+						  {isCommentReady && isShowCommentList && (
+							<Fragment>
+							  <RenderCommentList
+								isPositionComment={true}
+								sort={flag => this.onSortChange(flag)}
+								replyAvatarClick={(comment, reply, floor) => this.replyAvatarClick(comment, reply, floor)}
+							  ></RenderCommentList>
+							  {!isCommentPositionNoMore && (
+							  // <BottomView
+							  //   onClick={() => this.onLoadMoreClick()}
+							  //   noMoreType="line"
+							  //   loadingText="点击加载更多"
+							  //   isError={isCommentListError}
+							  //   noMore={isCommentPositionNoMore}
+							  // ></BottomView>
 
-                        <div className={layout.showMore} onClick={() => this.onLoadMoreClick()}>
-                          <div className={layout.hidePercent}>展开更多评论</div>
-                          <Icon className={layout.icon} name="RightOutlined" size={12} />
-                        </div>
-                      )}
-                    </Fragment>
-                  )}
+								<div className={layout.showMore} onClick={() => this.onLoadMoreClick()}>
+								  <div className={layout.hidePercent}>展开更多评论</div>
+								  <Icon className={layout.icon} name="RightOutlined" size={12} />
+								</div>
+							  )}
+							</Fragment>
+						  )}
 
-                  {/* 第二段列表 */}
-                  <RenderCommentList
-                    canPublish={this.props.canPublish}
-                    positionRef={this.positionRef}
-                    showHeader={!isShowCommentList}
-                    sort={flag => this.onSortChange(flag)}
-                    onEditClick={comment => this.onEditClick(comment)}
-                    replyAvatarClick={(comment, reply, floor) => this.replyAvatarClick(comment, reply, floor)}
-                  ></RenderCommentList>
-                  <BottomView noMoreType="line" isError={isCommentListError} noMore={isNoMore}></BottomView>
-                </Fragment>
-              ) : (
-                <LoadingTips isError={isCommentListError} type="init"></LoadingTips>
-              )}
-            </div>
-          )}
+						  {/* 第二段列表 */}
+						  <RenderCommentList
+							canPublish={this.props.canPublish}
+							positionRef={this.positionRef}
+							showHeader={!isShowCommentList}
+							sort={flag => this.onSortChange(flag)}
+							onEditClick={comment => this.onEditClick(comment)}
+							replyAvatarClick={(comment, reply, floor) => this.replyAvatarClick(comment, reply, floor)}
+						  ></RenderCommentList>
+						  <BottomView noMoreType="line" isError={isCommentListError} noMore={isNoMore}></BottomView>
+						</Fragment>
+					  ) : (
+						<LoadingTips isError={isCommentListError} type="init"></LoadingTips>
+					  )}
+					</div>
+				  )}
+			</>
+		  )}
           <Copyright marginTop={0} />
         </div>
 
@@ -919,13 +924,15 @@ class ThreadH5Page extends React.Component {
           <div className={layout.footerContainer}>
             <div className={layout.footer}>
               {/* 评论区触发 */}
-              <div
-                className={classNames(footer.inputClick, hasHongbao && footer.hasHongbao)}
-                onClick={() => this.onInputClick()}
-              >
-                {hasHongbao && <img className={footer.hongbaoMini} src={hongbaoMini}></img>}
-                <Input className={footer.input} placeholder="写评论" disabled={true} prefixIcon="EditOutlined"></Input>
-              </div>
+			  {webConfig.setSite.siteComment[1].value && (
+				  <div
+					className={classNames(footer.inputClick, hasHongbao && footer.hasHongbao)}
+					onClick={() => this.onInputClick()}
+				  >
+					{hasHongbao && <img className={footer.hongbaoMini} src={hongbaoMini}></img>}
+					<Input className={footer.input} placeholder="写评论" disabled={true} prefixIcon="EditOutlined"></Input>
+				  </div>
+			  )}
 
               {/* 操作区 */}
               <div className={footer.operate}>

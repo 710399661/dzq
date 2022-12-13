@@ -313,8 +313,9 @@ function DVditor(props) {
     };
 
     // https://ld246.com/article/1549638745630#options
+	// https://dl.discuz.chat/discuzq-fe/static/lute/lute.min.js dl.依赖
     const editor = new Vditor(vditorId, {
-      _lutePath: 'https://dl.discuz.chat/discuzq-fe/static/lute/lute.min.js',
+      _lutePath: '/js/lute.min.js',
       ...baseOptions,
       minHeight: pc && !isHaveContent() ? 450 : 44,
       // 编辑器初始化值

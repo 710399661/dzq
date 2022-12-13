@@ -820,6 +820,8 @@ class Index extends Component {
     let defaultToolbarStyle = {}
     if (showEmoji || bottomHeight) defaultToolbarStyle = { paddingBottom: '0px', height: '45px' };
     const { site } = this.props;
+    const { webConfig } = this.props.site || {};
+    const { siteTitle } = webConfig.setSite.siteTitle;
     const headTitle = get(site, 'webConfig.setSite.siteName', '');
     return (
       <>
@@ -835,6 +837,7 @@ class Index extends Component {
           {/* 内容区域，inclue标题、帖子文字、图片、附件、语音等 */}
           <View className={styles.content}>
             <View id="thread-post-content">
+            { siteTitle === 1 && (
               <Title
                 value={title}
                 show={isShowTitle}
@@ -843,6 +846,10 @@ class Index extends Component {
                   this.setState({ showEmoji: false });
                 }}
               />
+            )}
+
+              
+
               <Content
                 ref={this.contentRef}
                 value={postData.contentText}
@@ -1072,6 +1079,3 @@ class Index extends Component {
 }
 
 export default Index;
-
-
-

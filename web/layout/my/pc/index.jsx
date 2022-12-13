@@ -139,14 +139,20 @@ class PCMyPage extends React.Component {
   renderRight = () => {
     // 条件都满足时才显示微信
     const IS_WECHAT_ACCESSABLE = this.props.site.wechatEnv !== 'none' && !!this.props.user.wxNickname;
+	const { site } = this.props;
     return (
       <>
-        {this.whetherIsShowRenewalCard() && (
-          <MemberShipCard
-            shipCardClassName={styles.MemberShipCardWrapperPc}
-            onRenewalFeeClick={this.onRenewalFeeClick}
-          />
-        )}
+		  {site.webConfig.setSite.siteUsergroup[0].value && (
+			  <>
+				{this.whetherIsShowRenewalCard() && (
+				  <MemberShipCard
+					shipCardClassName={styles.MemberShipCardWrapperPc}
+					onRenewalFeeClick={this.onRenewalFeeClick}
+				  />
+				)}
+			  </>
+		  )}
+        
         <SidebarPanel
           platform="h5"
           type="normal"
