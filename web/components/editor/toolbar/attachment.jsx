@@ -12,6 +12,10 @@ import { createAttachment } from '@common/server';
 import { THREAD_TYPE } from '@common/constants/thread-post';
 import { tencentVodUpload } from '@common/utils/tencent-vod';
 import DZQPluginCenterInjectionPolyfill from '../../../utils/DZQPluginCenterInjectionPolyfill';
+import {
+  MenuFoldOutlined
+} from '@ant-design/icons';
+
 
 // 插件引入
 /**DZQ->plugin->register<plugin_post@post_extension_entry_hook>**/
@@ -250,7 +254,8 @@ function AttachmentToolbar(props) {
           </div>
           <div className={styles['dvditor-attachment-toolbar__right']} onClick={handleToggle}>
             {currentIcon && props.permission[action] && <Icon name={currentIcon} size="20" />}
-            <Icon name="MoreBOutlined" size="20" />
+            {/*<Icon name="MoreBOutlined" size="20" />*/}
+			<MenuFoldOutlined style={{ fontSize: '22px'}}/>
           </div>
         </>
       )}
@@ -271,7 +276,8 @@ function AttachmentToolbar(props) {
           className={classNames(styles['dvditor-attachment-toolbar__right'], styles.show)}
           onClick={handleToggle}
         >
-          <Icon name="MoreBOutlined" size="20" />
+          {/*<Icon name="MoreBOutlined" size="20" />*/}
+		  <MenuFoldOutlined style={{ fontSize: '22px'}}/>
         </div>
       </div>
     </div>

@@ -40,6 +40,7 @@ const Index = (props) => {
     setUseCloseMore = noop,
     updateViewCount = noop,
     onTextItemClick,
+    site,
     unifyOnClick = null,
   } = props;
 
@@ -192,18 +193,22 @@ const Index = (props) => {
 
         {renderThreadContent(props.data, props.videoH)}
       </View>
-
-      {needPay && (
-        <View className={styles.pay}>
-          <Button className={styles.button} type="primary" onClick={onPay}>
-            <Icon className={styles.payIcon} name="GoldCoinOutlined" size={16}></Icon>
-            {payType === 1 ? (
-              <Text className={styles.payText}>{`支付${price}元查看剩余内容`}</Text>
-            ) : (
-              <Text className={styles.payText}>{`支付${attachmentPrice}元查看付费内容`}</Text>
-            )}
-          </Button>
-        </View>
+      
+      {site.webConfig.setSite.sitePay[2].value && (
+      	<>
+          {needPay && (
+            <View className={styles.pay}>
+              <Button className={styles.button} type="primary" onClick={onPay}>
+                <Icon className={styles.payIcon} name="GoldCoinOutlined" size={16}></Icon>
+                {payType === 1 ? (
+                  <Text className={styles.payText}>{`支付${price}元查看剩余内容`}</Text>
+                ) : (
+                  <Text className={styles.payText}>{`支付${attachmentPrice}元查看付费内容`}</Text>
+                )}
+              </Button>
+            </View>
+          )}
+        </>
       )}
     </>
   );

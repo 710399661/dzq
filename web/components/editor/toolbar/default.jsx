@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Icon, Dropdown } from '@discuzq/design';
+import { Icon, Dropdown, Button } from '@discuzq/design';
 import styles from './index.module.scss';
 import { defaultIcon, defaultOperation } from '@common/constants/const';
 import { THREAD_TYPE } from '@common/constants/thread-post';
@@ -113,7 +113,13 @@ export default function DefaultToolbar(props) {
           setCurrentAction('');
         }}
       >
-        发布
+        <Button type="primary" size="small">
+          <Icon name="CheckOutlined" style={{ marginRight: '4px', fontSize: '8px' }} className={styles['kuqyou10']}></Icon> 
+		  <div className={styles['kuqyou10']}>
+		    发 布
+		  </div>
+		    
+        </Button>
       </div>
       {/* 表情 */}
       {children}

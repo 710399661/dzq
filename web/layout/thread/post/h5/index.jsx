@@ -5,7 +5,7 @@
 import React from 'react';
 import { inject, observer } from 'mobx-react';
 import DVditor from '@components/editor';
-import { AttachmentToolbar, DefaultToolbar } from '@components/editor/toolbar';
+import { AttachmentToolbar, AttachmentToolbarer, AttachmentToolbarsan, AttachmentToolbarsans,  AttachmentToolbarsi, DefaultToolbar, DefaultToolbarsan } from '@components/editor/toolbar';
 import ToolsCategory from '@components/editor/tools/category';
 import Emoji from '@components/editor/emoji';
 import ImageUpload from '@components/thread-post/image-upload';
@@ -440,35 +440,156 @@ class ThreadCreate extends React.Component {
             />
           )}
           {/* 调整了一下结构，因为这里的工具栏需要固定 */}
-          <AttachmentToolbar
-            site={this.props.site}
-            threadPost={this.props.threadPost}
-            isOpenQcloudVod={this.props.site.isOpenQcloudVod}
-            onPluginSetPostData={this.props.threadPost.setPluginPostData}
-            postData={postData}
-            onAttachClick={this.props.handleAttachClick}
-            // onUploadChange={this.handleUploadChange}
-            onVideoUpload={this.props.handleVideoUpload}
-            onUploadComplete={this.props.handleVideoUploadComplete}
-            category={
-              <ToolsCategory
-                categoryChoose={threadPost.categorySelected}
-                onClick={this.handleCategoryClick} />}
-            permission={threadExtendPermissions}
-            currentSelectedToolbar={threadPost.currentSelectedToolbar}
-          />
-          {/* 默认的操作栏 */}
-          <DefaultToolbar
-            postData={postData}
-            value={currentDefaultOperation}
-            onClick={(item) => {
-              this.props.handleDefaultIconClick(item);
-              if (item.type === defaultOperation.emoji) this.setPostBox();
-              else this.clearBottomFixed();
-            }}
-            permission={threadExtendPermissions}
-            onSubmit={this.props.handleSubmit}>
-          </DefaultToolbar>
+		  {  webConfig.setSite.siteFabu === 1 && (
+		    <>
+			  <AttachmentToolbar
+				site={this.props.site}
+				threadPost={this.props.threadPost}
+				isOpenQcloudVod={this.props.site.isOpenQcloudVod}
+				onPluginSetPostData={this.props.threadPost.setPluginPostData}
+				postData={postData}
+				onAttachClick={this.props.handleAttachClick}
+				// onUploadChange={this.handleUploadChange}
+				onVideoUpload={this.props.handleVideoUpload}
+				onUploadComplete={this.props.handleVideoUploadComplete}
+				category={
+				  <ToolsCategory
+					categoryChoose={threadPost.categorySelected}
+					onClick={this.handleCategoryClick} />}
+				permission={threadExtendPermissions}
+				currentSelectedToolbar={threadPost.currentSelectedToolbar}
+			  />
+			  {/* 默认的操作栏 */}
+			  <DefaultToolbar
+				postData={postData}
+				value={currentDefaultOperation}
+				onClick={(item) => {
+				  this.props.handleDefaultIconClick(item);
+				  if (item.type === defaultOperation.emoji) this.setPostBox();
+				  else this.clearBottomFixed();
+				}}
+				permission={threadExtendPermissions}
+				onSubmit={this.props.handleSubmit}>
+			  </DefaultToolbar>
+			</>
+		  )}
+		  
+		  {/* 第二种展示方式：调整了一下结构，因为这里的工具栏需要固定 */}
+		  {  webConfig.setSite.siteFabu === 2 && (
+		    <>
+			  <AttachmentToolbarer
+				site={this.props.site}
+				threadPost={this.props.threadPost}
+				isOpenQcloudVod={this.props.site.isOpenQcloudVod}
+				onPluginSetPostData={this.props.threadPost.setPluginPostData}
+				postData={postData}
+				onAttachClick={this.props.handleAttachClick}
+				// onUploadChange={this.handleUploadChange}
+				onVideoUpload={this.props.handleVideoUpload}
+				onUploadComplete={this.props.handleVideoUploadComplete}
+				category={
+				  <ToolsCategory
+					categoryChoose={threadPost.categorySelected}
+					onClick={this.handleCategoryClick} />}
+				permission={threadExtendPermissions}
+				currentSelectedToolbar={threadPost.currentSelectedToolbar}
+			  />
+			  {/* 第二种展示方式：默认的操作栏 */}
+			  <DefaultToolbar
+				postData={postData}
+				value={currentDefaultOperation}
+				onClick={(item) => {
+				  this.props.handleDefaultIconClick(item);
+				  if (item.type === defaultOperation.emoji) this.setPostBox();
+				  else this.clearBottomFixed();
+				}}
+				permission={threadExtendPermissions}
+				onSubmit={this.props.handleSubmit}>
+			  </DefaultToolbar>
+		    </>
+		  )}
+		  {/* 第三种展示方式：调整了一下结构，因为这里的工具栏需要固定 */}
+		  {  webConfig.setSite.siteFabu === 3 && (
+		    <>
+			  {/* 第三种展示方式：默认的操作栏 */}
+			  
+			  {/*<DefaultToolbarsan
+				postData={postData}
+				value={currentDefaultOperation}
+				onClick={(item) => {
+				  this.props.handleDefaultIconClick(item);
+				  if (item.type === defaultOperation.emoji) this.setPostBox();
+				  else this.clearBottomFixed();
+				}}
+				permission={threadExtendPermissions}
+				onSubmit={this.props.handleSubmit}>
+			  </DefaultToolbarsan>*/}
+			  <AttachmentToolbarsan
+				site={this.props.site}
+				threadPost={this.props.threadPost}
+				isOpenQcloudVod={this.props.site.isOpenQcloudVod}
+				onPluginSetPostData={this.props.threadPost.setPluginPostData}
+				postData={postData}
+				onAttachClick={this.props.handleAttachClick}
+				// onUploadChange={this.handleUploadChange}
+				onVideoUpload={this.props.handleVideoUpload}
+				onUploadComplete={this.props.handleVideoUploadComplete}
+				onSubmit={this.props.handleSubmit}
+				onClick={(item) => {
+				  this.props.handleDefaultIconClick(item);
+				  if (item.type === defaultOperation.emoji) this.setPostBox();
+				  else this.clearBottomFixed();
+				}}
+				category={
+				  <ToolsCategory
+					categoryChoose={threadPost.categorySelected}
+					onClick={this.handleCategoryClick} />}
+				permission={threadExtendPermissions}
+				currentSelectedToolbar={threadPost.currentSelectedToolbar}
+			  />
+		    </>
+		  )}
+		  {/* 第四种展示方式：调整了一下结构，因为这里的工具栏需要固定 */}
+		  {  webConfig.setSite.siteFabu === 4 && (
+		    <>
+		  			  {/* 第四种展示方式：默认的操作栏 */}
+		  			  
+		  			  {/*<DefaultToolbarsan
+		  				postData={postData}
+		  				value={currentDefaultOperation}
+		  				onClick={(item) => {
+		  				  this.props.handleDefaultIconClick(item);
+		  				  if (item.type === defaultOperation.emoji) this.setPostBox();
+		  				  else this.clearBottomFixed();
+		  				}}
+		  				permission={threadExtendPermissions}
+		  				onSubmit={this.props.handleSubmit}>
+		  			  </DefaultToolbarsan>*/}
+			  <AttachmentToolbarsi
+				site={this.props.site}
+				threadPost={this.props.threadPost}
+				isOpenQcloudVod={this.props.site.isOpenQcloudVod}
+				onPluginSetPostData={this.props.threadPost.setPluginPostData}
+				postData={postData}
+				onAttachClick={this.props.handleAttachClick}
+				// onUploadChange={this.handleUploadChange}
+				onVideoUpload={this.props.handleVideoUpload}
+				onUploadComplete={this.props.handleVideoUploadComplete}
+				onSubmit={this.props.handleSubmit}
+				onClick={(item) => {
+				  this.props.handleDefaultIconClick(item);
+				  if (item.type === defaultOperation.emoji) this.setPostBox();
+				  else this.clearBottomFixed();
+				}}
+				category={
+				  <ToolsCategory
+					categoryChoose={threadPost.categorySelected}
+					onClick={this.handleCategoryClick} />}
+				    permission={threadExtendPermissions}
+				    currentSelectedToolbar={threadPost.currentSelectedToolbar}
+			    />
+		    </>
+		  )}
             {/* 表情 */}
           <Emoji
             show={currentDefaultOperation === defaultOperation.emoji}

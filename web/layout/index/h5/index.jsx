@@ -274,7 +274,7 @@ class IndexH5Page extends React.Component {
     const { hasRedPacket } = thread;
 
     const { isFinished } = this.state;
-    const { threads = {}, currentCategories, filter, threadError, sticks } = index;
+    const { threads = {}, currentCategories, activeCategoryId, filter, threadError, sticks } = index;
     const { currentPage, totalPage, pageData } = threads || {};
 
     return (
@@ -315,7 +315,8 @@ class IndexH5Page extends React.Component {
 			<QHomeHeader ref={this.headerRef} onClickTab={this.onClickTab}/>
 
             <Observer>{() => this.renderTabs()}</Observer>
-			<QPosters />
+
+			{activeCategoryId === 'all' && <QPosters />}
             <Observer>{() => this.renderHeaderContent()}</Observer>
           </this.DynamicVListLoading>
         </Fragment>

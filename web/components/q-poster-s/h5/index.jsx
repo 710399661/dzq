@@ -51,25 +51,39 @@ class Index extends React.Component {
   gothead = (tid) => {
   	Router.push({url: `/thread/${tid}`});
   }
+  renderPoset = () => {
+	const component = this.state.list?.length > 0 && (
+	  <>
+	    <div className={styles.list}>
+	      <Carousel 
+	        indicatorType="circle" 
+	    	lazyloadCount={1}
+	      >
+	    	{
+	    		this.state.list && this.state.list.map((item, index) => (
+	    			(item.displayTag?.isPoster && item.content?.indexes[101]?.body[0].url) &&
+	    				(index < 4) &&
+	    					<div className={styles.bodyimg}  key={index} onClick={()=>this.gothead(item.threadId)}>
+	    						<img src={item.content?.indexes[101]?.body[0].url} />
+	    					</div>
+	    			
+	    		))
+	    	}
+	      </Carousel>
+	    </div>
+	  </>
+	);
+	return (
+	  <div style={{ height: '100%' }}>
+	    {component}
+	  </div>
+	);
+  };
   render() {
 	  return (
-		<div className={styles.list}>
-		  <Carousel 
-		    indicatorType="circle" 
-			lazyloadCount={1}
-		  >
-			{
-				this.state.list && this.state.list.map((item, index) => (
-					(item.displayTag?.isPoster && item.content?.indexes[101]?.body[0].url) &&
-						(index < 4) &&
-							<div className={styles.bodyimg}  key={index} onClick={()=>this.gothead(item.threadId)}>
-								<img src={item.content?.indexes[101]?.body[0].url} />
-							</div>
-					
-				))
-			}
-		  </Carousel>
-		</div>
+		  <>
+			{this.renderPoset()}
+		  </>
 	  );
   }
 };

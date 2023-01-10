@@ -301,13 +301,17 @@ const RenderThreadContent = inject('index', 'site', 'user', 'plugin', 'thread', 
           {parseContent.VOTE_THREAD
             && <VoteDisplay voteData={parseContent.VOTE_THREAD} threadId={threadStore?.threadData?.threadId} page="detail" />}
           {/* 付费附件 */}
-          {needAttachmentPay && (
-            <View style={{ textAlign: 'center' }} onClick={onContentClick}>
-              <Button className={styles.payButton} type="primary">
-                <Icon className={styles.payIcon} name="GoldCoinOutlined" size={16}></Icon>
-                <View>支付{attachmentPrice}元查看付费内容</View>
-              </Button>
-            </View>
+          {site.webConfig.setSite.sitePay[2].value && (
+            <>
+              {needAttachmentPay && (
+                <View style={{ textAlign: 'center' }} onClick={onContentClick}>
+                  <Button className={styles.payButton} type="primary">
+                    <Icon className={styles.payIcon} name="GoldCoinOutlined" size={16}></Icon>
+                    <View>支付{attachmentPrice}元查看付费内容</View>
+                  </Button>
+                </View>
+              )}
+            </>
           )}
           <DZQPluginCenterInjection
             target='plugin_detail'

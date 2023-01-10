@@ -105,22 +105,24 @@ class SearchH5Page extends React.Component {
             usersPageData?.length && <ActiveUsers data={usersPageData} onItemClick={this.onUserClick} />
           }
         </SidebarPanel>
-
-        <SidebarPanel
-          icon={{ type: 3, name: 'HotOutlined' }}
-          title="热门内容" 
-          onShowMore={this.redirectToSearchResultPost}
-          isLoading={indexThreadsLoading}
-          noData={!threadsPageData?.length}
-          platform='h5'
-          isError={indexThreadsError.isError}
-          errorText={indexThreadsError.errorText}
-          mold='plane'
-        >
-          {
-            threadsPageData?.filter((_, index) => index < 10).map((item, index) => <ThreadContent data={item} key={index} />)
-          }
-        </SidebarPanel>
+		
+		<SidebarPanel
+		icon={{ type: 3, name: 'HotOutlined' }}
+		title="热门内容" 
+		onShowMore={this.redirectToSearchResultPost}
+		isLoading={indexThreadsLoading}
+		noData={!threadsPageData?.length}
+		platform='h5'
+		isError={indexThreadsError.isError}
+		errorText={indexThreadsError.errorText}
+		mold='plane'
+		>
+		<div style={{ marginRight: '10px', marginLeft: '10px',height:'10px' }}></div>
+		{
+		  threadsPageData?.filter((_, index) => index < 10).map((item, index) => <ThreadContent data={item} key={index} />)
+		}
+		</SidebarPanel>
+		
       </BaseLayout>
     );
   }

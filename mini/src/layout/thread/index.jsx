@@ -984,6 +984,7 @@ class ThreadH5Page extends React.Component {
 
     // 是否审核通过
     const isApproved = (threadStore?.threadData?.isApproved || 0) === 1;
+    const { webConfig } = this.props.site;
 
     // 定位评论相关
     const { isShowCommentList, isNoMore: isCommentPositionNoMore } = this.props.commentPosition;
@@ -1031,47 +1032,51 @@ class ThreadH5Page extends React.Component {
             )}
 
             {/* 评论列表 */}
-            {isReady && isApproved && (
-              <View className={`${layout.bottom}`} ref={this.commentDataRef} id="commentId">
-                {isCommentReady ? (
-                  <Fragment>
-                    {/* 第一段列表 */}
-                    {isCommentReady && isShowCommentList && (
+            {webConfig.setSite.siteComment[2].value && (
+              <>
+                {isReady && isApproved && (
+                  <View className={`${layout.bottom}`} ref={this.commentDataRef} id="commentId">
+                    {isCommentReady ? (
                       <Fragment>
+                        {/* 第一段列表 */}
+                        {isCommentReady && isShowCommentList && (
+                          <Fragment>
+                            <RenderCommentList
+                              isPositionComment
+                              router={this.props.router}
+                              sort={(flag) => this.onSortChange(flag)}
+                              replyAvatarClick={(comment, reply, floor) => this.replyAvatarClick(comment, reply, floor)}
+                            ></RenderCommentList>
+                            {!isCommentPositionNoMore && (
+                              <View className={layout.showMore} onClick={() => this.onLoadMoreClick()}>
+                                <View className={layout.hidePercent}>展开更多评论</View>
+                                <Icon className={layout.icon} name="RightOutlined" size={12} />
+                              </View>
+                            )}
+                          </Fragment>
+                        )}
+
                         <RenderCommentList
-                          isPositionComment
+                          positionRef={this.positionRef}
+                          showHeader={!isShowCommentList}
                           router={this.props.router}
                           sort={(flag) => this.onSortChange(flag)}
+                          replyReplyClick={(reply, comment) => this.replyReplyClick(reply, comment)}
+                          replyClick={(comment) => this.replyClick(comment)}
                           replyAvatarClick={(comment, reply, floor) => this.replyAvatarClick(comment, reply, floor)}
+                          onAboptClick={(data) => this.onAboptClick(data)}
                         ></RenderCommentList>
-                        {!isCommentPositionNoMore && (
-                          <View className={layout.showMore} onClick={() => this.onLoadMoreClick()}>
-                            <View className={layout.hidePercent}>展开更多评论</View>
-                            <Icon className={layout.icon} name="RightOutlined" size={12} />
-                          </View>
-                        )}
+                        <View className={layout.noMore}>
+                          <BottomView type="line" isError={isCommentListError} noMore={isNoMore}></BottomView>
+                        </View>
                       </Fragment>
+                    ) : (
+                      <LoadingTips isError={isCommentListError} type="init" onErrorClick={() => this.onRetryClick()}></LoadingTips>
                     )}
-
-                    <RenderCommentList
-                      positionRef={this.positionRef}
-                      showHeader={!isShowCommentList}
-                      router={this.props.router}
-                      sort={(flag) => this.onSortChange(flag)}
-                      replyReplyClick={(reply, comment) => this.replyReplyClick(reply, comment)}
-                      replyClick={(comment) => this.replyClick(comment)}
-                      replyAvatarClick={(comment, reply, floor) => this.replyAvatarClick(comment, reply, floor)}
-                      onAboptClick={(data) => this.onAboptClick(data)}
-                    ></RenderCommentList>
-                    <View className={layout.noMore}>
-                      <BottomView type="line" isError={isCommentListError} noMore={isNoMore}></BottomView>
-                    </View>
-                  </Fragment>
-                ) : (
-                  <LoadingTips isError={isCommentListError} type="init" onErrorClick={() => this.onRetryClick()}></LoadingTips>
+                  </View>
                 )}
-              </View>
-            )}
+              </>
+             )}
              {/* 底部操作栏 */}
               {isReady && isApproved && (
                 <View className={classNames(layout.footerContainer, this.state.showCommentInput && layout.zindex)}>
