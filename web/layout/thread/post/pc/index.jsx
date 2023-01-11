@@ -125,7 +125,7 @@ class ThreadPCPage extends React.Component {
         <Header />
         <div className={styles.wrapper}>
           <div className={styles['wrapper-inner']}>
-            { webConfig.setSite.siteTitle === 1 && (
+            { webConfig.setSite.siteTitles === 1 && (
 			  <Title pc
 			    title={postData.title}
 			    isDisplay={true}

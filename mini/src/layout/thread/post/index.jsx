@@ -837,7 +837,7 @@ class Index extends Component {
           {/* 内容区域，inclue标题、帖子文字、图片、附件、语音等 */}
           <View className={styles.content}>
             <View id="thread-post-content">
-            { site.webConfig.setSite.siteTitle === 1 && (
+            { site.webConfig.setSite.siteTitles === 1 && (
               <Title
                 value={title}
                 show={isShowTitle}
