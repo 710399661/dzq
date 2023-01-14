@@ -334,10 +334,10 @@ const RenderThreadContent = (inject('index', 'site', 'user', 'thread', 'plugin')
 		)}
         {/* 打赏 产品说web端全部放开，直接显示  */}
 		{site.webConfig.setSite.siteRewards[1].value && (
-			<div className={styles.rewardContianer}>
+			<div className={`${styles.rewardContianer} ${styles.kuqJuzhong}`}>
 			  <Button onClick={onRewardClick} className={styles.rewardButton} type="primary">
 				<Icon className={styles.payIcon} name="HeartOutlined" size={20}></Icon>
-				<span className={styles.rewardext}>打赏</span>
+				<span className={styles.rewardext}>打 赏</span>
 			  </Button>
 			</div>
 		)}
