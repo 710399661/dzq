@@ -289,7 +289,7 @@ const CommentInput = inject('site')((props) => {
           type="primary"
           size="large"
         >
-          发布1
+          发布
         </Button>
       </div>
     </div>
