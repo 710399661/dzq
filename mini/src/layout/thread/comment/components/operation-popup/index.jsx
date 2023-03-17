@@ -1,5 +1,5 @@
 import React from 'react';
-import ActionSheet from '@discuzq/design/dist/components/action-sheet/index';
+import ActionSheet from '@discuzqsdk/design/dist/components/action-sheet/index';
 import styles from './index.module.scss';
 
 const OperationPop = (props) => {
@@ -18,7 +18,7 @@ const OperationPop = (props) => {
     {
       content: '复制',
       key: 'copy',
-      hide:(!content) || (content.indexOf('<span')>=0 && content.indexOf('@')>=0 ),   // 无文本或者@用户时不支持复制功能  todo:使用正则验证替换   
+      hide:(!content) || (content.indexOf('<span')>=0 && content.indexOf('@')>=0 ),   // 无文本或者@用户时不支持复制功能  todo:使用正则验证替换
     },
     {
       content: '举报',

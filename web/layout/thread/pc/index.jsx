@@ -1,12 +1,12 @@
 import React, { Fragment } from 'react';
 import { inject, observer } from 'mobx-react';
 import { withRouter } from 'next/router';
-import Router from '@discuzq/sdk/dist/router';
+import Router from '@discuzqsdk/sdk/dist/router';
 
 import AuthorInfo from './components/author-info/index';
 import CommentInput from './components/comment-input/index';
 import LoadingTips from '@components/thread-detail-pc/loading-tips';
-import { Icon, Toast, Popup } from '@discuzq/design';
+import { Icon, Toast, Popup } from '@discuzqsdk/design';
 import UserInfo from '@components/thread/user-info';
 import RewardPopup from './components/reward-popup';
 import BaseLayout from '@components/base-layout';
@@ -18,7 +18,7 @@ import ShowTop from './components/show-top';
 import IsApproved from './components/isApproved';
 import DeletePopup from '@components/thread-detail-pc/delete-popup';
 
-import h5Share from '@discuzq/sdk/dist/common_modules/share/h5';
+import h5Share from '@discuzqsdk/sdk/dist/common_modules/share/h5';
 import Copyright from '@components/copyright';
 import threadPay from '@common/pay-bussiness/thread-pay';
 import Recommend from '@components/recommend';
@@ -789,12 +789,14 @@ class ThreadPCPage extends React.Component {
 
   renderContent() {
     const { thread: threadStore, canPublish } = this.props;
+
     const { isReady, isCommentReady, isNoMore, totalCount, isCommentListError } = threadStore;
+
 	const { webConfig } = this.props.site;
     // 是否审核通过
     const isApproved = (threadStore?.threadData?.isApproved || 0) === 1;
 
-    // 定位评论相关
+    // // 定位评论相关
     const { isShowCommentList, isNoMore: isCommentPositionNoMore } = this.props.commentPosition;
 
     return (
@@ -817,55 +819,55 @@ class ThreadPCPage extends React.Component {
           <LoadingTips type="init"></LoadingTips>
         )}
 
-        {/* 回复详情内容 */}
-		{webConfig.setSite.siteComment[0].value && (
-		  <div className={`${layout.bottom}`}>
-		    {isCommentReady && isApproved ? (
-		      <Fragment>
-		        {/* 第一段列表 */}
-		        {isCommentReady && isShowCommentList && (
-		          <Fragment>
-		            <RenderCommentList
-		              commentDataRef={this.commentDataRef}
-		              isPositionComment={true}
-		              router={this.props.router}
-		              sort={flag => this.onSortChange(flag)}
-		              replyAvatarClick={(comment, reply, floor) => this.replyAvatarClick(comment, reply, floor)}
-		            ></RenderCommentList>
-		            {!isCommentPositionNoMore && (
-		            // <BottomView
-		            //   onClick={() => this.onLoadMoreClick()}
-		            //   noMoreType="line"
-		            //   loadingText="点击加载更多"
-		            //   isError={isCommentListError}
-		            //   noMore={isCommentPositionNoMore}
-		            // ></BottomView>
-		  
-		              <div className={layout.showMore} onClick={() => this.onLoadMoreClick()}>
-		                <div className={layout.hidePercent}>展开更多评论</div>
-		                <Icon className={layout.icon} name="RightOutlined" size={12} />
-		              </div>
-		            )}
-		          </Fragment>
-		        )}
-		  
-		        <RenderCommentList
-		          canPublish={canPublish}
-		          positionRef={this.positionRef}
-		          showHeader={!isShowCommentList}
-		          router={this.props.router}
-		          sort={flag => this.onSortChange(flag)}
-		          onEditClick={comment => this.onEditClick(comment)}
-		          onPublishClick={(value, imageList) => this.onPublishClick(value, imageList)}
-		          onReportClick={comment => this.onReportClick(comment)}
-		        ></RenderCommentList>
-		        {/* {this.state.isCommentLoading && <LoadingTips></LoadingTips>} */}
-		      </Fragment>
-		    ) : (
-		      isApproved && <LoadingTips isError={isCommentListError} type="init"></LoadingTips>
-		    )}
-		  </div>
-		)}
+        {/*/!* 回复详情内容 *!/*/}
+		{/*{webConfig.setSite.siteComment[0].value && (*/}
+		{/*  <div className={`${layout.bottom}`}>*/}
+		{/*    {isCommentReady && isApproved ? (*/}
+		{/*      <Fragment>*/}
+		{/*        /!* 第一段列表 *!/*/}
+		{/*        {isCommentReady && isShowCommentList && (*/}
+		{/*          <Fragment>*/}
+		{/*            <RenderCommentList*/}
+		{/*              commentDataRef={this.commentDataRef}*/}
+		{/*              isPositionComment={true}*/}
+		{/*              router={this.props.router}*/}
+		{/*              sort={flag => this.onSortChange(flag)}*/}
+		{/*              replyAvatarClick={(comment, reply, floor) => this.replyAvatarClick(comment, reply, floor)}*/}
+		{/*            ></RenderCommentList>*/}
+		{/*            {!isCommentPositionNoMore && (*/}
+		{/*            // <BottomView*/}
+		{/*            //   onClick={() => this.onLoadMoreClick()}*/}
+		{/*            //   noMoreType="line"*/}
+		{/*            //   loadingText="点击加载更多"*/}
+		{/*            //   isError={isCommentListError}*/}
+		{/*            //   noMore={isCommentPositionNoMore}*/}
+		{/*            // ></BottomView>*/}
+		{/*  */}
+		{/*              <div className={layout.showMore} onClick={() => this.onLoadMoreClick()}>*/}
+		{/*                <div className={layout.hidePercent}>展开更多评论</div>*/}
+		{/*                <Icon className={layout.icon} name="RightOutlined" size={12} />*/}
+		{/*              </div>*/}
+		{/*            )}*/}
+		{/*          </Fragment>*/}
+		{/*        )}*/}
+		{/*  */}
+		{/*        <RenderCommentList*/}
+		{/*          canPublish={canPublish}*/}
+		{/*          positionRef={this.positionRef}*/}
+		{/*          showHeader={!isShowCommentList}*/}
+		{/*          router={this.props.router}*/}
+		{/*          sort={flag => this.onSortChange(flag)}*/}
+		{/*          onEditClick={comment => this.onEditClick(comment)}*/}
+		{/*          onPublishClick={(value, imageList) => this.onPublishClick(value, imageList)}*/}
+		{/*          onReportClick={comment => this.onReportClick(comment)}*/}
+		{/*        ></RenderCommentList>*/}
+		{/*        /!* {this.state.isCommentLoading && <LoadingTips></LoadingTips>} *!/*/}
+		{/*      </Fragment>*/}
+		{/*    ) : (*/}
+		{/*      isApproved && <LoadingTips isError={isCommentListError} type="init"></LoadingTips>*/}
+		{/*    )}*/}
+		{/*  </div>*/}
+		{/*)}*/}
         
         {/* {isNoMore && <NoMore empty={totalCount === 0}></NoMore>} */}
       </div>

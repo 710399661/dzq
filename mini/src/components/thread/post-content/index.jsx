@@ -1,9 +1,9 @@
 import React, { useState, useMemo, useRef, useEffect, useCallback } from 'react';
-import Icon from '@discuzq/design/dist/components/icon/index';
-import RichText from '@discuzq/design/dist/components/rich-text/index';
-import ImagePreviewer from '@discuzq/design/dist/components/image-previewer/index';
+import Icon from '@discuzqsdk/design/dist/components/icon/index';
+import RichText from '@discuzqsdk/design/dist/components/rich-text/index';
+import ImagePreviewer from '@discuzqsdk/design/dist/components/image-previewer/index';
 import { noop, handleLink } from '../utils'
-import Router from '@discuzq/sdk/dist/router';
+import Router from '@discuzqsdk/sdk/dist/router';
 import Taro from '@tarojs/taro'
 
 import fuzzyCalcContentLength from '@common/utils/fuzzy-calc-content-length';
@@ -65,7 +65,7 @@ const PostContent = ({
     const type = path.substr(path.lastIndexOf('.') + 1);
     return calcCosImageQuality(src, type, 7);
   }
-  
+
   // 将图片链接替换成 webp 及小图
   const replaceImagesFromText = (contentText) => {
     const images = contentText.match(/<img.*?[\/]?>/g)?.filter(image => (!image.includes('emoji')));
@@ -245,7 +245,7 @@ const PostContent = ({
       <View
         ref={contentWrapperRef}
         className={`${styles.contentWrapper} ${openedMore && showMore ? styles.hideCover : ''} ${customHoverBg ? styles.bg : ''}`}
-        onClick={ handleClick } 
+        onClick={ handleClick }
       >
         <View className={styles.content}>
           <RichText

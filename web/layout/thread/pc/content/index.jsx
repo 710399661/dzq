@@ -10,7 +10,7 @@ import VoteDisplay from '@components/thread/vote-display';
 import PostRewardProgressBar, { POST_TYPE } from '@components/thread/post-reward-progress-bar';
 import Tip from '@components/thread/tip';
 import AttachmentView from '@components/thread/attachment-view';
-import { Icon, Button, Divider, Dropdown, Toast } from '@discuzq/design';
+import { Icon, Button, Divider, Dropdown, Toast } from '@discuzqsdk/design';
 import UserInfo from '@components/thread/user-info';
 import classnames from 'classnames';
 import topic from './index.module.scss';
@@ -22,7 +22,7 @@ import Avatar from '@components/avatar';
 
 import Packet from '@components/thread/packet';
 import PacketOpen from '@components/red-packet-animation/web';
-import Router from '@discuzq/sdk/dist/router';
+import Router from '@discuzqsdk/sdk/dist/router';
 import DZQPluginCenterInjectionPolyfill from '../../../../utils/DZQPluginCenterInjectionPolyfill';
 // import DZQPluginCenterInjection from '../../../../utils/DZQPluginCenterInjection';
 import isServer from '@common/utils/is-server';
@@ -138,6 +138,8 @@ const RenderThreadContent = (inject('index', 'site', 'user', 'thread', 'plugin')
   } = threadStore?.threadData?.ability || {};
 
   const { tipList, isAnonymous } = threadStore?.threadData || {};
+
+ console.log(site.webConfig.setSite)
 
   return (
     <div className={`${topic.container}`}>
@@ -302,6 +304,7 @@ const RenderThreadContent = (inject('index', 'site', 'user', 'thread', 'plugin')
         )}
 
         {/* 商品 */}
+
 		{site.webConfig.setSite.siteShop[0].value && (
 		    <>
 				{parseContent.GOODS && (
@@ -377,6 +380,7 @@ const RenderThreadContent = (inject('index', 'site', 'user', 'thread', 'plugin')
         )}
 
         {/* 帖子付费：不能免费查看付费帖 && 需要付费 && 不是作者 && 没有付费 */}
+
 		{site.webConfig.setSite.sitePay[0].value && (
 		    <>
 				{!canFreeViewPost && isThreadPay && !isSelf && !isPayed && (
@@ -391,7 +395,9 @@ const RenderThreadContent = (inject('index', 'site', 'user', 'thread', 'plugin')
 				)}
 			</>
 		)}
+
 		{/* 打赏 产品说web端全部放开，直接显示 */}
+
 		{site.webConfig.setSite.siteRewards[0].value && (
 		  <div className={topic.rewardButton}>
 		  	<Button onClick={onRewardClick} className={topic.rewardButton} type="primary" size="large">

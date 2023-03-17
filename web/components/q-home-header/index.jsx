@@ -1,12 +1,12 @@
 import React from 'react';
 import styles from './index.module.scss';
-import { Icon, Toast } from '@discuzq/design';
+import { Icon, Toast } from '@discuzqsdk/design';
 import { inject, observer } from 'mobx-react';
-import Router from '@discuzq/sdk/dist/router';
+import Router from '@discuzqsdk/sdk/dist/router';
 import SharePopup from '../thread/share-popup';
 import isWeiXin from '@common/utils/is-weixin';
 import { get } from '@common/utils/get';
-import h5Share from '@discuzq/sdk/dist/common_modules/share/h5';
+import h5Share from '@discuzqsdk/sdk/dist/common_modules/share/h5';
 import goToLoginPage from '@common/utils/go-to-login-page';
 import { numberFormat } from '@common/utils/number-format';
 import LoginHelper from '@common/utils/login-helper';

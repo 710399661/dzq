@@ -6,7 +6,7 @@ import styles from './index.module.scss';
 import { View, Text } from '@tarojs/components';
 import FilterRichText from '@components/filter-rich-text'
 import { handleLink } from '@components/thread/utils'
-import Router from '@discuzq/sdk/dist/router';
+import Router from '@discuzqsdk/sdk/dist/router';
 import goToLoginPage from '@common/utils/go-to-login-page';
 
 /**
@@ -61,8 +61,8 @@ import goToLoginPage from '@common/utils/go-to-login-page';
           <Text className={styles.prefix}>{item.prefix || '置顶'}</Text>
           {false && <View className={styles.title}>{handlerTitle(item.title)}</View>}
           <View className={styles.title}>
-            <FilterRichText 
-              onClick={(e, node) => onClick(item, e, node)} className={styles.richText} content={item.title} 
+            <FilterRichText
+              onClick={(e, node) => onClick(item, e, node)} className={styles.richText} content={item.title}
             />
           </View>
         </View>

@@ -1,4 +1,4 @@
-import { readThreadPoster } from '@discuzq/sdk/dist/api/home/read-thread-poster';
+import { readThreadPoster } from '@discuzqsdk/sdk/dist/api/home/read-thread-poster';
 
 /** 海报列表
  * @param {object} params
