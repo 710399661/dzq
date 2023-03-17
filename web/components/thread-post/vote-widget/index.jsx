@@ -1,5 +1,5 @@
 import React from 'react';
-import { Icon } from '@discuzqsdk/design';
+import { Icon } from '@discuzq/design';
 import styles from './index.module.scss';
 
 

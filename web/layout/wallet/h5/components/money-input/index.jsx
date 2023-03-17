@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import { Input } from '@discuzqsdk/design';
+import { Input } from '@discuzq/design';
 import styles from './index.module.scss';
 
 const MoneyInput = (props) => {

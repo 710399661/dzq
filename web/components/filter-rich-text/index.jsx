@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { RichText } from '@discuzqsdk/design';
+import { RichText } from '@discuzq/design';
 import s9e from '@common/utils/s9e';
 import xss from '@common/utils/xss';
 

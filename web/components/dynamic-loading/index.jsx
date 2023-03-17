@@ -1,5 +1,5 @@
 import React from 'react';
-import { Spin } from '@discuzqsdk/design';
+import { Spin } from '@discuzq/design';
 import styles from './index.module.scss';
 export default function DynamicLoading(props) {
     const { data, loadComponent = null, style={} } = props;

@@ -1,4 +1,4 @@
-import LocalBridge from '@discuzqsdk/sdk/dist/localstorage';
+import LocalBridge from '@discuzq/sdk/dist/localstorage';
 const localBridgeOptions = { prefix: '' };
 const locals = new LocalBridge(localBridgeOptions);
 

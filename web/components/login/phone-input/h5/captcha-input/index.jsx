@@ -1,7 +1,7 @@
 import React from 'react';
 import { inject } from 'mobx-react';
 import layout from './index.module.scss';
-import { Input } from '@discuzqsdk/design';
+import { Input } from '@discuzq/design';
 
 let inputIndex = null;
 

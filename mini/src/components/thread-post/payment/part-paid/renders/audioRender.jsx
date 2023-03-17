@@ -1,5 +1,5 @@
 import React from 'react';
-import { Audio } from '@discuzqsdk/design';
+import { Audio } from '@discuzq/design';
 import { inject, observer } from 'mobx-react';
 
 const AudioRender = inject('threadPost')(

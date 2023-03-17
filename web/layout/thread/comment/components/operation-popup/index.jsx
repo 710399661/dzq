@@ -1,5 +1,5 @@
 import React from 'react';
-import { ActionSheet } from '@discuzqsdk/design';
+import { ActionSheet } from '@discuzq/design';
 import styles from './index.module.scss';
 
 const OperationPop = (props) => {

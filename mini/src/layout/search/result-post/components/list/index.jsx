@@ -1,6 +1,6 @@
 // import React, { createRef } from 'react';
-// import PullDownRefresh from '@discuzqsdk/design/dist/components/pull-down-refresh/index';
-// import ScrollView from '@discuzqsdk/design/dist/components/scroll-view/index';
+// import PullDownRefresh from '@discuzq/design/dist/components/pull-down-refresh/index';
+// import ScrollView from '@discuzq/design/dist/components/scroll-view/index';
 
 // import styles from './index.module.scss';
 // import { View, Text, Image } from '@tarojs/components'

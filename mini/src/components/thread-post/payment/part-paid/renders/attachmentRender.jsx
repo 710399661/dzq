@@ -1,6 +1,6 @@
 import React from 'react';
 import { inject, observer } from 'mobx-react';
-import { Checkbox } from '@discuzqsdk/design';
+import { Checkbox } from '@discuzq/design';
 import AttachmentView from '@components/thread/attachment-view';
 
 const AttachmentRender = inject('threadPost')(

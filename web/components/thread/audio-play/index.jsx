@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { inject, observer } from 'mobx-react';
 import styles from './index.module.scss';
-import { Audio } from '@discuzqsdk/design';
+import { Audio } from '@discuzq/design';
 import { noop } from '../utils';
 
 /**

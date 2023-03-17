@@ -1,8 +1,8 @@
 import React, { Component } from 'react';
 import { inject, observer } from 'mobx-react';
-import Router from '@discuzqsdk/sdk/dist/router'
+import Router from '@discuzq/sdk/dist/router'
 import { View, Text, Image } from '@tarojs/components';
-import Button from '@discuzqsdk/design/dist/components/button/index';
+import Button from '@discuzq/design/dist/components/button/index';
 import Page from '@components/page';
 import { ERROR_PAGE_TIPS, IMG_SRC_HOST } from '@common/constants/site';
 import styles from './index.module.scss';

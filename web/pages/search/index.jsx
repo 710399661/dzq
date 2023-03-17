@@ -3,7 +3,7 @@ import { inject, observer } from 'mobx-react';
 import IndexH5Page from '@layout/search/h5';
 import IndexPCPage from '@layout/search/pc';
 import { readUsersList, readTopicsList, readThreadList } from '@server';
-import { Toast } from '@discuzqsdk/design';
+import { Toast } from '@discuzq/design';
 import ViewAdapter from '@components/view-adapter';
 import HOCFetchSiteData from '@middleware/HOCFetchSiteData';
 

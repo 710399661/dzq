@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button } from '@discuzqsdk/design';
+import { Button } from '@discuzq/design';
 import styles from './index.module.scss';
 import classNames from 'classnames';
 export default class VerificationCode extends React.Component {

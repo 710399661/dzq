@@ -1,6 +1,6 @@
 import React from 'react';
 import Taro, { eventCenter, getCurrentInstance } from '@tarojs/taro';
-import { Icon, Dialog, Toast } from '@discuzqsdk/design';
+import { Icon, Dialog, Toast } from '@discuzq/design';
 
 export default class ShopPostEntry extends React.Component {
   constructor(props) {

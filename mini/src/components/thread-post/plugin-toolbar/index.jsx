@@ -7,11 +7,11 @@ import React, { useState, useMemo, memo, useCallback, useEffect } from 'react';
 import { observer, inject } from 'mobx-react';
 import { View, Text } from '@tarojs/components';
 import styles from './index.module.scss';
-import Icon from '@discuzqsdk/design/dist/components/icon/index';
+import Icon from '@discuzq/design/dist/components/icon/index';
 import { attachIcon } from '@common/constants/const';
 import { Units } from '@components/common';
 import { THREAD_TYPE } from '@common/constants/thread-post';
-import DZQPluginCenterInjection from '@discuzqsdk/plugin-center/dist/components/DZQPluginCenterInjection';
+import DZQPluginCenterInjection from '@discuzq/plugin-center/dist/components/DZQPluginCenterInjection';
 
 // 插件引入
 /**DZQ->plugin->register<plugin_post@post_extension_entry_hook>**/

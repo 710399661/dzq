@@ -1,7 +1,7 @@
 import React from 'react';
 import HOCFetchSiteData from '@middleware/HOCFetchSiteData';
 import HOCWithLogin from '@middleware/HOCWithLogin';
-import Router from '@discuzqsdk/sdk/dist/router';
+import Router from '@discuzq/sdk/dist/router';
 class MyReplace extends React.Component {
   componentDidMount() {
     Router.replace({url: '/my'})

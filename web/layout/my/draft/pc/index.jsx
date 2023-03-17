@@ -7,7 +7,7 @@ import NoData from '@components/no-data';
 import Copyright from '@components/copyright';
 import UserCenterFansPc from '@components/user-center/fans-pc';
 import styles from './index.module.scss';
-import { Icon } from '@discuzqsdk/design';
+import { Icon } from '@discuzq/design';
 import { withRouter } from 'next/router';
 
 @inject('index')

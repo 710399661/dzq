@@ -1,10 +1,10 @@
 import React, { Component } from 'react';
 import { inject, observer } from 'mobx-react';
 import Taro from '@tarojs/taro';
-import Button from '@discuzqsdk/design/dist/components/button/index';
-import Input from '@discuzqsdk/design/dist/components/input/index';
-import Toast from '@discuzqsdk/design/dist/components/toast/index';
-import Spin from '@discuzqsdk/design/dist/components/spin/index';
+import Button from '@discuzq/design/dist/components/button/index';
+import Input from '@discuzq/design/dist/components/input/index';
+import Toast from '@discuzq/design/dist/components/toast/index';
+import Spin from '@discuzq/design/dist/components/spin/index';
 import styles from './index.module.scss';
 import { View, Text } from '@tarojs/components';
 import throttle from '@common/utils/thottle.js';

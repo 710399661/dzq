@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import { Button, Icon, Popup, Flex } from '@discuzqsdk/design';
+import { Button, Icon, Popup, Flex } from '@discuzq/design';
 
 import styles from './index.module.scss';
 

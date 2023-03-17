@@ -1,9 +1,9 @@
 import React, { Component } from 'react';
 import { inject, observer } from 'mobx-react';
-import { Button, Icon, Spin } from '@discuzqsdk/design';
+import { Button, Icon, Spin } from '@discuzq/design';
 import styles from './index.module.scss';
 import CommonAccountContent from '../../components/common-account-content';
-import { Toast } from '@discuzqsdk/design';
+import { Toast } from '@discuzq/design';
 import { STEP_MAP } from '../../../../../common/constants/payBoxStoreConstants';
 import throttle from '@common/utils/thottle.js';
 @inject('payBox')

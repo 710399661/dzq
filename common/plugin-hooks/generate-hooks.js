@@ -1,6 +1,6 @@
 import PluginCenterInjection from './components/PluginCenterInjection';
 import PluginCenterReplaceInjection from './components/PluginCenterReplaceInjection';
-import DZQPluginCenter from '@discuzqsdk/plugin-center';
+import DZQPluginCenter from '@discuzq/plugin-center';
 
 export default ({ target, hookNames }) => {
   if (!target || !hookNames) return;
