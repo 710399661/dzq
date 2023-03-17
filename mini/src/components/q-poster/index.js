@@ -1,5 +1,5 @@
 import React, { createRef } from 'react';
-import Router from '@discuzq/sdk/dist/router';
+import Router from '@discuzqsdk/sdk/dist/router';
 import { inject, observer } from 'mobx-react';
 import { View, Swiper, SwiperItem, Image } from '@tarojs/components'
 import { readThreadPoster } from '@server';

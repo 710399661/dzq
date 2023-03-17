@@ -2,9 +2,9 @@
 import React from 'react';
 import styles from './index.module.scss';
 import Header from '@components/header';
-import {Button} from '@discuzq/design';
+import {Button} from '@discuzqsdk/design';
 import { inject, observer } from 'mobx-react';
-import Router from '@discuzq/sdk/dist/router';
+import Router from '@discuzqsdk/sdk/dist/router';
 import isServer from '@common/utils/is-server';
 import Copyright from '@components/copyright';
 import LoginHelper from '@common/utils/login-helper';

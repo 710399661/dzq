@@ -1,4 +1,4 @@
-const nextConfig = require('@discuzq/cli/config/next');
+const nextConfig = require('@discuzqsdk/cli/config/next');
 
 module.exports = nextConfig((config) => {
     config.productionBrowserSourceMaps = false;

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Checkbox, Video } from '@discuzq/design';
+import { Checkbox, Video } from '@discuzqsdk/design';
 import { inject, observer } from 'mobx-react';
 import styles from '../../index.module.scss';
 

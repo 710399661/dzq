@@ -1,7 +1,7 @@
 import React from 'react';
 import { inject } from 'mobx-react';
 import Dialog from '@components/dialog';
-import { Popup, Icon } from '@discuzq/design';
+import { Popup, Icon } from '@discuzqsdk/design';
 import ReactDOM from 'react-dom';
 import styles from './index.module.scss';
 

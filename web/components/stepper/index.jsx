@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react';
 import styles from './index.module.scss';
-import { Icon } from '@discuzq/design';
+import { Icon } from '@discuzqsdk/design';
 import { noop } from '@components/thread/utils';
 import localData from './data';
 import UnreadRedDot from '@components/unread-red-dot';

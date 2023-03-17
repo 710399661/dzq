@@ -1,6 +1,6 @@
 import React from 'react';
 import layout from './index.module.scss';
-import { Input } from '@discuzq/design';
+import { Input } from '@discuzqsdk/design';
 import { throttle } from '@common/utils/throttle-debounce';
 
 class PhoneInputPC extends React.Component {

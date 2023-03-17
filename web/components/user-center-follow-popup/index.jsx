@@ -1,9 +1,9 @@
 import React from 'react';
 import styles from './index.module.scss';
-import { Dialog, Divider } from '@discuzq/design';
+import { Dialog, Divider } from '@discuzqsdk/design';
 import UserCenterFollows from '@components/user-center-follow';
 import { noop } from '@components/thread/utils';
-import Router from '@discuzq/sdk/dist/router';
+import Router from '@discuzqsdk/sdk/dist/router';
 import ReactDOM from 'react-dom';
 
 /**
