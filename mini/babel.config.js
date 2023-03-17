@@ -10,9 +10,9 @@ module.exports = {
   ],
   plugins: [
     [
-      "@discuzq/discuz-babel-plugin-import",
+      "@discuzqsdk/discuz-babel-plugin-import",
       {
-        "libraryName": "@discuzq/design",
+        "libraryName": "@discuzqsdk/design",
         "libraryDirectory": "dist-pure/components"
       }
     ]

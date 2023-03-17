@@ -1,4 +1,4 @@
-import {readGoodsAnalysis} from '@discuzq/sdk/dist/api/content/read-goodsanalysis';
+import {readGoodsAnalysis} from '@discuzqsdk/sdk/dist/api/content/read-goodsanalysis';
 
 /**
  * 获取商品信息

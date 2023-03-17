@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import Popup from '@discuzq/design/dist/components/popup/index';
-import Button from '@discuzq/design/dist/components/button/index';
-import Input from '@discuzq/design/dist/components/input/index';
-import Toast from '@discuzq/design/dist/components/toast/index';
+import Popup from '@discuzqsdk/design/dist/components/popup/index';
+import Button from '@discuzqsdk/design/dist/components/button/index';
+import Input from '@discuzqsdk/design/dist/components/input/index';
+import Toast from '@discuzqsdk/design/dist/components/toast/index';
 import { View, Text } from '@tarojs/components';
 import styles from './index.module.scss';
 import className from 'classnames';
@@ -25,7 +25,7 @@ const InputPop = (props) => {
       setMaxLength(spot + 3);
     } else {
       setMaxLength(7);
-    }    
+    }
     setValue( arr ? arr[0] : '');
     setRefresh(!refresh);
   };

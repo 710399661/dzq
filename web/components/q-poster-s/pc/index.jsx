@@ -1,7 +1,7 @@
 import React, { useEffect }  from 'react';
 import styles from './index.module.scss';
-import Router from '@discuzq/sdk/dist/router';
-import { Flex, Spin, Divider, Toast, Icon, Button, ImagePreviewer } from '@discuzq/design';
+import Router from '@discuzqsdk/sdk/dist/router';
+import { Flex, Spin, Divider, Toast, Icon, Button, ImagePreviewer } from '@discuzqsdk/design';
 import { readThreadPoster } from '@server';
 import { Carousel } from '@arco-design/web-react';
 // 引入

@@ -3,7 +3,7 @@ import { inject } from 'mobx-react';
 import Taro, { getCurrentInstance } from '@tarojs/taro';
 import Wallet from '../../layout/wallet/index';
 import { readWalletUser } from '@server';
-import Toast from '@discuzq/design/dist/components/toast/index';
+import Toast from '@discuzqsdk/design/dist/components/toast/index';
 
 class WalletPage extends React.Component {
   constructor(props) {

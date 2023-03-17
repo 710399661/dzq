@@ -1,9 +1,9 @@
 import React from 'react';
 import styles from './index.module.scss';
-import Icon from '@discuzq/design/dist/components/icon/index';
+import Icon from '@discuzqsdk/design/dist/components/icon/index';
 import { inject, observer } from 'mobx-react';
 import { View, Text, Image, Button } from '@tarojs/components';
-import Router from '@discuzq/sdk/dist/router';
+import Router from '@discuzqsdk/sdk/dist/router';
 import SharePopup from '../thread/share-popup';
 import isWeiXin from '@common/utils/is-weixin';
 import { get } from '@common/utils/get';
@@ -11,7 +11,7 @@ import { get } from '@common/utils/get';
 // import joinLogoImg from '../../../../web/public/dzq-img/join-banner-bg.png';
 import { numberFormat } from '@common/utils/number-format';
 import SiteShare from '../site-share';
-import Toast from '@discuzq/design/dist/components/toast';
+import Toast from '@discuzqsdk/design/dist/components/toast';
 import Taro from '@tarojs/taro';
 import goToLoginPage from '@common/utils/go-to-login-page';
 // 搜索
@@ -228,7 +228,7 @@ class HomeHeader extends React.Component {
               />
             </View>
           )*/}
-          
+
           <View className={styles.gao}>
             <View className={styles.logoimg}>
               <Image

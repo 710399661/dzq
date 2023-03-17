@@ -176,21 +176,21 @@ class IndexH5Page extends React.Component {
         {activeCategoryId === 'all' && <QPoster />}
 
         <View style={{ display: isClickTab ? 'none' : 'block' }}>
-          {this.renderHeaderContent()}
+          {/*{this.renderHeaderContent()}*/}
 
-          {!this.isNormal ? (
-            <ThreadList data={TwoDThreads} isClickTab={isClickTab} wholePageIndex={currentPage - 1} />
-          ) : (
-            pageData?.map((item, index) => (
-              <ThreadContent
-                key={`${item.threadId}-${item.updatedAt}-${item._time}`}
-                showBottomStyle={index !== pageData.length - 1}
-                data={item}
-                className={styles.listItem}
-                enableCommentList={true}
-              />
-            ))
-          )}
+          {/*{!this.isNormal ? (*/}
+          {/*  // <ThreadList data={TwoDThreads} isClickTab={isClickTab} wholePageIndex={currentPage - 1} />*/}
+          {/*// ) : (*/}
+          {/*  // pageData?.map((item, index) => (*/}
+          {/*  //   <ThreadContent*/}
+          {/*  //     key={`${item.threadId}-${item.updatedAt}-${item._time}`}*/}
+          {/*  //     showBottomStyle={index !== pageData.length - 1}*/}
+          {/*  //     data={item}*/}
+          {/*  //     className={styles.listItem}*/}
+          {/*  //     enableCommentList={true}*/}
+          {/*  //   />*/}
+          {/*  // ))*/}
+          {/*// )}*/}
         </View>
         <FilterView
           data={currentCategories}
