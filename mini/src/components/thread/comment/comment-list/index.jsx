@@ -1,7 +1,7 @@
 import React from 'react';
 import { inject, observer } from 'mobx-react';
 import Taro from '@tarojs/taro';
-import Toast from '@discuzq/design/dist/components/toast';
+import Toast from '@discuzqsdk/design/dist/components/toast';
 import CommentList from '@layout/thread/components/comment-list/index';
 import AboptPopup from '@layout/thread/components/abopt-popup';
 import { View } from '@tarojs/components'
@@ -18,7 +18,7 @@ import Operate from '../operate';
 /**
  * 评论列表
  * 移动端不需要回复按钮 - disabledReply={true}
- * */ 
+ * */
 @inject('index')
 @inject('comment')
 @inject('user')

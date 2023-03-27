@@ -18,11 +18,11 @@
  *
  */
 import React, { Component } from 'react';
-import { Icon } from '@discuzq/design';
+import { Icon } from '@discuzqsdk/design';
 import { inject, observer } from 'mobx-react';
 import classNames from 'classnames';
 import styles from './index.module.scss';
-import Router from '@discuzq/sdk/dist/router';
+import Router from '@discuzqsdk/sdk/dist/router';
 import Avatar from '@components/avatar';
 
 import { diffDate } from '@common/utils/diff-date';

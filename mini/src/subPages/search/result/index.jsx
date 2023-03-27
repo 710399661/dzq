@@ -2,7 +2,7 @@ import React from 'react';
 import { inject, observer } from 'mobx-react';
 import IndexH5Page from '@layout/search/result';
 import { readUsersList, readTopicsList, readThreadList } from '@server';
-import Toast from '@discuzq/design/dist/components/toast/index';
+import Toast from '@discuzqsdk/design/dist/components/toast/index';
 import Page from '@components/page';
 import { getCurrentInstance } from '@tarojs/taro';
 
@@ -43,8 +43,8 @@ class Index extends React.Component {
   dispatch = async (type, data = '') => {
     const { search } = this.props;
 
-    search.resetSearchData(); 
-    
+    search.resetSearchData();
+
     search.getSearchData({ search: data, type: 1 });
   }
 

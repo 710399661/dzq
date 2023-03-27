@@ -1,4 +1,4 @@
-import {updateAvatar} from '@discuzq/sdk/dist/api/user/update-avatar';
+import {updateAvatar} from '@discuzqsdk/sdk/dist/api/user/update-avatar';
 
 
 export default async function _updateAvatar(opts, ctx) {

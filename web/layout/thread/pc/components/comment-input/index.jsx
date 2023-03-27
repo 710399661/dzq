@@ -1,5 +1,5 @@
 import React, { createRef, useEffect, useState, Fragment, useCallback } from 'react';
-import { Textarea, Toast, Divider, Button, Icon } from '@discuzq/design';
+import { Textarea, Toast, Divider, Button, Icon } from '@discuzqsdk/design';
 import styles from './index.module.scss';
 import { readEmoji } from '@common/server';
 
