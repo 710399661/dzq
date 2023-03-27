@@ -36,7 +36,7 @@
     "@discuzqsdk/plugin-center": "2.3.19",
     "@discuzqsdk/sdk": "1.3.17",
     "@discuzqsdk/theme": "1.3.8",
-    "@discuzqsdk/vditor": "1.3.8",
+    "@discuzqsdk/vditor": "1.3.9",
     "@tarojs/components": "3.2.2",
     "@tarojs/react": "3.2.2",
     "@tarojs/runtime": "3.2.2",
