@@ -1,6 +1,6 @@
 import React from 'react';
 import { withRouter } from 'next/router';
-import { RichText } from '@discuzq/design';
+import { RichText } from '@discuzqsdk/design';
 import styles from './index.module.scss';
 import s9e from '@common/utils/s9e';
 import xss from '@common/utils/xss';

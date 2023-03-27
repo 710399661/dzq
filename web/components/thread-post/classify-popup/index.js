@@ -2,7 +2,7 @@
  * 分类弹出层
  */
 import React, { useState, useEffect } from 'react'; // 性能优化的
-import { Popup, Button, Icon } from '@discuzq/design'; // 原来就有的封装
+import { Popup, Button, Icon } from '@discuzqsdk/design'; // 原来就有的封装
 import styles from './index.module.scss'; // 私有样式
 import PropTypes from 'prop-types'; // 类型拦截
 import typeofFn from '@common/utils/typeof';

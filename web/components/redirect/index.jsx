@@ -1,5 +1,5 @@
 import React from 'react';
-import Router from '@discuzq/sdk/dist/router';
+import Router from '@discuzqsdk/sdk/dist/router';
 
 const noop = () => {};
 
