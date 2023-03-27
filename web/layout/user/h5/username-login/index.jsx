@@ -1,7 +1,7 @@
 import React from 'react';
 import { inject, observer } from 'mobx-react';
 import { withRouter } from 'next/router';
-import { Input, Button, Toast, Icon } from '@discuzq/design';
+import { Input, Button, Toast, Icon } from '@discuzqsdk/design';
 import layout from './index.module.scss';
 import HomeHeader from '@components/home-header';
 import Header from '@components/header';

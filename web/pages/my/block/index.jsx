@@ -2,7 +2,7 @@ import React from 'react';
 import { inject, observer, Observer, useStore } from 'mobx-react';
 import IndexH5Page from '@layout/my/block/h5';
 import IndexPCPage from '@layout/my/block/pc';
-import { Toast } from '@discuzq/design';
+import { Toast } from '@discuzqsdk/design';
 import ViewAdapter from '@components/view-adapter';
 
 import HOCFetchSiteData from '@middleware/HOCFetchSiteData';

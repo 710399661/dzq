@@ -1,7 +1,7 @@
 import React from 'react';
 import styles from './index.module.scss';
 import Header from '@components/header';
-import { Toast } from '@discuzq/design';
+import { Toast } from '@discuzqsdk/design';
 import HOCFetchSiteData from '@middleware/HOCFetchSiteData';
 import { inject, observer } from 'mobx-react';
 
