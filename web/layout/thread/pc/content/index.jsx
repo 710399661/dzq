@@ -139,6 +139,8 @@ const RenderThreadContent = (inject('index', 'site', 'user', 'thread', 'plugin')
 
   const { tipList, isAnonymous } = threadStore?.threadData || {};
 
+ console.log(site.webConfig.setSite)
+
   return (
     <div className={`${topic.container}`}>
       <div className={topic.header}>
@@ -302,6 +304,7 @@ const RenderThreadContent = (inject('index', 'site', 'user', 'thread', 'plugin')
         )}
 
         {/* 商品 */}
+
 		{site.webConfig.setSite.siteShop[0].value && (
 		    <>
 				{parseContent.GOODS && (
@@ -377,6 +380,7 @@ const RenderThreadContent = (inject('index', 'site', 'user', 'thread', 'plugin')
         )}
 
         {/* 帖子付费：不能免费查看付费帖 && 需要付费 && 不是作者 && 没有付费 */}
+
 		{site.webConfig.setSite.sitePay[0].value && (
 		    <>
 				{!canFreeViewPost && isThreadPay && !isSelf && !isPayed && (
@@ -391,7 +395,9 @@ const RenderThreadContent = (inject('index', 'site', 'user', 'thread', 'plugin')
 				)}
 			</>
 		)}
+
 		{/* 打赏 产品说web端全部放开，直接显示 */}
+
 		{site.webConfig.setSite.siteRewards[0].value && (
 		  <div className={topic.rewardButton}>
 		  	<Button onClick={onRewardClick} className={topic.rewardButton} type="primary" size="large">
