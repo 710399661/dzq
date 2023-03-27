@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Toast, Popup, Button, Input, Slider } from '@discuzq/design';
+import { Toast, Popup, Button, Input, Slider } from '@discuzqsdk/design';
 import { debounce, throttle } from '@common/utils/throttle-debounce';
 import styles from './index.module.scss';
 

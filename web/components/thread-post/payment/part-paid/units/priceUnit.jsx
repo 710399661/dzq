@@ -1,7 +1,7 @@
 import React from 'react';
 import { inject, observer } from 'mobx-react';
 import Unit from '@components/thread-post/payment/part-paid/units/unit';
-import { Input } from '@discuzq/design';
+import { Input } from '@discuzqsdk/design';
 
 const PriceUnit = inject('threadPost')(observer(({ ...props }) => {
   const { threadPost } = props;

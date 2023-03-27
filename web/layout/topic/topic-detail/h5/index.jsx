@@ -6,9 +6,9 @@ import BaseLayout from '@components/base-layout';
 import NoData from '@components/no-data';
 import DetailsHeader from './components/details-header';
 import ThreadContent from '@components/thread';
-import h5Share from '@discuzq/sdk/dist/common_modules/share/h5';
+import h5Share from '@discuzqsdk/sdk/dist/common_modules/share/h5';
 import goToLoginPage from '@common/utils/go-to-login-page';
-import { Toast } from '@discuzq/design';
+import { Toast } from '@discuzqsdk/design';
 import BottomView from '@components/list/BottomView';
 
 @inject('site')
