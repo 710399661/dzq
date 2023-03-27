@@ -1,6 +1,6 @@
 import React, { createRef, Fragment } from 'react';
 import { inject, observer, Observer } from 'mobx-react';
-import { Icon, Tabs, Spin } from '@discuzqsdk/design';
+import { Icon, Tabs, Spin } from '@discuzq/design';
 // import ThreadContent from '@components/thread';
 //引入头部
 import QHomeHeader from '@components/q-home-header';

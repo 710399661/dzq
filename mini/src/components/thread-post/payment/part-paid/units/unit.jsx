@@ -1,7 +1,7 @@
 import React from 'react';
 import { View } from '@tarojs/components';
 import styles from '@components/thread-post/payment/index.module.scss';
-import { Divider } from '@discuzqsdk/design';
+import { Divider } from '@discuzq/design';
 
 // 容器
 const Unit = ({ children, title, desc, rightActionRender = null, withoutDivider = false }) => (

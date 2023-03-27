@@ -2,7 +2,7 @@ import React, { Component } from 'react';
 import styles from './index.module.scss';
 import Avatar from '@components/avatar';
 import UserCenterHeaderImage from '@components/user-center-header-images';
-import { Icon, Input, Toast } from '@discuzqsdk/design';
+import { Icon, Input, Toast } from '@discuzq/design';
 import { inject, observer } from 'mobx-react';
 import { USER_IMAGE_TYPES } from '@common/constants/user-center-image-pattern';
 import { fixImageOrientation } from '@common/utils/exif';

@@ -1,5 +1,5 @@
 import { inject, observer } from 'mobx-react';
-import { Checkbox } from '@discuzqsdk/design';
+import { Checkbox } from '@discuzq/design';
 import React from 'react';
 
 const SelectAll = inject('threadPost')(

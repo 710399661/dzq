@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text } from '@tarojs/components';
-import { Icon } from '@discuzqsdk/design';
+import { Icon } from '@discuzq/design';
 import classNames from 'classnames';
 import styles from '../index.module.scss';
 

@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { Progress } from '@discuzqsdk/design';
+import { Progress } from '@discuzq/design';
 
 import styles from './index.module.scss';
 

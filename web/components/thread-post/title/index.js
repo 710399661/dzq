@@ -6,7 +6,7 @@
  * @prop {function} onChange change事件，输出当前标题值
  */
 import React, { memo, useState, useEffect } from 'react';
-import { Input } from '@discuzqsdk/design';
+import { Input } from '@discuzq/design';
 import styles from './index.module.scss';
 
 import PropTypes from 'prop-types';

@@ -1,6 +1,6 @@
 import React from 'react';
 import classnames from 'classnames';
-import { Checkbox } from '@discuzqsdk/design';
+import { Checkbox } from '@discuzq/design';
 import styles from '../index.module.scss';
 
 export default class ShopProductItemWebInstance extends React.Component {

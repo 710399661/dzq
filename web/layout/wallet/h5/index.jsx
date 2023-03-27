@@ -1,7 +1,7 @@
 import React from 'react';
 import { inject, observer } from 'mobx-react';
 import { withRouter } from 'next/router';
-import { Tabs, Icon, Button, Toast } from '@discuzqsdk/design';
+import { Tabs, Icon, Button, Toast } from '@discuzq/design';
 import WalletInfo from './components/wallet-info/index';
 import IncomeList from './components/income-list/index';
 import PayList from './components/pay-list/index';

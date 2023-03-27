@@ -2,9 +2,9 @@ import React from 'react';
 import { inject, observer } from 'mobx-react';
 import styles from './index.module.scss';
 import Header from '@components/header';
-import {Button} from '@discuzqsdk/design';
+import {Button} from '@discuzq/design';
 import isServer from '@common/utils/is-server';
-import Router from '@discuzqsdk/sdk/dist/router';
+import Router from '@discuzq/sdk/dist/router';
 import Copyright from '@components/copyright';
 import { ERROR_PAGE_TIPS } from '@common/constants/site';
 

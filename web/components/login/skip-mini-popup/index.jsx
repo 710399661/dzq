@@ -1,5 +1,5 @@
 import React from 'react';
-import { Icon, Popup, Button } from '@discuzqsdk/design';
+import { Icon, Popup, Button } from '@discuzq/design';
 import styles from './index.module.scss';
 
 const SkipMiniPopup = (props) => {

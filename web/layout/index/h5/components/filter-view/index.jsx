@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Button, Icon, Popup, Flex } from '@discuzqsdk/design';
+import { Button, Icon, Popup, Flex } from '@discuzq/design';
 import { noop } from '@components/thread/utils';
 import { substr } from '@common/utils/substr';
 import filterData from './data';

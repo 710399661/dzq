@@ -1,5 +1,5 @@
 import React from 'react';
-import { Spin } from '@discuzqsdk/design';
+import { Spin } from '@discuzq/design';
 import styles from './index.module.scss';
 
 /**

@@ -1,9 +1,9 @@
 import React from 'react';
 import styles from './index.module.scss';
-import {Icon,Button} from '@discuzqsdk/design'
+import {Icon,Button} from '@discuzq/design'
 import Header from '@components/header';
 import Copyright from '@components/copyright';
-import Router from '@discuzqsdk/sdk/dist/router';
+import Router from '@discuzq/sdk/dist/router';
 
 export default function ErrorPage() {
 

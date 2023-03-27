@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from './index.module.scss';
-import { Icon } from '@discuzqsdk/design';
+import { Icon } from '@discuzq/design';
 
 class ToolsCategory extends React.Component {
   render() {

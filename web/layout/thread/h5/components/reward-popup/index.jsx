@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Popup, Button, Input, Divider, Toast } from '@discuzqsdk/design';
+import { Popup, Button, Input, Divider, Toast } from '@discuzq/design';
 import styles from './index.module.scss';
 import className from 'classnames';
 import browser from '@common/utils/browser';

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Popup, Button } from '@discuzqsdk/design';
+import { Popup, Button } from '@discuzq/design';
 import styles from './index.module.scss';
 
 const deletePop = (props) => {

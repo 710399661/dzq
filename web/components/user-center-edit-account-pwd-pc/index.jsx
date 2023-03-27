@@ -1,8 +1,8 @@
 import React, { Component } from 'react';
 import styles from './index.module.scss';
-import { Spin, Input, Icon, Dialog, Toast, Button } from '@discuzqsdk/design';
+import { Spin, Input, Icon, Dialog, Toast, Button } from '@discuzq/design';
 import { inject, observer } from 'mobx-react';
-import Router from '@discuzqsdk/sdk/dist/router';
+import Router from '@discuzq/sdk/dist/router';
 import { trimLR } from '@common/utils/get-trimly.js';
 import throttle from '@common/utils/thottle.js';
 import classNames from 'classnames';

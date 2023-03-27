@@ -1,6 +1,6 @@
 import React from 'react';
 import { inject, observer } from 'mobx-react';
-import Spin from '@discuzqsdk/design/dist/components/spin/index';
+import Spin from '@discuzq/design/dist/components/spin/index';
 import { View } from '@tarojs/components';
 import List from '@components/list';
 import { createFollow, deleteFollow, getUserFans } from '@server';
@@ -8,7 +8,7 @@ import { get } from '@common/utils/get';
 import deepClone from '@common/utils/deep-clone';
 import NoData from '@components/no-data';
 import classnames from 'classnames';
-import Toast from '@discuzqsdk/design/dist/components/toast/index';
+import Toast from '@discuzq/design/dist/components/toast/index';
 import UserCenterFriends from '../user-center-friends';
 import styles from './index.module.scss';
 import { followerAdapter } from './adapter';

@@ -1,8 +1,8 @@
 import React from 'react';
-import { Toast, Button, Input, Dialog, Icon } from '@discuzqsdk/design';
+import { Toast, Button, Input, Dialog, Icon } from '@discuzq/design';
 import styles from './PluginDevelopTools.module.scss';
 import { inject, observer } from 'mobx-react';
-import DZQPluginCenter from '@discuzqsdk/plugin-center';
+import DZQPluginCenter from '@discuzq/plugin-center';
 
 @inject('plugin')
 @observer

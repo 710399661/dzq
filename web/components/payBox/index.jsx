@@ -5,7 +5,7 @@ import EventEmitter from 'eventemitter3';
 import { get } from '@common/utils/get';
 import H5PayBox from './h5';
 import PCPayBox from './pc';
-import { Toast } from '@discuzqsdk/design';
+import { Toast } from '@discuzq/design';
 import LoginHelper from '@common/utils/login-helper';
 
 class PayBoxEmitter extends EventEmitter {}

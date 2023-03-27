@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import { Icon } from '@discuzqsdk/design';
+import { Icon } from '@discuzq/design';
 import styles from './index.module.scss';
 import classNames from 'classnames';
 export default class index extends Component {

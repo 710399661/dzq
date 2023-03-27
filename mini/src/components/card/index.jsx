@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { View, Button } from '@tarojs/components'
-import { Checkbox } from '@discuzqsdk/design';
+import { Checkbox } from '@discuzq/design';
 import styles from './index.module.scss'
 import Card from './card';
 import { saveToAlbum } from './utils'
