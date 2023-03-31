@@ -15,6 +15,8 @@ import PcBodyWrap from '../components/pc-body-wrap';
 
 import { MOBILE_LOGIN_STORE_ERRORS } from '@common/store/login/mobile-login-store';
 
+import CryptoJS from 'crypto-js';
+
 @inject('site')
 @inject('user')
 @inject('thread')
@@ -22,12 +24,24 @@ import { MOBILE_LOGIN_STORE_ERRORS } from '@common/store/login/mobile-login-stor
 @inject('commonLogin')
 @observer
 class UsernameH5Login extends React.Component {
+
+
   handleUsernameChange = (e) => {
+    const { setSite } = this.props.site.webConfig;
+    const { loginaes } = setSite;
     this.props.userLogin.username = e.target.value;
+    // if (loginaes){
+    //   this.props.userLogin.username = this.AES_Decrypt(this.props.userLogin.username);
+    // }
   };
 
   handlePasswordChange = (e) => {
+    const { setSite } = this.props.site.webConfig;
+    const { loginaes } = setSite;
     this.props.userLogin.password = e.target.value;
+    // if (loginaes){
+    //   this.props.userLogin.password = this.AES_Decrypt(this.props.userLogin.password);
+    // }
   };
 
   componentWillUnmount() {
@@ -103,6 +117,14 @@ class UsernameH5Login extends React.Component {
         return;
       }
       commonLogin.loginLoading = false;
+      const { setSite } = this.props.site.webConfig;
+      const { loginaes,aesKey,aesIv } = setSite;
+      if (loginaes){
+        this.props.userLogin.loginaes = loginaes;
+        this.props.userLogin.aesKey = CryptoJS.enc.Utf8.parse(aesKey);
+        this.props.userLogin.aesIv = CryptoJS.enc.Utf8.parse(aesIv);
+      }
+
       const resp = await this.props.userLogin.login();
       commonLogin.loginLoading = true;
       const uid = get(resp, 'data.uid', '');
