@@ -121,6 +121,7 @@ class CommentList extends React.Component {
     const needLikeNum = redPacketData?.likenum;
     const curLikeNum = this.props?.data?.likeCount;
     const isCommenter = this.props?.data?.userId === this.props?.user?.userInfo?.id;
+    const { site } = this.props;
 
     return (
       <View className={styles.commentList}>
