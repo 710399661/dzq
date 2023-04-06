@@ -3,7 +3,7 @@ import { usernameLogin } from '@server';
 import { get } from '../../utils/get';
 import setAccessToken from '../../utils/set-access-token';
 import { checkUserStatus } from '@common/store/login/util';
-
+import CryptoJS from 'crypto-js';
 
 export const NEED_BIND_WEIXIN_FLAG = -8000;
 export const NEED_BIND_PHONE_FLAG = -8001;
@@ -12,10 +12,22 @@ export default class UserLoginStore {
   @observable username = '';
   @observable password = '';
   @observable sessionToken = '';
+  @observable loginaes = false;
+  @observable aesKey = '';
+  @observable aesIv = '';
 
   // 是否信息填写完毕
   @computed get isInfoComplete() {
     return this.username && this.password;
+  }
+
+  Encrypt = (str) => {
+    let encrypted = CryptoJS.AES.encrypt(str, this.aesKey, {
+      iv: this.aesIv,
+      mode: CryptoJS.mode.CBC,
+      padding: CryptoJS.pad.Pkcs7
+    })
+    return encrypted.toString()
   }
 
   // 重置参数
@@ -41,6 +53,14 @@ export default class UserLoginStore {
         password: this.password,
         type: 'mobilebrowser_username_login',
       };
+
+
+      if (this.loginaes){
+        data.username = this.Encrypt(data.username);
+        data.password = this.Encrypt(data.password);
+      }
+
+      console.log(data)
 
       if (this.sessionToken) {
         data.sessionToken = this.sessionToken;
@@ -97,4 +117,6 @@ export default class UserLoginStore {
       };
     }
   }
+
+
 }
