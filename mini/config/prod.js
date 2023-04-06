@@ -110,7 +110,7 @@ module.exports = {
               discuzq: {
                 name: 'discuzq',
                 test: module => {
-                  return /@discuzq[\\/][a-z]+/.test(module.context);
+                  return /@discuzqsdk[\\/][a-z]+/.test(module.context);
                 },
                 priority: 900,
               },
