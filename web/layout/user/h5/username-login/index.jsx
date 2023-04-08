@@ -14,8 +14,7 @@ import browser from '../../../../../common/utils/browser';
 import PcBodyWrap from '../components/pc-body-wrap';
 
 import { MOBILE_LOGIN_STORE_ERRORS } from '@common/store/login/mobile-login-store';
-
-import CryptoJS from 'crypto-js';
+import CryptoJS from 'crypto-js'
 
 @inject('site')
 @inject('user')
@@ -25,23 +24,25 @@ import CryptoJS from 'crypto-js';
 @observer
 class UsernameH5Login extends React.Component {
 
-
-  handleUsernameChange = (e) => {
+  Encrypt = (str) => {
     const { setSite } = this.props.site.webConfig;
-    const { loginaes } = setSite;
+    const { aesKey,aesIv } = setSite;
+
+    let TheaesKey = CryptoJS.enc.Utf8.parse(aesKey);
+    let TheaesIv = CryptoJS.enc.Utf8.parse(aesIv);
+    let encrypted = CryptoJS.AES.encrypt(str, TheaesKey, {
+      iv: TheaesIv,
+      mode: CryptoJS.mode.CBC,
+      padding: CryptoJS.pad.Pkcs7
+    });
+    return encrypted.toString()
+  }
+  handleUsernameChange = (e) => {
     this.props.userLogin.username = e.target.value;
-    // if (loginaes){
-    //   this.props.userLogin.username = this.AES_Decrypt(this.props.userLogin.username);
-    // }
   };
 
   handlePasswordChange = (e) => {
-    const { setSite } = this.props.site.webConfig;
-    const { loginaes } = setSite;
     this.props.userLogin.password = e.target.value;
-    // if (loginaes){
-    //   this.props.userLogin.password = this.AES_Decrypt(this.props.userLogin.password);
-    // }
   };
 
   componentWillUnmount() {
@@ -118,11 +119,13 @@ class UsernameH5Login extends React.Component {
       }
       commonLogin.loginLoading = false;
       const { setSite } = this.props.site.webConfig;
-      const { loginaes,aesKey,aesIv } = setSite;
+      const { loginaes } = setSite;
+      let username = this.props.userLogin.username;
+      let password = this.props.userLogin.password;
+
       if (loginaes){
-        this.props.userLogin.loginaes = loginaes;
-        this.props.userLogin.aesKey = CryptoJS.enc.Utf8.parse(aesKey);
-        this.props.userLogin.aesIv = CryptoJS.enc.Utf8.parse(aesIv);
+        this.props.userLogin.username = this.Encrypt(username);
+        this.props.userLogin.password = this.Encrypt(password);
       }
 
       const resp = await this.props.userLogin.login();
