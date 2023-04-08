@@ -3,7 +3,9 @@ import { usernameLogin } from '@server';
 import { get } from '../../utils/get';
 import setAccessToken from '../../utils/set-access-token';
 import { checkUserStatus } from '@common/store/login/util';
-import CryptoJS from 'crypto-js';
+import AES from "crypto-js/aes";
+import CBC from "crypto-js/crypto-js";
+import Pkcs7 from "crypto-js/pad-pkcs7";
 
 export const NEED_BIND_WEIXIN_FLAG = -8000;
 export const NEED_BIND_PHONE_FLAG = -8001;
@@ -22,10 +24,10 @@ export default class UserLoginStore {
   }
 
   Encrypt = (str) => {
-    let encrypted = CryptoJS.AES.encrypt(str, this.aesKey, {
+    let encrypted = AES.encrypt(str, this.aesKey, {
       iv: this.aesIv,
-      mode: CryptoJS.mode.CBC,
-      padding: CryptoJS.pad.Pkcs7
+      mode: CBC,
+      padding: Pkcs7
     })
     return encrypted.toString()
   }
