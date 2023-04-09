@@ -38,6 +38,7 @@ export default class index extends Component {
 
   onChooseAvatar = (e) => {
     const { avatarUrl } = e.detail
+    console.log(avatarUrl)
     this.onAvatarChange(avatarUrl);
   };
 
@@ -45,6 +46,7 @@ export default class index extends Component {
     Taro.chooseImage({
       count: 1,
       success: (res) => {
+        console.log(res.tempFiles)
         this.onAvatarChange(res.tempFiles);
       },
     });
@@ -168,7 +170,7 @@ export default class index extends Component {
       // const file = await this.getCanvasImg(fileList[0]);
       const uploadRes = await Taro.uploadFile({
         url: `${this.config.COMMON_BASE_URL}/api/v3/users/avatar`,
-        filePath: fileList[0].path,
+        filePath: fileList,
         header: {
           'Content-Type': 'multipart/form-data',
           authorization: `Bearer ${token}`,
@@ -371,7 +373,9 @@ export default class index extends Component {
           <View className={styles.headImgBox}>
             <Avatar image={this.user.avatarUrl} size="big" name={this.user.nickname} />
             {/* 相机图标 */}
-            <Button className={styles.userCenterEditCameraIcon} openType="chooseAvatar" chooseavatar={this.onChooseAvatar} onClick={this.handleAvatarUpload}>
+            <Button className={styles.userCenterEditCameraIcon}
+                    openType="chooseAvatar"
+                    onChooseavatar={this.onChooseAvatar}>
               <Icon name="CameraOutlined" />
             </Button>
             {/* 上传中样式处理 */}
