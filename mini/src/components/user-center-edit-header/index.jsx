@@ -5,6 +5,7 @@ import Avatar from '@components/avatar';
 import UserCenterHeaderImage from '@components/user-center-header-images';
 import Icon from '@discuzqsdk/design/dist/components/icon/index';
 import Input from '@discuzqsdk/design/dist/components/input/index';
+import Button from '@discuzqsdk/design/dist/components/input/index';
 import { inject, observer } from 'mobx-react';
 import { ACCEPT_IMAGE_TYPES } from '@common/constants/thread-post';
 import { View, Text, Canvas } from '@tarojs/components';
@@ -34,6 +35,11 @@ export default class index extends Component {
     this.user = this.props.user || {};
     this.hiddenElement = React.createRef();
   }
+
+  onChooseAvatar = (e) => {
+    const { avatarUrl } = e.detail
+    this.onAvatarChange(avatarUrl);
+  };
 
   handleAvatarUpload = () => {
     Taro.chooseImage({
@@ -365,9 +371,9 @@ export default class index extends Component {
           <View className={styles.headImgBox}>
             <Avatar image={this.user.avatarUrl} size="big" name={this.user.nickname} />
             {/* 相机图标 */}
-            <View className={styles.userCenterEditCameraIcon} onClick={this.handleAvatarUpload}>
+            <Button className={styles.userCenterEditCameraIcon} openType="chooseAvatar" chooseavatar={this.onChooseAvatar} onClick={this.handleAvatarUpload}>
               <Icon name="CameraOutlined" />
-            </View>
+            </Button>
             {/* 上传中样式处理 */}
             {isUploadAvatarUrl && (
               <View className={styles.uploadAvatar}>
