@@ -25,7 +25,14 @@ export default class index extends Component {
   };
 
   handleChangeNewUserName = (e) => {
-    this.props.user.editUserName = e.target.value;
+    if (e.target.value){
+      this.props.user.editUserName = e.target.value;
+    }
+  };
+
+  handleInputNickName = (e) => {
+    const { value } = e.detail;
+    this.props.user.editUserName = value;
   };
 
   handleSubmit = async () => {
@@ -66,6 +73,8 @@ export default class index extends Component {
             <View className={styles.labelValue}>
               <Input
                 value={editUserName}
+                miniType="nickname"
+                onInput={this.handleInputNickName}
                 onChange={this.handleChangeNewUserName}
                 placeholder="请输入新用户名"
                 maxLength={30}

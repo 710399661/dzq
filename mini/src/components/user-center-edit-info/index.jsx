@@ -65,6 +65,12 @@ class index extends Component {
   handleChangeNickName = (e) => {
     const { value } = e.target;
     this.props.user.editNickName = value;
+
+  };
+
+  handleInputNickName = (e) => {
+    const { value } = e.detail;
+    this.props.user.editNickName = value;
   };
 
   handleBlurNickName = (e) => {
@@ -149,6 +155,8 @@ class index extends Component {
               focus
               maxLength={10}
               value={this.user.editNickName}
+              miniType="nickname"
+              onInput={this.handleInputNickName}
               onChange={this.handleChangeNickName}
               onBlur={this.handleBlurNickName}
             />
