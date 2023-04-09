@@ -615,7 +615,7 @@ class CommentH5Page extends React.Component {
             <View className={classNames(styles.inputFooterContainer, this.state.showCommentInput && styles.zindex)}>
               <View className={classNames(styles.inputFooter, this.state.showCommentInput && styles.zindex)}>
                 {/* 评论区触发 */}
-                {site.webConfig.setSite.siteComment[2].value && (
+                {this.props.site.webConfig.setSite.siteComment[2].value && (
                   <View className={footer.inputClick} onClick={() => this.onInputClick()}>
                     <Input
                       className={footer.input}
