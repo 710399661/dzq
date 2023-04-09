@@ -5,7 +5,7 @@ import Avatar from '@components/avatar';
 import UserCenterHeaderImage from '@components/user-center-header-images';
 import Icon from '@discuzqsdk/design/dist/components/icon/index';
 import Input from '@discuzqsdk/design/dist/components/input/index';
-import Button from '@discuzqsdk/design/dist/components/input/index';
+import Button from '@discuzqsdk/design/dist/components/button/index';
 import { inject, observer } from 'mobx-react';
 import { ACCEPT_IMAGE_TYPES } from '@common/constants/thread-post';
 import { View, Text, Canvas } from '@tarojs/components';
