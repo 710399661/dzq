@@ -847,17 +847,20 @@ class ThreadAction extends ThreadStore {
   async queryTipList(params) {
     const res = await readLikedUsers({ params: { ...params, perPage: 300 } });
     let resList = res.data?.pageData?.list;
-    resList = resList.filter(i => i.type === 3);
 
-    const filterObj = {};
-    resList = resList.reduce((cur, next) => {
-      console.log(next);
-      filterObj[next.userId] ? "" : filterObj[next.userId] = true && cur.push(next);
-      return cur;
-    }, [])
+    if (resList){
+      resList = resList.filter(i => i.type === 3);
+
+      const filterObj = {};
+      resList = resList.reduce((cur, next) => {
+        console.log(next);
+        filterObj[next.userId] ? "" : filterObj[next.userId] = true && cur.push(next);
+        return cur;
+      }, [])
 
 
-    this.threadData = { ...this.threadData, tipList: resList.slice(0, 32) || [] }
+      this.threadData = { ...this.threadData, tipList: resList.slice(0, 32) || [] }
+    }
   }
 
 }

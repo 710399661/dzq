@@ -32,6 +32,7 @@ class CommentList extends React.Component {
       isShowOne: this.props.isShowOne || false, // 是否只显示一条评论回复
     };
     this.needReply = this.props?.data?.lastThreeComments; // 评论的回复
+
   }
 
   toCommentDetail = (data) => {
@@ -121,7 +122,7 @@ class CommentList extends React.Component {
     const needLikeNum = redPacketData?.likenum;
     const curLikeNum = this.props?.data?.likeCount;
     const isCommenter = this.props?.data?.userId === this.props?.user?.userInfo?.id;
-    const { site } = this.props;
+    const { site } = this.props
 
     return (
       <View className={styles.commentList}>
