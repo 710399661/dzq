@@ -66,6 +66,11 @@ class HomeHeader extends React.Component {
     return bgColor ? { background: bgColor } : { background: '#2469f6' };
   }
 
+  getStatusBarHeightStyle() {
+    const menuButtonBottom = wx?.getMenuButtonBoundingClientRect()?.bottom || 0
+    return { height: menuButtonBottom + 4 + 'px'}
+  }
+
   getLogo() {
     const joinLogoImg = 'https://imgcache.qq.com/operation/dianshi/other/join-banner-bg.be07bc0bef2342ec905cefd82b2c4a0048adfa50.png';
     const logoImg = 'https://imgcache.qq.com/operation/dianshi/other/admin-logo-x2.8fa268b8494228cc8187ebd3dfded18ff7463e1a.png';
@@ -193,7 +198,7 @@ class HomeHeader extends React.Component {
             ${styles.container}
             ${mode ? styles[`container_mode_${mode}`] : ''}
           `}
-          style={{ ...style, ...this.getBgHeaderStyle(bgColor) }}
+          style={{ ...style, ...this.getBgHeaderStyle(bgColor), ...this.getStatusBarHeightStyle() }}
         >
           {hideInfo && mode !== 'join' && (
             <View className={styles.topBar}>
