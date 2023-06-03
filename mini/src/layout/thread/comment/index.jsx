@@ -611,21 +611,20 @@ class CommentH5Page extends React.Component {
             </View>
             <View className={styles.box}></View>
           </ScrollView>
+
           {isReady && (
             <View className={classNames(styles.inputFooterContainer, this.state.showCommentInput && styles.zindex)}>
               <View className={classNames(styles.inputFooter, this.state.showCommentInput && styles.zindex)}>
                 {/* 评论区触发 */}
-                {site.webConfig.setSite.siteComment[2].value && (
-                  <View className={footer.inputClick} onClick={() => this.onInputClick()}>
-                    <Input
-                      className={footer.input}
-                      placeholder="写评论"
-                      disabled
-                      prefixIcon="EditOutlined"
-                      placeholderClass={footer.inputPlaceholder}
-                    ></Input>
-                  </View>
-                )}
+                <View className={footer.inputClick} onClick={() => this.onInputClick()}>
+                  <Input
+                    className={footer.input}
+                    placeholder="写评论"
+                    disabled
+                    prefixIcon="EditOutlined"
+                    placeholderClass={footer.inputPlaceholder}
+                  ></Input>
+                </View>
 
                 {/* 操作区 */}
                 <View className={footer.operate}>
