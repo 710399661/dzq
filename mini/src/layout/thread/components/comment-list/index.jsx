@@ -221,18 +221,14 @@ class CommentList extends React.Component {
                 {!isApproved ? <View className={styles.isApproved}>审核中</View> : <View></View>}
               </View>
               {/* 评论内容 */}
-              {site.webConfig.setSite.siteComment[2].value && (
-                <>
-                  <View className={classNames(styles.commentListText)}>
-                    <PostContent
-                      onRedirectToDetail={() => this.toCommentDetail()}
-                      useShowMore={!!this.state.isShowOne}
-                      content={this.props?.data?.content}
-                      customHoverBg
-                    ></PostContent>
-                  </View>
-                </>
-              )}
+              <View className={classNames(styles.commentListText)}>
+                <PostContent
+                  onRedirectToDetail={() => this.toCommentDetail()}
+                  useShowMore={!!this.state.isShowOne}
+                  content={this.props?.data?.content}
+                  customHoverBg
+                ></PostContent>
+              </View>
               {/* <RichText
                 className={classNames(styles.commentListText, this.state.isShowOne && styles.isShowOne)}
                 content={this.filterContent()}

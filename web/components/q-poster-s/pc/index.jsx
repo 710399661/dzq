@@ -24,14 +24,15 @@ class Index extends React.Component {
 			page: 1
 		},
   	}).then((res) => {
-  		console.log(res)
+		console.log('readThreadPoster222222')
+		console.log(res)
   		this.setState({
   			loading:false,
   			list:res.data.pageData
   		})
   	});
   	console.log('readThreadPoster')
-  	console.log(this.state.list)
+
   }
   gothead = (tid) => {
   	Router.push({url: `/thread/${tid}`});
