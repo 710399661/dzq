@@ -39,6 +39,7 @@ class Index extends React.Component {
   			page: 1
   		},
   	}).then((res) => {
+		console.log('readThreadPoster222222222222')
   		console.log(res)
   		this.setState({
   			loading:false,
