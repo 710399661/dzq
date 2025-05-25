@@ -159,6 +159,11 @@ class MiniAuth extends React.Component {
     });
   }
 
+  handleCancel = () => {
+    this.setState({ isVisible: false });
+    // 可根据业务需要添加其他关闭逻辑
+  };
+
   render() {
     return (
       <Page>
@@ -166,8 +171,12 @@ class MiniAuth extends React.Component {
           position="bottom"
           visible={this.state.isVisible}
         >
+        <View style="height: 900px;">
+        </View>
+          <privacy-popup  onAgree="agree" onDisagree="disagree"></privacy-popup>
           <View  className={layout.modal} >
             <Button className={layout.button} onClick={this.handleLoginButtonClick}>微信快捷登录</Button>
+            <Button className={layout.cancelButton} onClick={this.handleCancel}>取消登录</Button>
           </View>
         </Popup>
       </Page>
